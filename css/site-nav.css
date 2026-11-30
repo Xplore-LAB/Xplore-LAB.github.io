@@ -23,7 +23,7 @@ html { scroll-padding-top: calc(var(--site-nav-height) + 18px); }
 }
 .site-nav__brand:hover, .site-nav__brand:focus { color: #087d98; text-decoration: none; }
 .site-nav__links, .site-nav__entries { margin: 0; padding: 0; list-style: none; }
-.site-nav__links { display: flex; align-items: center; gap: 4px; }
+.site-nav__links { display: flex; align-items: center; gap: 4px; margin-left: auto; }
 .site-nav__item { margin: 0; padding: 0; }
 .site-nav__label {
   display: flex; align-items: center; justify-content: center; gap: 7px;
@@ -48,18 +48,38 @@ html { scroll-padding-top: calc(var(--site-nav-height) + 18px); }
   color: #273542; border: 1px solid #e1e9ee; border-radius: 14px; background: #fff;
   box-shadow: 0 16px 44px rgba(29, 46, 61, .14), 0 3px 10px rgba(29, 46, 61, .04);
 }
-.site-nav__panel--wide { width: 576px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.site-nav__panel--wide {
+  width: 576px; grid-template-columns: repeat(2, minmax(0, 1fr));
+  right: auto; left: 50%; transform: translateX(-50%);
+}
 .site-nav__section-label { margin: 4px 10px 7px; color: #637480; font-size: 12px; font-weight: 600; letter-spacing: .06em; }
 .site-nav__entries li { margin: 0; padding: 0; }
 .site-nav__entry { display: block; padding: 10px; color: #2b3b47; border-radius: 8px; text-decoration: none; }
 .site-nav__entry:hover, .site-nav__entry:focus, .site-nav__entry[aria-current] { color: #076b84; background: #f0f7f9; text-decoration: none; }
 .site-nav__entry-title { display: block; font-size: 14px; font-weight: 600; line-height: 1.5; }
 .site-nav__description { display: block; margin-top: 2px; color: #637480; font-size: 12px; line-height: 1.5; }
-.site-nav a:focus-visible, .site-nav summary:focus-visible, .site-nav__toggle:focus-visible { outline: 2px solid #0a829e; outline-offset: 2px; }
+.site-nav a:focus-visible, .site-nav summary:focus-visible, .site-nav button:focus-visible { outline: 2px solid #0a829e; outline-offset: 2px; }
+.site-nav__actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.site-nav:not([data-enhanced]) .site-nav__actions { display: none; }
+.site-nav__language {
+  display: flex; gap: 3px; padding: 2px; border: 1px solid #b9d3dc;
+  border-radius: 10px; background: #f2f8fa;
+}
+.site-nav__language > button {
+  min-width: 44px; min-height: 44px; padding: 0 7px; border: 0; border-radius: 7px;
+  background: transparent; color: #294b59; font: inherit; font-size: 14px;
+  font-weight: 600; line-height: 1; cursor: pointer;
+}
+.site-nav__language > button:hover { background: #dceef3; }
+.site-nav__language > button[aria-pressed="true"] { color: #fff; background: #076b84; }
 .site-nav__toggle { display: none; }
 .site-nav ~ #progress, .site-nav ~ #progress-bar { top: var(--site-nav-height) !important; }
 .side-catalog.fixed { top: calc(var(--site-nav-height) + 12px); height: calc(100vh - var(--site-nav-height) - 24px); }
 aside.draw-recipe { top: calc(var(--site-nav-height) + 16px); }
+@media (min-width: 901px) and (max-width: 1000px) {
+  .site-nav .site-nav__inner { gap: 16px; padding-inline: 22px; }
+  .site-nav__label { padding-inline: 10px; }
+}
 @media (max-width: 900px) {
   :root { --site-nav-height: 60px; }
   .site-nav .site-nav__inner { gap: 12px; padding: 0 18px; flex-wrap: wrap; }
@@ -82,10 +102,16 @@ aside.draw-recipe { top: calc(var(--site-nav-height) + 16px); }
   .site-nav__panel, .site-nav__panel--wide {
     position: static; width: 100%; max-width: none; max-height: none; grid-template-columns: 1fr;
     margin: 4px 0 8px; padding: 10px; border: 0; border-radius: 10px; background: #f7fafb; box-shadow: none;
+    transform: none;
   }
   .site-nav__entry { padding: 10px 12px; }
   .site-nav__burger { display: grid; gap: 4px; width: 17px; }
   .site-nav__burger span { display: block; height: 1.5px; border-radius: 1px; background: currentColor; }
+}
+@media (max-width: 360px) {
+  .site-nav .site-nav__inner { padding-inline: 12px; gap: 8px; }
+  .site-nav[data-enhanced] .site-nav__toggle { min-width: 44px; }
+  .site-nav [data-nav-toggle-label] { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .site-nav__label, .site-nav__chevron { transition: none; }

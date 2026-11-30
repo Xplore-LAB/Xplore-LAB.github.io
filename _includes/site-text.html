@@ -1,0 +1,6 @@
+{%- assign text_language = include.language | default: page.lang | default: 'en' -%}
+{%- if text_language == 'en' -%}
+  <span data-zh="{{ include.zh | escape }}">{{ include.en | escape }}</span>
+{%- else -%}
+  <span data-en="{{ include.en | escape }}">{{ include.zh | escape }}</span>
+{%- endif -%}

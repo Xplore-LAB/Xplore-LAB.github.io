@@ -1,0 +1,2 @@
+{%- assign source_lang = include.post.lang | default: 'zh-CN' -%}
+<a href="{{ include.post.url | relative_url }}"{% if include.translation %} lang="en" data-en-lang="en" data-zh-lang="{{ source_lang | escape }}" data-zh="{{ include.post.title | escape }}"{% else %} lang="{{ source_lang | escape }}"{% endif %}>{{ include.translation.title | default: include.post.title | escape }}</a>

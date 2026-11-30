@@ -4,12 +4,12 @@ lang: en
 description: Project retrospectives, technical essays, and research paper breakdowns
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bilingual>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Writing | Xplore-LAB</title>
-<meta name="description" content="Project retrospectives, technical essays, and research paper breakdowns">
+<title data-zh="文章 | Xplore-LAB">Writing | Xplore-LAB</title>
+<meta name="description" content="Project retrospectives, technical essays, and research paper breakdowns" data-zh="论文拆解、好文拆解与实践复盘" data-language-attribute="content">
 <script>document.documentElement.classList.add('js');</script>
 <style>
 :root {
@@ -117,8 +117,8 @@ footer a:hover { color: var(--accent); }
 <div class="page">
 
   <header class="archive-head">
-    <h1>Writing</h1>
-    <p>{{ site.posts.size }} articles · Paper breakdowns, technical essays, and project retrospectives</p>
+    <h1 data-zh="文章">Writing</h1>
+    <p>{{ site.posts.size }} <span data-zh="篇文章 · 论文拆解、好文拆解与实践复盘">articles · Paper breakdowns, technical essays, and project retrospectives</span></p>
   </header>
 
   {% assign section_order = "论文拆解,好文拆解,实践复盘" | split: "," %}
@@ -132,15 +132,15 @@ footer a:hover { color: var(--accent); }
       {% when '实践复盘' %}{% assign section_id = 'practice' %}{% assign section_title = "Project Retrospectives" %}
     {% endcase %}
     <section class="year-group reveal" id="{{ section_id }}">
-      <h2>{{ section_title }}<span class="count">{{ group_posts.size }}</span></h2>
+      <h2>{% include site-text.html en=section_title zh=sec %}<span class="count">{{ group_posts.size }}</span></h2>
       <ul class="post-list">
         {% for post in group_posts %}
         {% include blog-translation.html post=post %}
         <li>
           <span class="date">{{ post.date | date: "%Y-%m-%d" }}</span>
-          <a href="{{ post.url | relative_url }}" lang="{% if blog_translation %}en{% else %}{{ post.lang | default: 'zh-CN' }}{% endif %}">{{ blog_translation.title | default: post.title | escape }}</a>
+          {% include post-title-link.html post=post translation=blog_translation %}
           {% if post.tags.size > 0 %}
-          <span class="ptags">{{ blog_translation.tags | default: post.tags | join: " · " | escape }}</span>
+          <span class="ptags"{% if blog_translation %} data-zh="{{ post.tags | join: ' · ' | escape }}"{% endif %}>{{ blog_translation.tags | default: post.tags | join: " · " | escape }}</span>
           {% endif %}
         </li>
         {% endfor %}
@@ -149,12 +149,12 @@ footer a:hover { color: var(--accent); }
     {% endif %}
     {% endfor %}
   {% else %}
-    <p class="muted">Articles are in preparation.</p>
+    <p class="muted" data-zh="文章筹备中。">Articles are in preparation.</p>
   {% endif %}
 
   <footer>
     <span>© 2026 Xplore-LAB</span>
-    <span><a href="/">Home</a> · <a href="/about/">About</a> · <a href="https://github.com/Xplore-LAB">GitHub</a></span>
+    <span><a href="/" data-zh="首页">Home</a> · <a href="/about/" data-zh="关于">About</a> · <a href="https://github.com/Xplore-LAB">GitHub</a></span>
   </footer>
 </div>
 

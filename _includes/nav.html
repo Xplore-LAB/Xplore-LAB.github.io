@@ -1,30 +1,36 @@
 {% assign nav_english = false %}
 {% if page.lang == "en" or blog_translation %}{% assign nav_english = true %}{% endif %}
-<header class="site-nav" data-site-nav{% if nav_english %} data-nav-language="en"{% endif %} data-page-layout="{{ page.layout | escape }}">
+{% assign nav_language = 'zh-CN' %}
+{% if nav_english %}{% assign nav_language = 'en' %}{% endif %}
+<header class="site-nav" data-site-nav lang="{{ nav_language }}" data-page-layout="{{ page.layout | escape }}">
   <nav class="site-nav__inner" aria-label="{% if nav_english %}Main navigation{% else %}站点主导航{% endif %}">
     <a class="site-nav__brand" href="{{ site.baseurl }}/" aria-label="{{ site.title | escape }} {% if nav_english %}Home{% else %}首页{% endif %}">{{ site.title }}</a>
-    <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-nav-links" aria-label="{% if nav_english %}Expand navigation{% else %}展开导航{% endif %}">
-      <span class="site-nav__burger" aria-hidden="true"><span></span><span></span><span></span></span>
-      <span data-nav-toggle-label>{% if nav_english %}Menu{% else %}菜单{% endif %}</span>
-    </button>
     <ul class="site-nav__links" id="site-nav-links">
       {% for item in site.data.navigation %}
       <li class="site-nav__item">
+        {% assign item_en = item.title_en | default: item.title %}
         {% if item.sections %}
         <details class="site-nav__group" data-nav-group="{{ item.id }}">
           <summary class="site-nav__label" aria-controls="site-nav-panel-{{ item.id }}">
-            {% if nav_english %}{{ item.title_en | default: item.title }}{% else %}{{ item.title }}{% endif %}
+            {% include site-text.html en=item_en zh=item.title language=nav_language %}
             <svg class="site-nav__chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </summary>
           <div class="site-nav__panel{% if item.wide %} site-nav__panel--wide{% endif %}" id="site-nav-panel-{{ item.id }}">
             {% for section in item.sections %}
             <div class="site-nav__section">
-              {% if section.title %}<p class="site-nav__section-label">{% if nav_english %}{{ section.title_en | default: section.title }}{% else %}{{ section.title }}{% endif %}</p>{% endif %}
+              {% if section.title %}
+              {% assign section_en = section.title_en | default: section.title %}
+              <p class="site-nav__section-label">{% include site-text.html en=section_en zh=section.title language=nav_language %}</p>
+              {% endif %}
               <ul class="site-nav__entries">
                 {% for link in section.links %}
                 <li><a class="site-nav__entry" href="{{ link.url | prepend: site.baseurl }}">
-                  <span class="site-nav__entry-title">{% if nav_english %}{{ link.title_en | default: link.title }}{% else %}{{ link.title }}{% endif %}</span>
-                  {% if link.description %}<span class="site-nav__description">{% if nav_english %}{{ link.description_en | default: link.description }}{% else %}{{ link.description }}{% endif %}</span>{% endif %}
+                  {% assign link_en = link.title_en | default: link.title %}
+                  <span class="site-nav__entry-title">{% include site-text.html en=link_en zh=link.title language=nav_language %}</span>
+                  {% if link.description %}
+                  {% assign description_en = link.description_en | default: link.description %}
+                  <span class="site-nav__description">{% include site-text.html en=description_en zh=link.description language=nav_language %}</span>
+                  {% endif %}
                 </a></li>
                 {% endfor %}
               </ul>
@@ -34,11 +40,21 @@
         </details>
         {% else %}
         <a class="site-nav__label{% if item.external %} site-nav__label--external{% endif %}" href="{% if item.external %}{{ item.url }}{% else %}{{ item.url | prepend: site.baseurl }}{% endif %}">
-          {% if nav_english %}{{ item.title_en | default: item.title }}{% else %}{{ item.title }}{% endif %}{% if item.external %}<span aria-hidden="true">↗</span>{% endif %}
+          {% include site-text.html en=item_en zh=item.title language=nav_language %}{% if item.external %}<span aria-hidden="true">↗</span>{% endif %}
         </a>
         {% endif %}
       </li>
       {% endfor %}
     </ul>
+    <div class="site-nav__actions">
+      <div class="site-nav__language" role="group" aria-label="{% if nav_english %}Site language{% else %}网站语言{% endif %}" hidden>
+        <button type="button" lang="zh-CN" data-set-site-language="zh-CN" aria-pressed="{% if nav_english %}false{% else %}true{% endif %}">中文</button>
+        <button type="button" lang="en" aria-label="English" data-set-site-language="en" aria-pressed="{{ nav_english }}">EN</button>
+      </div>
+      <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-nav-links" aria-label="{% if nav_english %}Expand navigation{% else %}展开导航{% endif %}">
+        <span class="site-nav__burger" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span data-nav-toggle-label>{% if nav_english %}Menu{% else %}菜单{% endif %}</span>
+      </button>
+    </div>
   </nav>
 </header>
