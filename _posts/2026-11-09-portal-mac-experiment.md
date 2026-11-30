@@ -9,7 +9,7 @@ header-mask: 0.58
 catalog: true
 section: 实践复盘
 permalink: /2026/11/09/portal-mac-experiment/
-description: 从智能音箱、Wi-Fi 摄像头、扫地机器人等常见设备讲起，说明校园宿舍、酒店、公寓等网页认证场景、所需物品与树莓派实验步骤。
+description: 以智能音箱等无屏设备为例，说明为什么用树莓派操作配网，以及如何理解可配置的 Wi-Fi MAC 地址在网页认证兼容性实验中的作用。
 tags:
 - 树莓派
 - 网络实践
@@ -18,11 +18,16 @@ tags:
 
 在学校宿舍、酒店或统一供网的公寓里，你可能遇到过这样的情况：手机连上 Wi-Fi 后，打开网页输入账号或验证码，就能上网；智能设备虽然也连上了 Wi-Fi，却没有地方打开这个登录网页。这个额外的网页，就是常说的 **Portal 认证页**。
 
-本文讨论一次兼容性实验：让树莓派临时使用目标设备的无线网卡地址（MAC），由本人完成网页登录；树莓派退出后，再看目标设备能否直接上网。
+## 为什么用树莓派？
+
+- **便于配网和检查联网状态。** 树莓派有桌面和浏览器，可以选 Wi-Fi、打开认证页，并查看网络连接情况。
+- **利用可配置的 Wi-Fi MAC 地址验证无屏设备接入。** 有些网页认证网络会用 MAC 地址识别设备。树莓派的无线网卡地址可以配置，因此适合用来检验认证是否与 MAC 绑定，以及这项特性能否帮助智能音箱等没有浏览器的设备接入。设备最终能否联网，取决于网络采用的认证规则。
 
 > 仅用于本人设备、本人账号，并须得到网络管理方许可。脚本已有离线检查，实际 MAC 切换、Portal 登录和设备能否继承认证仍待实机验证。
 
 [项目源码](https://github.com/Xplore-LAB/portal-mac-experiment) · [下载实验包 v0.3.2](https://github.com/Xplore-LAB/portal-mac-experiment/releases/download/v0.3.2/portal-mac-experiment-v0.3.2.zip) · [完整技术教程](https://github.com/Xplore-LAB/portal-mac-experiment/blob/v0.3.2/TUTORIAL.md)
+
+如果网络方已有智能设备登记入口，可以用桌面配网助手连接树莓派、打开认证页和复制音箱自身的 Wi-Fi MAC。音箱接入由网络方在官方页面授权。[下载配网助手 v0.1.0](https://github.com/Xplore-LAB/portal-mac-experiment/releases/tag/wifi-assistant-v0.1.0)
 
 <style>
 .post-container .portal-figure { margin: 30px 0; }
