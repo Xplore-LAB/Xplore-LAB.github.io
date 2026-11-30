@@ -1,44 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="648" viewBox="0 0 720 648" role="img" aria-labelledby="title desc">
-  <title id="title">一次 Portal 认证实验的顺序</title>
-  <desc id="desc">先让目标设备离线，再由树莓派临时采用目标地址并由本人完成网页登录，最后让树莓派退出，启动目标设备观察是否能够联网。</desc>
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#78949d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-  </defs>
-  <rect width="720" height="648" rx="20" fill="#faf9f5"/>
-  <g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
-    <text x="360" y="39" text-anchor="middle" font-size="25" font-weight="700" fill="#24434d">一次只让一台设备使用目标 MAC</text>
-    <g stroke="#dae5e7" stroke-width="1.5">
-      <rect x="28" y="68" width="664" height="140" rx="15" fill="#fff"/>
-      <rect x="28" y="244" width="664" height="174" rx="15" fill="#eef7f8"/>
-      <rect x="28" y="454" width="664" height="140" rx="15" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="364" viewBox="0 0 520 364" role="img" aria-labelledby="title description" lang="zh-CN">
+  <title id="title">无屏设备联网验证</title>
+  <desc id="description">从无屏设备遇到的网页登录困难出发，观察树莓派上的认证与设备身份，再单独验证音箱的联网结果。</desc>
+  <style>
+    text { font-family: system-ui, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+    .label { fill: #173e43; font-size: 29px; font-weight: 700; }
+    .copy { fill: #3d585d; font-size: 21px; }
+    .icon { fill: none; stroke: currentColor; color: #17695c; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect x="1" y="1" width="518" height="362" rx="19" fill="#f8faf9" stroke="#d4e4de" stroke-width="2"/>
+  <rect x="14" y="132" width="492" height="102" rx="12" fill="#eaf5f0"/>
+  <path d="M59 70V302" stroke="#94bab0" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round"/>
+
+    <g>
+      <circle cx="59" cy="70" r="30" fill="#eaf2f4"/>
+      <g transform="translate(35 46)" class="icon"><rect x="9" y="6" width="30" height="36" rx="8"/><path d="M19 13h10"/><circle cx="24" cy="29" r="8"/><circle cx="24" cy="29" r="2" fill="currentColor" stroke="none"/></g>
+      <text class="label" x="113" y="60">无屏设备</text>
+      <text class="copy" x="113" y="93">可以连 Wi-Fi，缺少网页登录入口</text>
     </g>
-    <g fill="#197f92">
-      <circle cx="76" cy="119" r="24"/>
-      <circle cx="76" cy="295" r="24"/>
-      <circle cx="76" cy="505" r="24"/>
+    <g>
+      <circle cx="59" cy="186" r="30" fill="#d9eee6"/>
+      <g transform="translate(35 162)" class="icon"><rect x="5" y="9" width="38" height="29" rx="5"/><path d="M5 17h38M18 43h12m-6-5v5M15 27l4 4 7-8m4 7h6"/></g>
+      <text class="label" x="113" y="176">树莓派验证</text>
+      <text class="copy" x="113" y="209">观察网页认证与设备 MAC 的关系</text>
     </g>
-    <g text-anchor="middle" font-size="26" font-weight="700" fill="#fff">
-      <text x="76" y="128">1</text>
-      <text x="76" y="304">2</text>
-      <text x="76" y="514">3</text>
+    <g>
+      <circle cx="59" cy="302" r="30" fill="#eaf2f4"/>
+      <g transform="translate(35 278)" class="icon"><path d="M6 17c10-9 26-9 36 0M12 24c7-6 17-6 24 0m-18 7c3-3 9-3 12 0"/><circle cx="24" cy="38" r="2" fill="currentColor" stroke="none"/></g>
+      <text class="label" x="113" y="292">确认音箱联网</text>
+      <text class="copy" x="113" y="325">在设备上检查在线功能是否可用</text>
     </g>
-    <g font-size="29" font-weight="700" fill="#24434d">
-      <text x="120" y="124">目标设备先离线</text>
-      <text x="120" y="300">本人完成网页登录</text>
-      <text x="120" y="510">树莓派退出，目标设备再连接</text>
-    </g>
-    <g font-size="22" fill="#526a72">
-      <text x="120" y="166">保留独立的树莓派控制通道。</text>
-      <text x="120" y="343">树莓派临时使用目标 MAC，</text>
-      <text x="120" y="378">连接测试 Wi-Fi，再登录官方认证页。</text>
-      <text x="120" y="552">确认树莓派已经断开，必要时先关机。</text>
-    </g>
-    <g stroke="#78949d" stroke-width="2" fill="none" marker-end="url(#arrow)">
-      <path d="M360 216 V236"/>
-      <path d="M360 426 V446"/>
-    </g>
-    <text x="360" y="628" text-anchor="middle" font-size="21" fill="#526a72">观察目标设备能否直接上网，结果以实测为准。</text>
-  </g>
 </svg>

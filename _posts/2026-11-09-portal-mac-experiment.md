@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 无屏设备如何登录需要网页认证的 Wi-Fi？树莓派临时 MAC 实验教程
+title: 智能音箱等无屏设备如何连接需网页登录的 Wi-Fi？树莓派 MAC 实验
 subtitle: 看懂设备与场景，准备好物品，再按顺序做一次实验
 date: 2026-11-09
 author: Kevin
@@ -33,7 +33,7 @@ tags:
 .post-container .portal-figure { margin: 30px 0; }
 .post-container .portal-figure img { width: 100%; height: auto; margin: 0 auto; border-radius: 12px; }
 .post-container .portal-figure figcaption { margin-top: 10px; color: #6a737d; font-size: 14px; line-height: 1.65; text-align: center; }
-.post-container .portal-figure--steps { max-width: 640px; margin-left: auto; margin-right: auto; }
+.post-container .portal-figure--steps { max-width: 560px; margin-left: auto; margin-right: auto; }
 .post-container table { display: table; table-layout: fixed; width: 100%; }
 .post-container table th, .post-container table td,
 .post-container .table-responsive table.table th,
@@ -88,8 +88,8 @@ ssh myuser@192.168.88.2
 整个过程最重要的是顺序：目标设备先离线，由树莓派完成测试，再让树莓派退出，最后才启动目标设备。
 
 <figure class="portal-figure portal-figure--steps">
-  <img src="/img/portal-mac/handoff.svg" alt="三步实验顺序：目标设备先离线；树莓派临时采用目标 MAC，由本人完成网页登录；树莓派退出后，再启动目标设备观察联网结果" width="720" height="648" loading="lazy" decoding="async">
-  <figcaption>操作顺序图。两台设备应避免同时使用同一个 MAC；最后一步的联网效果需要实测。</figcaption>
+  <img src="/img/portal-mac/handoff.svg?v=2" alt="无屏设备缺少网页登录入口。用树莓派观察网页认证与设备 MAC 的关系，再单独检查音箱的在线功能。" width="520" height="364" loading="lazy" decoding="async">
+  <figcaption>树莓派的认证状态和音箱的联网结果需要分别验证。</figcaption>
 </figure>
 
 **先查目标设备的 MAC，再让它完全离线。** 可以查看设备配套 App、私人路由器的设备列表，或让设备连接个人热点后查看已连接设备。MAC 形如 `aa:bb:cc:dd:ee:ff`，和 `192.168.1.20` 这样的 IP 地址不同。部分设备在不同 Wi-Fi 下会使用不同的随机 MAC，应尽量确认它在目标网络上实际使用的地址。
@@ -148,4 +148,4 @@ bash scripts/portal-mac.sh restore
 
 更多系统准备、VNC、逐条命令和手动恢复细节，见[完整教程](https://github.com/Xplore-LAB/portal-mac-experiment/blob/v0.3.2/TUTORIAL.md)。官方参考：[树莓派初始化](https://www.raspberrypi.com/documentation/computers/getting-started.html)、[SSH / VNC](https://www.raspberrypi.com/documentation/computers/remote-access.html)、[NetworkManager 命令](https://networkmanager.dev/docs/api/latest/nmcli.html)。
 
-<p style="font-size:14px;color:#6a737d">封面与准备物品插图由 AI 生成；操作顺序图用于说明实验流程。</p>
+<p style="font-size:14px;color:#6a737d">封面与准备物品插图由 AI 生成。联网验证图概括了实验关注的三个环节。</p>
