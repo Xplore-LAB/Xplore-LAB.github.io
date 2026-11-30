@@ -27,7 +27,9 @@ tags:
 
 [项目源码](https://github.com/Xplore-LAB/portal-mac-experiment) · [下载实验包 v0.3.2](https://github.com/Xplore-LAB/portal-mac-experiment/releases/download/v0.3.2/portal-mac-experiment-v0.3.2.zip) · [完整技术教程](https://github.com/Xplore-LAB/portal-mac-experiment/blob/v0.3.2/TUTORIAL.md)
 
-如果网络方已有智能设备登记入口，可以用桌面配网助手连接树莓派、打开认证页和复制音箱自身的 Wi-Fi MAC。音箱接入由网络方在官方页面授权。[下载单文件配网助手](https://github.com/Xplore-LAB/portal-mac-experiment/releases/download/wifi-assistant-v0.2.1/xplore-wifi-assistant.sh)
+在能上网的电脑上[下载单文件配网助手](https://github.com/Xplore-LAB/portal-mac-experiment/releases/download/wifi-assistant-v0.2.1/xplore-wifi-assistant.sh)，复制到 U 盘。助手适用于 Raspberry Pi OS Bookworm 和 Trixie 桌面版。在树莓派桌面打开终端，进入 U 盘目录，运行 `bash xplore-wifi-assistant.sh` 即可离线启动。
+
+在「连接网络」页选择 Wi-Fi，按需打开官方网页登录页。如果网络方提供设备登记入口，在「设备登记」页复制音箱自身的 Wi-Fi MAC，再到官方页面完成登记。
 
 <style>
 .post-container .portal-figure { margin: 30px 0; }
