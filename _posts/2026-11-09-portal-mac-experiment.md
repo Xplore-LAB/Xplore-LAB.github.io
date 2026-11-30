@@ -27,7 +27,7 @@ tags:
 
 [项目源码](https://github.com/Xplore-LAB/portal-mac-experiment) · [下载实验包 v0.3.2](https://github.com/Xplore-LAB/portal-mac-experiment/releases/download/v0.3.2/portal-mac-experiment-v0.3.2.zip) · [完整技术教程](https://github.com/Xplore-LAB/portal-mac-experiment/blob/v0.3.2/TUTORIAL.md)
 
-如果网络方已有智能设备登记入口，可以用桌面配网助手连接树莓派、打开认证页和复制音箱自身的 Wi-Fi MAC。音箱接入由网络方在官方页面授权。[下载配网助手离线 U 盘包](https://github.com/Xplore-LAB/portal-mac-experiment/releases/download/wifi-assistant-v0.1.1/xplore-wifi-assistant-usb-v0.1.1.zip)
+如果网络方已有智能设备登记入口，可以用桌面配网助手连接树莓派、打开认证页和复制音箱自身的 Wi-Fi MAC。音箱接入由网络方在官方页面授权。[下载单文件配网助手](https://github.com/Xplore-LAB/portal-mac-experiment/releases/download/wifi-assistant-v0.2.0/xplore-wifi-assistant.sh)
 
 <style>
 .post-container .portal-figure { margin: 30px 0; }
