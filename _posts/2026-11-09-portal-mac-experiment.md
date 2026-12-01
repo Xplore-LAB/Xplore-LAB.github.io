@@ -165,7 +165,7 @@ sudo bash headless/install.sh
 
 ## 六、第四步：一次性填写参数并启动实验
 
-![目标 MAC 与实验参数填写]( /img/portal-mac/ui-02-mac-settings.svg )
+![目标 MAC 与实验参数填写](/img/portal-mac/ui-02-mac-settings.svg)
 
 ## 六、第四步：一次性填写参数并启动实验
 
@@ -176,7 +176,7 @@ sudo bash headless/install.sh
 
 ### GUI 操作
 
-![自动实验执行状态]( /img/portal-mac/ui-03-experiment-progress.svg )
+![自动实验执行状态](/img/portal-mac/ui-03-experiment-progress.svg)
 
 ### GUI 操作
 
@@ -238,7 +238,7 @@ ssh -N -D 127.0.0.1:1080 youruser@192.168.88.2
 
 ## 九、恢复、常见问题与结果判断
 
-![原始网络配置恢复结果]( /img/portal-mac/ui-04-restore-success.svg )
+![原始网络配置恢复结果](/img/portal-mac/ui-04-restore-success.svg)
 
 ## 九、恢复、常见问题与结果判断
 
