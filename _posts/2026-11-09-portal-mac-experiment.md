@@ -23,16 +23,16 @@ tags:
 
 > **重要边界：** 这不是绕过网络认证的方法，也不保证认证会话能够转移。网络可能同时绑定 IP 地址、接入点会话、账号或其他信息。必须在获准的网络中测试；不要模拟他人设备，也不要在两个设备同时在线时使用相同 MAC。
 
-**项目与 v0.4.0 候选版本：**
+**项目与 v0.4.0 主分支版本：**
 
 - [GitHub 项目源码](https://github.com/Xplore-LAB/portal-mac-experiment)
-- [v0.4.0 更新分支](https://github.com/Xplore-LAB/portal-mac-experiment/tree/release/v0.4.0)
-- [v0.4.0 Pull Request #1](https://github.com/Xplore-LAB/portal-mac-experiment/pull/1)
-- [下载 v0.4.0 完整源码 ZIP](https://github.com/Xplore-LAB/portal-mac-experiment/archive/refs/heads/release/v0.4.0.zip)
-- [下载 Debian 安装包](https://raw.githubusercontent.com/Xplore-LAB/portal-mac-experiment/release/v0.4.0/xplore-wifi-assistant_0.4.0_all.deb)
-- [下载单文件桌面启动器](https://raw.githubusercontent.com/Xplore-LAB/portal-mac-experiment/release/v0.4.0/xplore-wifi-assistant.sh)
+- [v0.4.0 主分支源码](https://github.com/Xplore-LAB/portal-mac-experiment/tree/main)
+- [v0.4.0 发布说明](https://github.com/Xplore-LAB/portal-mac-experiment/blob/main/RELEASE_NOTES_v0.4.0.md)
+- [下载 v0.4.0 完整源码 ZIP](https://github.com/Xplore-LAB/portal-mac-experiment/archive/refs/heads/main.zip)
+- [下载 Debian 安装包](https://raw.githubusercontent.com/Xplore-LAB/portal-mac-experiment/main/xplore-wifi-assistant_0.4.0_all.deb)
+- [下载单文件桌面启动器](https://raw.githubusercontent.com/Xplore-LAB/portal-mac-experiment/main/xplore-wifi-assistant.sh)
 
-**版本状态：** v0.4.0 当前位于独立分支并等待 PR 合并，尚未发布正式 GitHub Release。以上下载链接指向该候选分支。离线测试已覆盖部分程序逻辑；实际无线驱动、Portal 策略和认证会话继承仍需在目标树莓派和获准网络中验证。
+**版本状态：** v0.4.0 已合并至 `main`，合并提交为 `a7bd9040d7e7b4f99c84f4eaa17b3df23999ad37`。GitHub Release 标签和发布页尚未创建；以上下载链接指向主分支。离线测试已覆盖部分程序逻辑；实际无线驱动、Portal 策略和认证会话继承仍需在目标树莓派和获准网络中验证。
 
 <style>
 .post-container .portal-figure { margin: 30px 0; }
@@ -101,7 +101,7 @@ MAC 地址是网络接口的硬件/链路层标识，常见格式为 `AA:BB:CC:D
 
 ### 方式 B：无显示器，通过独立有线 SSH（推荐）
 
-1. 树莓派网口 `eth0` 接私人路由器 LAN，电脑连接同一私人管理网络；或者按[连接指南](https://github.com/Xplore-LAB/portal-mac-experiment/blob/release/v0.4.0/docs/connection-methods.md)配置电脑与树莓派网线直连。
+1. 树莓派网口 `eth0` 接私人路由器 LAN，电脑连接同一私人管理网络；或者按[连接指南](https://github.com/Xplore-LAB/portal-mac-experiment/blob/main/docs/connection-methods.md)配置电脑与树莓派网线直连。
 2. 从路由器设备列表或已配置的静态地址找到树莓派 IP。
 3. Windows PowerShell 连接：
 
@@ -119,7 +119,7 @@ ip route get <Windows电脑IP>
 
 ### 方式 C：无显示器，使用 VNC
 
-如果安装的是带图形桌面的 Raspberry Pi OS，并且已建立独立有线管理网络，可以启用兼容的远程桌面服务，通过 Windows VNC Viewer 操作树莓派桌面和浏览器。Raspberry Pi OS Lite 没有图形桌面，不能直接使用这种方式。详细说明见[树莓派连接指南](https://github.com/Xplore-LAB/portal-mac-experiment/blob/release/v0.4.0/docs/connection-methods.md)。
+如果安装的是带图形桌面的 Raspberry Pi OS，并且已建立独立有线管理网络，可以启用兼容的远程桌面服务，通过 Windows VNC Viewer 操作树莓派桌面和浏览器。Raspberry Pi OS Lite 没有图形桌面，不能直接使用这种方式。详细说明见[树莓派连接指南](https://github.com/Xplore-LAB/portal-mac-experiment/blob/main/docs/connection-methods.md)。
 
 ### 完全没有显示器，也没有初始 SSH 怎么办？
 
@@ -218,7 +218,7 @@ ssh -N -D 127.0.0.1:1080 youruser@192.168.88.2
 
 在 Firefox 网络设置中选择 SOCKS v5，主机 `127.0.0.1`、端口 `1080)，启用代理 DNS（如有该选项）。访问 `http://neverssl.com`，确认跳转到可信的网络官方 Portal 页面后，由本人完成登录。
 
-认证后关闭 SOCKS 隧道，并恢复 Firefox 原有代理设置。若网络禁止代理、路由出口无法确认或 Portal 无法正常访问，应停止此方法。完整说明见[连接方式文档](https://github.com/Xplore-LAB/portal-mac-experiment/blob/release/v0.4.0/docs/connection-methods.md)。
+认证后关闭 SOCKS 隧道，并恢复 Firefox 原有代理设置。若网络禁止代理、路由出口无法确认或 Portal 无法正常访问，应停止此方法。完整说明见[连接方式文档](https://github.com/Xplore-LAB/portal-mac-experiment/blob/main/docs/connection-methods.md)。
 
 ## 八、自动检测究竟判断什么？
 
@@ -275,6 +275,6 @@ Debian 包和 headless 安装器会安装 systemd 开机恢复服务。若恢复
 - NetworkManager 模式会临时克隆当前连接配置，可能短暂包含该配置中已有的 Wi-Fi 凭据，恢复时会删除临时配置。
 - 发布日志或截图前，应脱敏 MAC、SSID、IP、BSSID、账号和网络标识。
 
-**验证边界：** 项目离线测试覆盖接口识别、MAC 格式、模拟后端、恢复流程、Portal 探测解析和日志脱敏。真实无线芯片/驱动是否允许修改 MAC、DHCP 是否恢复、探测点是否可达、目标网络是否允许认证会话继承，仍需在目标树莓派及获准网络中实测。请参阅 [TEST_REPORT.md](https://github.com/Xplore-LAB/portal-mac-experiment/blob/release/v0.4.0/TEST_REPORT.md) 和 [SECURITY.md](https://github.com/Xplore-LAB/portal-mac-experiment/blob/release/v0.4.0/SECURITY.md)。
+**验证边界：** 项目离线测试覆盖接口识别、MAC 格式、模拟后端、恢复流程、Portal 探测解析和日志脱敏。真实无线芯片/驱动是否允许修改 MAC、DHCP 是否恢复、探测点是否可达、目标网络是否允许认证会话继承，仍需在目标树莓派及获准网络中实测。请参阅 [TEST_REPORT.md](https://github.com/Xplore-LAB/portal-mac-experiment/blob/main/TEST_REPORT.md) 和 [SECURITY.md](https://github.com/Xplore-LAB/portal-mac-experiment/blob/main/SECURITY.md)。
 
 官方参考：[Raspberry Pi 初始化](https://www.raspberrypi.com/documentation/computers/getting-started.html)、[SSH / VNC 远程访问](https://www.raspberrypi.com/documentation/computers/remote-access.html)、[NetworkManager 文档](https://networkmanager.dev/docs/api/latest/nmcli.html)。
