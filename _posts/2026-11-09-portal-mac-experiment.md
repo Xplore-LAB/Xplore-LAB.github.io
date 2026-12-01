@@ -78,6 +78,10 @@ tags:
 
 ## 三、第一步：获取目标设备的 Wi-Fi MAC
 
+![Wi-Fi 网络扫描与选择](/img/portal-mac/ui-01-wifi-scan.svg)
+
+## 三、第一步：获取目标设备的 Wi-Fi MAC
+
 MAC 地址是网络接口的硬件/链路层标识，常见格式为 `AA:BB:CC:DD:EE:FF`。它与 `192.168.1.20` 这样的 IP 地址不同。
 
 建议按以下方式查找：
@@ -161,10 +165,18 @@ sudo bash headless/install.sh
 
 ## 六、第四步：一次性填写参数并启动实验
 
+![目标 MAC 与实验参数填写]( /img/portal-mac/ui-02-mac-settings.svg )
+
+## 六、第四步：一次性填写参数并启动实验
+
 <figure class="portal-figure portal-figure--steps">
   <img src="/img/portal-mac/handoff.svg?v=2" alt="无屏设备缺少网页登录入口。用树莓派观察网页认证与设备 MAC 的关系，再单独检查音箱的在线功能。" width="520" height="364" loading="lazy" decoding="async">
   <figcaption>树莓派的认证状态和音箱的联网结果需要分别验证。</figcaption>
 </figure>
+
+### GUI 操作
+
+![自动实验执行状态]( /img/portal-mac/ui-03-experiment-progress.svg )
 
 ### GUI 操作
 
@@ -223,6 +235,10 @@ ssh -N -D 127.0.0.1:1080 youruser@192.168.88.2
 - **探测成功**：说明树莓派实验接口可以访问这些探测点，不证明目标设备能够继承会话。
 - **探测超时**：表示在限定时间内无法确认，不能直接解释为 Portal 登录失败。
 - **超时或取消**：程序会尝试恢复原始网络配置，避免树莓派长期占用目标 MAC。
+
+## 九、恢复、常见问题与结果判断
+
+![原始网络配置恢复结果]( /img/portal-mac/ui-04-restore-success.svg )
 
 ## 九、恢复、常见问题与结果判断
 
