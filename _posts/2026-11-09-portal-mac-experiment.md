@@ -80,8 +80,6 @@ tags:
 
 ![Wi-Fi 网络扫描与选择](/img/portal-mac/ui-01-wifi-scan.svg)
 
-## 三、第一步：获取目标设备的 Wi-Fi MAC
-
 MAC 地址是网络接口的硬件/链路层标识，常见格式为 `AA:BB:CC:DD:EE:FF`。它与 `192.168.1.20` 这样的 IP 地址不同。
 
 建议按以下方式查找：
@@ -167,8 +165,6 @@ sudo bash headless/install.sh
 
 ![目标 MAC 与实验参数填写](/img/portal-mac/ui-02-mac-settings.svg)
 
-## 六、第四步：一次性填写参数并启动实验
-
 <figure class="portal-figure portal-figure--steps">
   <img src="/img/portal-mac/handoff.svg?v=2" alt="无屏设备缺少网页登录入口。用树莓派观察网页认证与设备 MAC 的关系，再单独检查音箱的在线功能。" width="520" height="364" loading="lazy" decoding="async">
   <figcaption>树莓派的认证状态和音箱的联网结果需要分别验证。</figcaption>
@@ -177,8 +173,6 @@ sudo bash headless/install.sh
 ### GUI 操作
 
 ![自动实验执行状态](/img/portal-mac/ui-03-experiment-progress.svg)
-
-### GUI 操作
 
 1. 打开“连接网络”页，扫描并连接目标 Wi-Fi。
 2. 打开“设备登记”页，在“临时 MAC 认证实验”区域输入目标设备的 Wi-Fi MAC。
@@ -239,8 +233,6 @@ ssh -N -D 127.0.0.1:1080 youruser@192.168.88.2
 ## 九、恢复、常见问题与结果判断
 
 ![原始网络配置恢复结果](/img/portal-mac/ui-04-restore-success.svg)
-
-## 九、恢复、常见问题与结果判断
 
 自动工作流在检测成功、超时或取消时都会尝试恢复。手动维护命令：
 
