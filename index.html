@@ -12,258 +12,140 @@ editorial: true
 <meta property="og:title" content="Xplore-LAB | Kevin’s Personal AI Lab" data-zh="Xplore-LAB | Kevin 主理的个人 AI 实验室" data-language-attribute="content">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://xplore-lab.github.io/">
-<script>document.documentElement.classList.add('js');</script>
 <style>
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-.editorial.editorial-home { background-image: linear-gradient(180deg, var(--wash), transparent 430px); }
 
 #progress {
   position: fixed; top: 0; left: 0; z-index: 1001;
   height: 2px; width: 0%;
-  background: linear-gradient(90deg, var(--accent), var(--accent-deep));
+  background: var(--accent);
 }
 
-.page { position: relative; z-index: 1; max-width: 1190px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 42px) 64px; }
-
-/* Pointer feedback */
-.cursor-glow { display: none; }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .cursor-glow {
-    display: block;
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    overflow: hidden;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity .23s ease;
-  }
-  .cursor-glow.is-active { opacity: 1; }
-  .cursor-glow span {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 400px;
-    height: 300px;
-    transform: translate3d(var(--cursor-x, -500px), var(--cursor-y, -500px), 0) translate(-50%, -50%);
-    background: radial-gradient(ellipse closest-side, rgba(108,171,214,.25), transparent);
-  }
-  .cursor-glow.is-tracking span { transition: transform .13s ease-out; }
-  .cursor-glow .glow-trail {
-    width: 520px;
-    height: 380px;
-    background: radial-gradient(ellipse closest-side, rgba(152,195,223,.23), transparent);
-  }
-  .cursor-glow.is-tracking .glow-trail { transition-duration: .35s; }
-  .cursor-glow::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    clip-path: inset(0 0 0 55%);
-    background: radial-gradient(circle, rgba(60,113,150,.5) 1px, transparent 1.5px) 0 0 / 15px 15px;
-    mask-image: radial-gradient(105px circle at var(--cursor-x, -500px) var(--cursor-y, -500px), black, transparent);
-  }
-  #projects > .cards .project { position: relative; isolation: isolate; }
-  #projects > .cards .project::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    pointer-events: none;
-    opacity: 0;
-    background: radial-gradient(ellipse 190px 140px at var(--card-x, 50%) var(--card-y, 50%), rgba(129,185,225,.23), transparent);
-    transition: opacity .18s ease;
-  }
-  #projects > .cards .project.has-pointer-glow:hover::before { opacity: 1; }
+.page {
+  width: min(960px, 100% - 2 * var(--reading-gutter));
+  margin-inline: auto;
+  padding-bottom: 48px;
 }
 
-/* Hero */
-header.hero { position: relative; isolation: isolate; padding: clamp(28px, 5vw, 64px) 0 10px; }
-header.hero::after {
-  content: "";
-  position: absolute;
-  inset: 14px 0 0 55%;
-  z-index: -1;
-  background: radial-gradient(circle, #84abc5 1px, transparent 1.5px) 0 0 / 15px 15px;
-  mask-image: radial-gradient(ellipse at 72% 52%, black, transparent 69%);
-  opacity: .34;
-  pointer-events: none;
-}
+/* Home introduction and section headings */
+header.hero { padding-top: clamp(28px, 4.5vw, 56px); }
+.hero-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.hero-head .avatar { width: clamp(38px, 4vw, 46px); font-size: 1.75rem; }
 .hero h1 {
-  font-family: var(--serif);
-  font-size: clamp(2.125rem, 5vw, 3.75rem);
-  line-height: 1.1;
-  letter-spacing: -.035em;
+  font: 700 clamp(2.125rem, 4vw, 2.875rem)/1.1 var(--serif);
+  letter-spacing: -.027em;
   margin: 0;
 }
-.hero p.intro { max-width: 59ch; margin: 0; font-size: clamp(16px, 1.75vw, 19px); color: var(--ink-soft); }
-
-/* 区块 */
-section { padding: 38px 0 8px; }
+.hero .intro { max-width: 64ch; margin: 0; color: var(--ink-soft); }
+.page > section { margin-top: clamp(28px, 4vw, 44px); }
 h2.section-title {
-  font-family: var(--serif); font-size: clamp(1.375rem, 2.5vw, 1.75rem); font-weight: 700;
-  line-height: 1.3; margin: 0 0 16px;
+  font: 700 clamp(1.375rem, 2vw, 1.625rem)/1.3 var(--serif);
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
 }
-h2.section-title .count { font-family: var(--sans); font-size: 13px; font-weight: 400; color: var(--ink-faint); margin-left: 8px; }
+h2.section-title .count {
+  font: .8125rem var(--sans);
+  color: var(--ink-faint);
+  margin-inline-start: 8px;
+}
 
-/* Hero 头部：头像 + 姓名 */
-.hero-head { display: flex; align-items: center; gap: clamp(10px, 2vw, 23px); margin-bottom: 18px; }
-
-/* Featured research and resource links */
+/* Research summary and comparison */
 .featured-study {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
   grid-template-areas: "copy results" "actions results";
-  grid-template-rows: 1fr auto;
-  gap: 22px clamp(24px, 4vw, 52px);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-feature);
-  padding: clamp(18px, 3vw, 34px);
-  box-shadow: var(--shadow-feature);
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: 12px clamp(20px, 5vw, 48px);
 }
-.study-copy { grid-area: copy; align-self: center; }
+.study-copy { grid-area: copy; }
 .featured-study h3 {
-  font-family: var(--serif);
-  font-size: clamp(1.375rem, 2.8vw, 1.75rem);
-  line-height: 1.15;
-  margin: 0 0 13px;
+  font: 700 clamp(1.1875rem, 2vw, 1.375rem)/1.3 var(--sans);
+  margin: 0 0 8px;
 }
-.study-copy p { max-width: 49ch; color: var(--ink-soft); margin: 0; }
+.study-copy p { max-width: 53ch; color: var(--ink-soft); margin: 0; }
 .study-results {
   grid-area: results;
-  align-self: center;
   margin: 0;
-  padding: clamp(15px, 2.5vw, 26px);
-  border-radius: var(--radius-panel);
-  border: 1px solid var(--line);
-  color: var(--ink);
-  background: var(--wash);
+  padding-inline-start: 20px;
+  border-inline-start: 1px solid var(--line);
   line-height: 1.4;
 }
-.study-results figcaption { font-size: 17px; font-weight: 700; }
-.study-results .study-context { margin: 4px 0 15px; font-size: 13px; color: var(--ink-faint); }
+.study-results figcaption { font-size: 1rem; font-weight: 700; }
+.study-context { margin: 4px 0 12px; font-size: .8125rem; color: var(--ink-faint); }
 .study-results dl { margin: 0; }
-.study-bar { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; margin-bottom: 11px; }
-.study-bar dt { align-self: end; min-width: 0; font-size: 14px; }
-.study-bar dd { margin: 0; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.study-bar .bar-track { grid-column: 1 / -1; height: 7px; border-radius: 6px; background: #d7e6f1; }
+.study-bar { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; margin-bottom: 8px; }
+.study-bar dt { align-self: end; min-width: 0; font-size: .875rem; }
+.study-bar dd { margin: 0; font-size: 1.0625rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.study-bar .bar-track { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: #e8edf2; }
 .bar-track span { display: block; width: calc(var(--rate) * 2.5%); height: 100%; border-radius: inherit; background: #6c8090; }
 .study-bar--result dd { color: var(--accent-deep); }
 .study-bar--result .bar-track span { background: var(--accent); }
 .study-scale { display: flex; justify-content: space-between; color: var(--ink-faint); font-size: .8125rem; }
-.resource-links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 12px; }
-.resource-links a, .more-projects summary {
-  color: var(--accent-deep);
-  font-size: 15px;
-  font-weight: 600;
-}
-.resource-links a { padding-block: 4px; text-underline-offset: 3px; }
-.resource-links a:hover { text-decoration-thickness: 2px; }
-.study-actions { grid-area: actions; align-items: center; gap: 8px 10px; margin: 0; }
-.study-actions a { padding: 8px 13px; border: 1px solid var(--line); border-radius: var(--radius-control); text-decoration: none; }
-.study-actions a:hover { background: var(--wash); text-decoration: underline; }
-.study-actions .primary-link {
-  display: inline-flex; align-items: center; gap: 10px;
-  background: var(--accent-deep); border-color: var(--accent-deep); color: #fff;
-}
-.study-actions .primary-link::after {
-  content: "";
-  flex: none;
-  width: 6px;
-  height: 6px;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: rotate(-45deg);
-}
-.study-actions .primary-link:is(:hover, :focus-visible) { background: var(--accent); }
-@media (prefers-reduced-motion: no-preference) {
-  .study-actions a { transition: background-color .16s ease, transform .18s var(--ease-responsive); }
-  .study-actions a:active { transform: scale(.98); }
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .study-actions .primary-link::after { transition: transform .18s var(--ease-responsive); }
-  .study-actions .primary-link:is(:hover, :focus-visible)::after { transform: translateX(4px) rotate(-45deg); }
-}
-.more-projects { margin-top: 14px; }
-.more-projects summary { cursor: pointer; padding: 8px 13px; width: fit-content; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); }
-.more-projects summary:hover { border-color: var(--accent); }
-.more-projects[open] summary { margin-bottom: 14px; }
-.project > .resource-links { margin-top: auto; padding-top: 12px; }
+.resource-links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 12px; }
+.resource-links a, .more-projects summary { color: var(--accent-deep); font-size: .9375rem; }
+.resource-links a { padding-block: 4px; text-underline-offset: .2em; }
+.resource-links a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
+.study-actions { grid-area: actions; margin: 0; }
+.study-actions .primary-link { font-weight: 700; }
+.more-projects { margin-top: 18px; }
+.more-projects summary { cursor: pointer; width: fit-content; padding-block: 4px; }
+.more-projects summary:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
+.more-projects[open] summary { margin-bottom: 10px; }
 
-/* Featured Projects */
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px; }
-.cards .project { margin-bottom: 0; display: flex; flex-direction: column; }
-.cards .project .tags { margin-top: auto; padding-top: 10px; }
-.project {
-  padding: 16px 18px; margin-bottom: 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-panel); background: var(--surface);
-  transition: transform .2s var(--ease-responsive), box-shadow .2s ease, border-color .2s ease;
-}
-.project:is(:hover, :focus-within) {
-  box-shadow: 0 8px 24px rgba(35,67,91,.085);
-  border-color: #a0c1d8;
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  #projects > .cards .project:is(:hover, :focus-within) { transform: translateY(-3px); }
-  #projects > .cards .logo-row > :is(img, .repo-ico) { transition: transform .18s var(--ease-responsive); }
-  #projects > .cards .project:is(:hover, :focus-within) .logo-row > :is(img, .repo-ico) {
-    transform: translateY(-2px) scale(1.045);
-  }
-}
-#projects > .cards { gap: 18px; }
-#projects > .cards .project { padding: clamp(16px, 2.2vw, 25px); }
-#projects > .cards h3 { font-size: 19px; }
-#projects > .cards .logo-row img { padding: 4px; border-radius: 10px; background: var(--wash); }
+/* Project entries */
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 36px; }
+.cards .project { display: flex; flex-direction: column; min-width: 0; }
+.cards .project .tags { margin-top: auto; padding-top: 8px; }
+#projects > .cards .project + .project { padding-inline-start: 20px; border-inline-start: 1px solid var(--line); }
+.more-projects .project { padding-block-start: 10px; border-top: 1px solid var(--line); }
+.project > .resource-links { margin-top: auto; padding-top: 6px; }
 .project .logo-row img { filter: saturate(.25); }
 .tracker-icon::before {
   content: "";
-  width: 17px;
-  height: 20px;
-  border: 2px solid var(--accent);
+  width: 15px;
+  height: 18px;
+  border: 1.5px solid var(--accent);
   border-radius: 3px;
-  background: repeating-linear-gradient(to bottom, var(--accent) 0 1px, transparent 1px 4px) center / 8px 9px no-repeat;
+  background: repeating-linear-gradient(to bottom, var(--accent) 0 1px, transparent 1px 4px) center / 7px 8px no-repeat;
 }
-.project h3 { margin: 0 0 4px; font-size: 17px; }
+.project h3 { font-size: 1.0625rem; }
 .project h3 a { color: var(--ink); text-decoration: none; }
-.project h3 a:hover { color: var(--accent); }
-.project h3 .metric { font-size: 13px; font-weight: 400; color: var(--accent); margin-left: 8px; }
-.project p { margin: 0; font-size: 15px; color: var(--ink-soft); }
-.project .tags { margin-top: 6px; font-size: 13px; color: var(--ink-faint); }
-.project .tags span + span::before { content: "·"; margin: 0 6px; }
+.project h3 a:is(:hover, :focus-visible) { color: var(--accent); text-decoration: underline; }
+.project h3 .metric { font-size: .8125rem; font-weight: 400; color: var(--accent); margin-inline-start: 8px; }
+.project p { margin: 0; font-size: .9375rem; color: var(--ink-soft); }
+.project .tags { margin-top: 6px; font-size: .8125rem; color: var(--ink-faint); }
+.project .tags span + span::before { content: "·"; margin-inline: 5px; }
 
-/* Writing 列表 */
+/* Writing index */
 .post-list { list-style: none; margin: 0; padding: 0; }
 .post-list li {
-  display: flex; gap: 16px; align-items: baseline;
-  padding: 9px 0; border-bottom: 1px dashed var(--line);
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: 3px 12px;
+  align-items: baseline;
+  padding-block: 6px;
+  line-height: 1.5;
 }
-.post-list li:last-child { border-bottom: none; }
-.post-list .date { font-size: 13px; color: var(--ink-faint); font-variant-numeric: tabular-nums; flex-shrink: 0; }
-.post-list a {
-  color: var(--ink); text-decoration: none;
-  background-image: linear-gradient(var(--accent), var(--accent));
-  background-size: 0% 1.5px; background-repeat: no-repeat; background-position: left 96%;
-  transition: background-size .3s var(--ease-natural), color .2s ease;
-}
-.post-list a:hover { color: var(--accent); background-size: 100% 1.5px; }
-.writing-group { margin-bottom: 20px; }
-.writing-group h3.group-head { font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--ink-faint); letter-spacing: 0.08em; margin: 0 0 6px; }
-.writing-group h3.group-head .count { font-weight: 400; margin-left: 8px; }
-.writing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 16px; }
+.post-list .date { font-size: .8125rem; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+.post-list a { color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+.post-list a:is(:hover, :focus-visible) { color: var(--accent-deep); text-decoration: underline; text-underline-offset: .2em; }
+.writing-group { margin-bottom: 16px; }
+.writing-group h3.group-head { font: 650 .9375rem/1.4 var(--sans); color: var(--ink-soft); margin: 0 0 6px; }
+.writing-group h3.group-head .count { font-weight: 400; margin-inline-start: 7px; color: var(--ink-faint); }
 .writing-grid .writing-group {
-  min-width: 0;
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: 4px 16px;
+  align-items: baseline;
   margin: 0;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
+  padding-block: 10px;
+  border-bottom: 1px solid var(--line);
 }
-.writing-grid h3.group-head { color: var(--accent-deep); letter-spacing: .025em; }
-.writing-grid .post-list li { display: block; line-height: 1.5; }
-.writing-grid .post-list .date { display: block; margin-bottom: 2px; }
-.muted { color: var(--ink-faint); font-size: 15px; }
+.writing-grid .writing-group:last-child { border-bottom: 0; }
+.muted { color: var(--ink-faint); font-size: .9375rem; }
 
 /* Site Directory */
 .entry-group { margin-bottom: 14px; }
@@ -335,35 +217,27 @@ footer {
 footer a { color: var(--ink-soft); text-decoration: none; }
 footer a:hover { color: var(--accent); }
 
-/* 滚动渐入：仅 JS 可用时先隐藏，避免无 JS 时内容不可见 */
-.js .reveal { opacity: 0; transform: translateY(10px); transition: opacity .6s var(--ease-natural), transform .6s var(--ease-natural); }
-.js .reveal.visible { opacity: 1; transform: none; }
-
-@media (max-width: 820px) {
-  .writing-grid { grid-template-columns: 1fr; gap: 12px; }
-}
 @media (max-width: 690px) {
-  body { font-size: 16px; }
-  header.hero { padding: 28px 0 4px; }
-  .hero h1 { font-size: clamp(2.125rem, 6vw, 2.5rem); }
-  header.hero::after { opacity: .23; }
-  section { padding-top: 28px; }
   .featured-study {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "copy" "results" "actions";
     grid-template-rows: auto;
-    gap: 16px;
   }
+  .study-results { padding: 12px 0 0; border: 0; border-top: 1px solid var(--line); }
   .study-actions a { min-height: 44px; display: inline-flex; align-items: center; }
-  #projects > .cards { grid-template-columns: 1fr; gap: 12px; }
+  .cards { grid-template-columns: 1fr; gap: 12px; }
+  #projects > .cards .project + .project { padding: 12px 0 0; border: 0; border-top: 1px solid var(--line); }
+  .writing-grid .writing-group { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 460px) {
+  .post-list li { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js .reveal { opacity: 1; transform: none; transition: none; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
 .project .logo-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
-.project .logo-row img { width: 40px; height: 40px; flex: none; }
+.project .logo-row img { width: 32px; height: 32px; flex: none; }
 .project .logo-row h3 { margin: 0; }
 
 /* Reading list */
@@ -385,7 +259,7 @@ footer a:hover { color: var(--accent); }
 .link-item:hover .lk-arrow { opacity: 1; transform: translateX(2px); color: var(--accent); }
 /* 仓库卡片图标：与 logo-row 里的图片同尺寸 */
 .project .repo-ico {
-  width: 40px; height: 40px; flex: none;
+  width: 32px; height: 32px; flex: none;
   display: flex; align-items: center; justify-content: center;
   font-size: 22px; line-height: 1;
   background: var(--wash); border-radius: 10px;
@@ -426,13 +300,12 @@ footer a:hover { color: var(--accent); }
 </style>
 {% include nav-assets.html %}
 </head>
-<body class="editorial editorial-home">
+<body class="editorial">
 {% include nav.html %}
 <div id="progress" aria-hidden="true"></div>
 <div class="page">
 
   <header class="hero">
-    <div class="cursor-glow" aria-hidden="true"><span class="glow-trail"></span><span></span></div>
     <div class="hero-head">
       <span class="avatar" aria-hidden="true">X</span>
       <h1>Xplore-LAB</h1>
@@ -503,7 +376,7 @@ footer a:hover { color: var(--accent); }
       <div class="writing-group">
         <h3 class="group-head" data-zh="工业 AI">Industrial AI</h3>
         <div class="cards">
-          <div class="project reveal">
+          <div class="project">
             <div class="logo-row">
               <img src="/img/nl2sql-icon.svg" alt="NL2SQL icon showing a database and a speech bubble" data-zh="NL2SQL 图标：数据库与对话气泡" data-language-attribute="alt">
               <h3><span data-zh="NL2SQL 工业查询引擎">NL2SQL Industrial Query Engine</span><span class="metric" data-zh="98% 可执行率">98% Execution Rate</span></h3>
@@ -516,7 +389,7 @@ footer a:hover { color: var(--accent); }
       <div class="writing-group">
         <h3 class="group-head"><span data-zh="LLM 工程与 Agent 应用">LLM Engineering and Agent Applications</span></h3>
         <div class="cards">
-          <div class="project reveal">
+          <div class="project">
             <div class="logo-row">
               <img src="/img/postbird-logo.png" alt="Postbird logo showing a blue pigeon carrying an envelope" data-zh="Postbird 信鸽 Logo：蓝色信鸽衔信封" data-language-attribute="alt">
               <h3><a href="https://github.com/Xplore-LAB/postbird" data-zh="Postbird 信鸽">Postbird</a><span class="metric" data-zh="22 工具 · 4 技能 · DSH 原生插件">22 Tools · 4 Skills · Native DSH Plugin</span></h3>
@@ -525,7 +398,7 @@ footer a:hover { color: var(--accent); }
             <p><span data-zh="DSH 原生插件：把只读收件、带原文出处的判断、两阶段确认发信，和真实的 Word / Excel / PPT 交付串成一条闭环。无删除工具，数据不出本机。">A native DSH plugin for read-only inbox access, source-linked analysis, sending with two-step confirmation, and exporting Word, Excel, and PowerPoint files. Data stays on your device. </span><a href="https://xplore-lab.github.io/postbird/demo/" data-zh="在线 Demo">Online Demo</a><span data-zh=" 免登录体验。"> with no sign-in required.</span></p>
             <div class="tags"><span data-zh="DSH 原生插件">Native DSH Plugin</span><span data-zh="证据出处">Source Citations</span><span data-zh="两阶段确认">Two-Step Confirmation</span><span>Local-first</span></div>
           </div>
-          <div class="project reveal">
+          <div class="project">
             <div class="logo-row">
               <span class="repo-ico">🐚</span>
               <h3><a href="https://github.com/Xplore-LAB/minimax-h3-dgx-spark">minimax-h3-dgx-spark</a></h3>
@@ -534,7 +407,7 @@ footer a:hover { color: var(--accent); }
             <p data-zh="在 DGX Spark / GB10 上跑 MiniMax H3 文/图生视频：ComfyUI + NGC PyTorch 全容器化，含 HTTP API 工作流。">Run MiniMax H3 text-to-video and image-to-video on DGX Spark / GB10 with containerized ComfyUI and NGC PyTorch and an HTTP API workflow.</p>
             <div class="tags"><span>Shell</span><span>DGX Spark</span><span data-zh="视频生成">Video Generation</span></div>
           </div>
-          <div class="project reveal">
+          <div class="project">
             <div class="logo-row">
               <span class="repo-ico">🐍</span>
               <h3><a href="https://github.com/Xplore-LAB/openai-compatible-proxy">openai-compatible-proxy</a></h3>
@@ -543,7 +416,7 @@ footer a:hover { color: var(--accent); }
             <p data-zh="几分钟内把任意 LLM API 转成 OpenAI 兼容端点。">Turn an LLM API into an OpenAI-compatible endpoint in minutes.</p>
             <div class="tags"><span>Python</span><span data-zh="LLM 网关">LLM Gateway</span></div>
           </div>
-          <div class="project reveal">
+          <div class="project">
             <div class="logo-row">
               <span class="repo-ico">🟨</span>
               <h3><a href="https://github.com/Xplore-LAB/Xplore-LAB-skills">Xplore-LAB-skills</a></h3>
@@ -557,7 +430,7 @@ footer a:hover { color: var(--accent); }
       <div class="writing-group">
         <h3 class="group-head"><span data-zh="效率与自动化工具">Productivity and Automation Tools</span></h3>
         <div class="cards">
-          <div class="project reveal">
+          <div class="project">
             <div class="logo-row">
               <span class="repo-ico">🟨</span>
               <h3><a href="https://github.com/Xplore-LAB/qiuzhao-autofill">qiuzhao-autofill</a></h3>
@@ -566,7 +439,7 @@ footer a:hover { color: var(--accent); }
             <p data-zh="秋招网申自动填充助手：本地资料管理、可选 AI 提取与填写自检。">Autofill online job applications with locally stored profiles, optional AI extraction, and field validation.</p>
             <div class="tags"><span>JavaScript</span><span data-zh="求职">Job Search</span><span data-zh="浏览器工具">Browser Tool</span></div>
           </div>
-          <div class="project reveal">
+          <div class="project">
             <div class="logo-row">
               <span class="repo-ico">🐍</span>
               <h3><a href="https://github.com/Xplore-LAB/paper-tool">paper-tool</a></h3>
@@ -575,7 +448,7 @@ footer a:hover { color: var(--accent); }
             <p data-zh="CiteCargo 文献直达：参考文献批量转 PDF、断点续跑、按需归档 Zotero。">CiteCargo downloads PDFs from reference lists in batches, resumes interrupted runs, and optionally archives papers to Zotero.</p>
             <div class="tags"><span>Python</span><span data-zh="科研工具">Research Tool</span><span>Zotero</span></div>
           </div>
-          <div class="project reveal">
+          <div class="project">
             <div class="logo-row">
               <span class="repo-ico">📧</span>
               <h3><a href="https://github.com/Xplore-LAB/word-mail-merge-batch-sender">word-mail-merge-batch-sender</a></h3>
@@ -604,7 +477,7 @@ footer a:hover { color: var(--accent); }
       <ul class="post-list">
         {% for post in group_posts limit:5 %}
         {% include blog-translation.html post=post %}
-        <li class="reveal">
+        <li>
           <span class="date">{{ post.date | date: "%Y-%m-%d" }}</span>
           {% include post-title-link.html post=post translation=blog_translation %}
         </li>
@@ -628,24 +501,24 @@ footer a:hover { color: var(--accent); }
     <div class="writing-group">
       <h3 class="group-head"><span data-zh="研究者博客">Researcher Blogs</span><span class="count">8</span></h3>
       <div class="link-grid">
-        <a class="link-item reveal" href="https://lilianweng.github.io" target="_blank" rel="noopener"><span class="lk-name">Lil'Log</span><span class="lk-desc" data-zh="Lilian Weng · Agent 与安全长文标杆">Lilian Weng’s deep dives into agents and safety</span><span class="lk-arrow">↗</span></a>
-        <a class="link-item reveal" href="https://karpathy.github.io" target="_blank" rel="noopener"><span class="lk-name">Andrej Karpathy</span><span class="lk-desc" data-zh="极简文字讲透神经网络">Clear explanations of neural networks</span><span class="lk-arrow">↗</span></a>
-        <a class="link-item reveal" href="https://jalammar.github.io" target="_blank" rel="noopener"><span class="lk-name">Jay Alammar</span><span class="lk-desc" data-zh="The Illustrated Transformer 图解派">The Illustrated Transformer and other visual guides</span><span class="lk-arrow">↗</span></a>
-        <a class="link-item reveal" href="https://colah.github.io" target="_blank" rel="noopener"><span class="lk-name">colah's blog</span><span class="lk-desc" data-zh="Chris Olah · 可解释性开山">Chris Olah’s foundational work on interpretability</span><span class="lk-arrow">↗</span></a>
-        <a class="link-item reveal" href="https://sebastianraschka.com" target="_blank" rel="noopener"><span class="lk-name">Sebastian Raschka</span><span class="lk-desc" data-zh="LLM 工程与论文精读">LLM engineering and paper walkthroughs</span><span class="lk-arrow">↗</span></a>
-        <a class="link-item reveal" href="https://huyenchip.com" target="_blank" rel="noopener"><span class="lk-name">Chip Huyen</span><span class="lk-desc" data-zh="ML 系统设计与落地">ML system design and deployment</span><span class="lk-arrow">↗</span></a>
-        <a class="link-item reveal" href="https://hamel.dev" target="_blank" rel="noopener"><span class="lk-name">Hamel Husain</span><span class="lk-desc" data-zh="LLM 评测与工程实操">Hands-on LLM evaluation and engineering</span><span class="lk-arrow">↗</span></a>
-        <a class="link-item reveal" href="https://simonwillison.net" target="_blank" rel="noopener"><span class="lk-name">Simon Willison</span><span class="lk-desc" data-zh="LLM 工具链日更">Daily notes on LLM tooling</span><span class="lk-arrow">↗</span></a>
+        <a class="link-item" href="https://lilianweng.github.io" target="_blank" rel="noopener"><span class="lk-name">Lil'Log</span><span class="lk-desc" data-zh="Lilian Weng · Agent 与安全长文标杆">Lilian Weng’s deep dives into agents and safety</span><span class="lk-arrow">↗</span></a>
+        <a class="link-item" href="https://karpathy.github.io" target="_blank" rel="noopener"><span class="lk-name">Andrej Karpathy</span><span class="lk-desc" data-zh="极简文字讲透神经网络">Clear explanations of neural networks</span><span class="lk-arrow">↗</span></a>
+        <a class="link-item" href="https://jalammar.github.io" target="_blank" rel="noopener"><span class="lk-name">Jay Alammar</span><span class="lk-desc" data-zh="The Illustrated Transformer 图解派">The Illustrated Transformer and other visual guides</span><span class="lk-arrow">↗</span></a>
+        <a class="link-item" href="https://colah.github.io" target="_blank" rel="noopener"><span class="lk-name">colah's blog</span><span class="lk-desc" data-zh="Chris Olah · 可解释性开山">Chris Olah’s foundational work on interpretability</span><span class="lk-arrow">↗</span></a>
+        <a class="link-item" href="https://sebastianraschka.com" target="_blank" rel="noopener"><span class="lk-name">Sebastian Raschka</span><span class="lk-desc" data-zh="LLM 工程与论文精读">LLM engineering and paper walkthroughs</span><span class="lk-arrow">↗</span></a>
+        <a class="link-item" href="https://huyenchip.com" target="_blank" rel="noopener"><span class="lk-name">Chip Huyen</span><span class="lk-desc" data-zh="ML 系统设计与落地">ML system design and deployment</span><span class="lk-arrow">↗</span></a>
+        <a class="link-item" href="https://hamel.dev" target="_blank" rel="noopener"><span class="lk-name">Hamel Husain</span><span class="lk-desc" data-zh="LLM 评测与工程实操">Hands-on LLM evaluation and engineering</span><span class="lk-arrow">↗</span></a>
+        <a class="link-item" href="https://simonwillison.net" target="_blank" rel="noopener"><span class="lk-name">Simon Willison</span><span class="lk-desc" data-zh="LLM 工具链日更">Daily notes on LLM tooling</span><span class="lk-arrow">↗</span></a>
       </div>
     </div>
     <div class="writing-group">
       <h3 class="group-head"><span data-zh="工具与资讯">Tools and News</span><span class="count">5</span></h3>
       <div class="link-grid">
-        <a class="link-item reveal" href="https://huggingface.co/papers" target="_blank" rel="noopener"><span class="lk-name">HuggingFace Papers</span><span class="lk-desc" data-zh="每日热榜论文">Trending papers, updated daily</span><span class="lk-arrow">↗</span></a>
-        <a class="link-item reveal" href="https://alphaxiv.org" target="_blank" rel="noopener"><span class="lk-name">AlphaXiv</span><span class="lk-desc" data-zh="arXiv 论文讨论层">Discussion forum for arXiv papers</span><span class="lk-arrow">↗</span></a>
-        <a class="link-item reveal" href="https://arxiv.org/list/cs.CL/recent" target="_blank" rel="noopener"><span class="lk-name">arXiv cs.CL</span><span class="lk-desc" data-zh="计算语言学新稿列表">Recent computational linguistics submissions</span><span class="lk-arrow">↗</span></a>
-        <a class="link-item reveal" href="https://labuladong.online" target="_blank" rel="noopener"><span class="lk-name">labuladong</span><span class="lk-desc" data-zh="算法笔记与刷题框架">Algorithm notes and coding practice</span><span class="lk-arrow">↗</span></a>
-        <a class="link-item reveal" href="https://aihot.virxact.com" target="_blank" rel="noopener"><span class="lk-name">AIHOT</span><span class="lk-desc" data-zh="中文 AI 资讯日报">Daily AI news in Chinese</span><span class="lk-arrow">↗</span></a>
+        <a class="link-item" href="https://huggingface.co/papers" target="_blank" rel="noopener"><span class="lk-name">HuggingFace Papers</span><span class="lk-desc" data-zh="每日热榜论文">Trending papers, updated daily</span><span class="lk-arrow">↗</span></a>
+        <a class="link-item" href="https://alphaxiv.org" target="_blank" rel="noopener"><span class="lk-name">AlphaXiv</span><span class="lk-desc" data-zh="arXiv 论文讨论层">Discussion forum for arXiv papers</span><span class="lk-arrow">↗</span></a>
+        <a class="link-item" href="https://arxiv.org/list/cs.CL/recent" target="_blank" rel="noopener"><span class="lk-name">arXiv cs.CL</span><span class="lk-desc" data-zh="计算语言学新稿列表">Recent computational linguistics submissions</span><span class="lk-arrow">↗</span></a>
+        <a class="link-item" href="https://labuladong.online" target="_blank" rel="noopener"><span class="lk-name">labuladong</span><span class="lk-desc" data-zh="算法笔记与刷题框架">Algorithm notes and coding practice</span><span class="lk-arrow">↗</span></a>
+        <a class="link-item" href="https://aihot.virxact.com" target="_blank" rel="noopener"><span class="lk-name">AIHOT</span><span class="lk-desc" data-zh="中文 AI 资讯日报">Daily AI news in Chinese</span><span class="lk-arrow">↗</span></a>
       </div>
     </div>
   </section>
@@ -653,8 +526,8 @@ footer a:hover { color: var(--accent); }
   <section id="friends">
     <h2 class="section-title"><span data-zh="友情链接">Related Resources</span><span class="count">2</span></h2>
     <div class="link-grid">
-      <a class="link-item reveal" href="https://keepkeen.github.io/series/reinforcement-learning-paper-reading/" target="_blank" rel="noopener"><span class="lk-name">Liuliming</span><span class="lk-desc" data-zh="强化学习论文精读 · 51 篇 RL 论文中文解读（2016–2026）">In-depth Chinese walkthroughs of 51 reinforcement learning papers (2016–2026)</span><span class="lk-arrow">↗</span></a>
-      <a class="link-item reveal" href="https://github.com/garrettj403/SciencePlots" target="_blank" rel="noopener"><span class="lk-name">SciencePlots</span><span class="lk-desc" data-zh="科研绘图 Matplotlib 样式库 · 一行 style.use(&#x27;science&#x27;) 获得 Nature / IEEE 等期刊风格与科学 colormap">Matplotlib styles and scientific color maps, including Nature and IEEE styles</span><span class="lk-arrow">↗</span></a>
+      <a class="link-item" href="https://keepkeen.github.io/series/reinforcement-learning-paper-reading/" target="_blank" rel="noopener"><span class="lk-name">Liuliming</span><span class="lk-desc" data-zh="强化学习论文精读 · 51 篇 RL 论文中文解读（2016–2026）">In-depth Chinese walkthroughs of 51 reinforcement learning papers (2016–2026)</span><span class="lk-arrow">↗</span></a>
+      <a class="link-item" href="https://github.com/garrettj403/SciencePlots" target="_blank" rel="noopener"><span class="lk-name">SciencePlots</span><span class="lk-desc" data-zh="科研绘图 Matplotlib 样式库 · 一行 style.use(&#x27;science&#x27;) 获得 Nature / IEEE 等期刊风格与科学 colormap">Matplotlib styles and scientific color maps, including Nature and IEEE styles</span><span class="lk-arrow">↗</span></a>
     </div>
   </section>
 
@@ -675,24 +548,6 @@ footer a:hover { color: var(--accent); }
 {% raw %}
 <script>
 (function () {
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* 滚动渐入 */
-  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-  if (reduced || !('IntersectionObserver' in window)) {
-    revealEls.forEach(function (el) { el.classList.add('visible'); });
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.1 });
-    revealEls.forEach(function (el, i) {
-      el.style.transitionDelay = (i % 6) * 60 + 'ms';
-      io.observe(el);
-    });
-  }
-
   /* 顶部阅读进度条 */
   var progress = document.getElementById('progress');
   function onScroll() {
@@ -702,59 +557,6 @@ footer a:hover { color: var(--accent); }
   }
   document.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
-
-  /* Update pointer effects only when the mouse moves. */
-  var pointerMotion = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-  var glow = document.querySelector('.cursor-glow');
-  var hero = glow.parentElement;
-  var pointerFrame = 0;
-  var lastPointer;
-  var activeCard = null;
-
-  function setActiveCard(card) {
-    if (card === activeCard) return;
-    if (activeCard) activeCard.classList.remove('has-pointer-glow');
-    activeCard = card;
-    if (activeCard) activeCard.classList.add('has-pointer-glow');
-  }
-
-  function hidePointerGlow() {
-    cancelAnimationFrame(pointerFrame);
-    pointerFrame = 0;
-    glow.classList.remove('is-active');
-    setActiveCard(null);
-  }
-
-  function drawPointerGlow() {
-    pointerFrame = 0;
-    var x = lastPointer.clientX;
-    var y = lastPointer.clientY;
-    var card = lastPointer.target instanceof Element ? lastPointer.target.closest('#projects > .cards .project') : null;
-    if (card) {
-      var bounds = card.getBoundingClientRect();
-      card.style.setProperty('--card-x', (x - bounds.left) + 'px');
-      card.style.setProperty('--card-y', (y - bounds.top) + 'px');
-    }
-    setActiveCard(card);
-    if (!hero.contains(lastPointer.target)) {
-      glow.classList.remove('is-active');
-      return;
-    }
-    var heroBounds = hero.getBoundingClientRect();
-    glow.classList.toggle('is-tracking', glow.classList.contains('is-active'));
-    glow.style.setProperty('--cursor-x', (x - heroBounds.left) + 'px');
-    glow.style.setProperty('--cursor-y', (y - heroBounds.top) + 'px');
-    glow.classList.add('is-active');
-  }
-
-  document.addEventListener('pointermove', function (event) {
-    if (!pointerMotion.matches || event.pointerType !== 'mouse') return;
-    lastPointer = event;
-    if (!pointerFrame) pointerFrame = requestAnimationFrame(drawPointerGlow);
-  }, { passive: true });
-  document.documentElement.addEventListener('pointerleave', hidePointerGlow);
-  window.addEventListener('blur', hidePointerGlow);
-  pointerMotion.addEventListener('change', hidePointerGlow);
 
   /* Site directory */
   var directoryIsEnglish = function () { return document.documentElement.lang === 'en'; };
@@ -842,7 +644,7 @@ footer a:hover { color: var(--accent); }
       var html = '';
       Object.keys(groups).forEach(function (g) {
         var openCls = DEFAULT_OPEN.indexOf(g) >= 0 ? ' open' : '';
-        html += '<div class="entry-group reveal' + openCls + '">'
+        html += '<div class="entry-group' + openCls + '">'
           + '<h3 class="group-head">' + localized(g, groupLabels[g] || (g === '其他' ? 'Other' : g))
           + '<span class="gcount">' + groups[g].length + '</span>'
           + '<span class="gchev">›</span></h3>'
@@ -876,10 +678,6 @@ footer a:hover { color: var(--accent); }
       }
       updateDirectoryLanguage();
       document.addEventListener('site-language-change', updateDirectoryLanguage);
-      /* 动态渲染的入口同样渐入 */
-      document.querySelectorAll('#entries .reveal').forEach(function (el) {
-        el.classList.add('visible');
-      });
       /* 分组折叠：点击组名切换 */
       document.querySelectorAll('#entries .group-head').forEach(function (el) {
         el.addEventListener('click', function () {
