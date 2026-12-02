@@ -1,5 +1,5 @@
 {
-    "generated_at": "2026-12-01T17:28:31.528416+00:00",
+    "generated_at": "2026-12-02T22:47:51.128280+00:00",
     "items": [
         {
             "desc": "大模型论文追踪·公司研究动态·论文速览",
@@ -70,7 +70,7 @@
         {
             "desc": "在 NVIDIA DGX Spark/GB10 上运行 MiniMax H3（文/图生视频带声音）：全容器化 ComfyUI v0.30.0 + NGC PyTorch 25.11，HTTP API 工作流",
             "badge": "Shell",
-            "stars": 12,
+            "stars": 13,
             "featured": false,
             "path": "https://github.com/Xplore-LAB/minimax-h3-dgx-spark",
             "emoji": "🐚",
