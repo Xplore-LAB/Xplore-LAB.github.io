@@ -16,6 +16,7 @@ editorial: true
 <style>
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+.editorial.editorial-home { background-image: linear-gradient(180deg, var(--wash), transparent 430px); }
 
 #progress {
   position: fixed; top: 0; left: 0; z-index: 1001;
@@ -36,7 +37,7 @@ html { scroll-behavior: smooth; }
     overflow: hidden;
     pointer-events: none;
     opacity: 0;
-    transition: opacity .28s ease;
+    transition: opacity .23s ease;
   }
   .cursor-glow.is-active { opacity: 1; }
   .cursor-glow span {
@@ -46,15 +47,23 @@ html { scroll-behavior: smooth; }
     width: 400px;
     height: 300px;
     transform: translate3d(var(--cursor-x, -500px), var(--cursor-y, -500px), 0) translate(-50%, -50%);
-    background: radial-gradient(ellipse closest-side, rgba(117,137,118,.2), transparent);
+    background: radial-gradient(ellipse closest-side, rgba(108,171,214,.25), transparent);
   }
-  .cursor-glow.is-tracking span { transition: transform .15s ease-out; }
+  .cursor-glow.is-tracking span { transition: transform .13s ease-out; }
   .cursor-glow .glow-trail {
     width: 520px;
     height: 380px;
-    background: radial-gradient(ellipse closest-side, rgba(127,130,120,.11), transparent);
+    background: radial-gradient(ellipse closest-side, rgba(152,195,223,.23), transparent);
   }
-  .cursor-glow.is-tracking .glow-trail { transition-duration: .42s; }
+  .cursor-glow.is-tracking .glow-trail { transition-duration: .35s; }
+  .cursor-glow::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 0 0 55%);
+    background: radial-gradient(circle, rgba(60,113,150,.5) 1px, transparent 1.5px) 0 0 / 15px 15px;
+    mask-image: radial-gradient(105px circle at var(--cursor-x, -500px) var(--cursor-y, -500px), black, transparent);
+  }
   #projects > .cards .project { position: relative; isolation: isolate; }
   #projects > .cards .project::before {
     content: "";
@@ -64,8 +73,8 @@ html { scroll-behavior: smooth; }
     border-radius: inherit;
     pointer-events: none;
     opacity: 0;
-    background: radial-gradient(ellipse 170px 130px at var(--card-x, 50%) var(--card-y, 50%), rgba(84,105,91,.11), transparent);
-    transition: opacity .24s ease;
+    background: radial-gradient(ellipse 190px 140px at var(--card-x, 50%) var(--card-y, 50%), rgba(129,185,225,.23), transparent);
+    transition: opacity .18s ease;
   }
   #projects > .cards .project.has-pointer-glow:hover::before { opacity: 1; }
 }
@@ -77,7 +86,7 @@ header.hero::after {
   position: absolute;
   inset: 14px 0 0 55%;
   z-index: -1;
-  background: radial-gradient(circle, #98a092 1px, transparent 1.5px) 0 0 / 15px 15px;
+  background: radial-gradient(circle, #84abc5 1px, transparent 1.5px) 0 0 / 15px 15px;
   mask-image: radial-gradient(ellipse at 72% 52%, black, transparent 69%);
   opacity: .34;
   pointer-events: none;
@@ -140,8 +149,8 @@ h2.section-title .count { font-family: var(--sans); font-size: 13px; font-weight
 .study-bar { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; margin-bottom: 11px; }
 .study-bar dt { align-self: end; min-width: 0; font-size: 14px; }
 .study-bar dd { margin: 0; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.study-bar .bar-track { grid-column: 1 / -1; height: 7px; border-radius: 6px; background: #dde1d9; }
-.bar-track span { display: block; width: calc(var(--rate) * 2.5%); height: 100%; border-radius: inherit; background: #777e77; }
+.study-bar .bar-track { grid-column: 1 / -1; height: 7px; border-radius: 6px; background: #d7e6f1; }
+.bar-track span { display: block; width: calc(var(--rate) * 2.5%); height: 100%; border-radius: inherit; background: #6c8090; }
 .study-bar--result dd { color: var(--accent-deep); }
 .study-bar--result .bar-track span { background: var(--accent); }
 .study-scale { display: flex; justify-content: space-between; color: var(--ink-faint); font-size: .8125rem; }
@@ -169,10 +178,14 @@ h2.section-title .count { font-family: var(--sans); font-size: 13px; font-weight
   border-bottom: 2px solid currentColor;
   transform: rotate(-45deg);
 }
-.study-actions .primary-link:hover { background: var(--ink); }
+.study-actions .primary-link:is(:hover, :focus-visible) { background: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .study-actions a { transition: background-color .16s ease, transform .18s var(--ease-responsive); }
+  .study-actions a:active { transform: scale(.98); }
+}
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .study-actions .primary-link::after { transition: transform .2s var(--ease-natural); }
-  .study-actions .primary-link:is(:hover, :focus-visible)::after { transform: translateX(3px) rotate(-45deg); }
+  .study-actions .primary-link::after { transition: transform .18s var(--ease-responsive); }
+  .study-actions .primary-link:is(:hover, :focus-visible)::after { transform: translateX(4px) rotate(-45deg); }
 }
 .more-projects { margin-top: 14px; }
 .more-projects summary { cursor: pointer; padding: 8px 13px; width: fit-content; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); }
@@ -188,14 +201,18 @@ h2.section-title .count { font-family: var(--sans); font-size: 13px; font-weight
   padding: 16px 18px; margin-bottom: 12px;
   border: 1px solid var(--line);
   border-radius: var(--radius-panel); background: var(--surface);
-  transition: transform .2s var(--ease-natural), box-shadow .2s ease, border-color .2s ease;
+  transition: transform .2s var(--ease-responsive), box-shadow .2s ease, border-color .2s ease;
 }
-.project:hover {
-  box-shadow: 0 8px 20px rgba(43,48,42,.055);
-  border-color: #abb6aa;
+.project:is(:hover, :focus-within) {
+  box-shadow: 0 8px 24px rgba(35,67,91,.085);
+  border-color: #a0c1d8;
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .project:hover { transform: translateY(-2px); }
+  #projects > .cards .project:is(:hover, :focus-within) { transform: translateY(-3px); }
+  #projects > .cards .logo-row > :is(img, .repo-ico) { transition: transform .18s var(--ease-responsive); }
+  #projects > .cards .project:is(:hover, :focus-within) .logo-row > :is(img, .repo-ico) {
+    transform: translateY(-2px) scale(1.045);
+  }
 }
 #projects > .cards { gap: 18px; }
 #projects > .cards .project { padding: clamp(16px, 2.2vw, 25px); }
@@ -409,7 +426,7 @@ footer a:hover { color: var(--accent); }
 </style>
 {% include nav-assets.html %}
 </head>
-<body class="editorial">
+<body class="editorial editorial-home">
 {% include nav.html %}
 <div id="progress" aria-hidden="true"></div>
 <div class="page">
