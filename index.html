@@ -46,7 +46,51 @@ body {
   background: linear-gradient(90deg, var(--accent), var(--accent-deep));
 }
 
-.page { max-width: 1190px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 42px) 64px; }
+.page { position: relative; z-index: 1; max-width: 1190px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 42px) 64px; }
+
+/* Pointer feedback */
+.cursor-glow { display: none; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cursor-glow {
+    display: block;
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .28s ease;
+  }
+  .cursor-glow.is-active { opacity: 1; }
+  .cursor-glow span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 400px;
+    height: 300px;
+    transform: translate3d(var(--cursor-x, -500px), var(--cursor-y, -500px), 0) translate(-50%, -50%);
+    background: radial-gradient(ellipse closest-side, rgba(80,184,163,.28), transparent);
+  }
+  .cursor-glow.is-tracking span { transition: transform .15s ease-out; }
+  .cursor-glow .glow-trail {
+    width: 520px;
+    height: 380px;
+    background: radial-gradient(ellipse closest-side, rgba(125,130,215,.17), transparent);
+  }
+  .cursor-glow.is-tracking .glow-trail { transition-duration: .42s; }
+  #projects > .cards .project { position: relative; isolation: isolate; }
+  #projects > .cards .project::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(ellipse 170px 130px at var(--card-x, 50%) var(--card-y, 50%), rgba(8,113,131,.13), transparent);
+    transition: opacity .24s ease;
+  }
+  #projects > .cards .project.has-pointer-glow:hover::before { opacity: 1; }
+}
 
 /* Hero */
 header.hero { position: relative; isolation: isolate; padding: clamp(40px, 6vw, 78px) 0 10px; }
@@ -139,8 +183,24 @@ h2.section-title .count { font-family: var(--sans); font-size: 13px; font-weight
 .study-actions { grid-area: actions; align-items: center; gap: 8px 10px; margin: 0; }
 .study-actions a { padding: 8px 13px; border: 1px solid var(--line); border-radius: 9px; text-decoration: none; }
 .study-actions a:hover { background: var(--wash); text-decoration: underline; }
-.study-actions .primary-link { background: var(--accent-deep); border-color: var(--accent-deep); color: #fff; }
+.study-actions .primary-link {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--accent-deep); border-color: var(--accent-deep); color: #fff;
+}
+.study-actions .primary-link::after {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+}
 .study-actions .primary-link:hover { background: var(--ink); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .study-actions .primary-link::after { transition: transform .2s var(--ease-natural); }
+  .study-actions .primary-link:is(:hover, :focus-visible)::after { transform: translateX(3px) rotate(-45deg); }
+}
 .more-projects { margin-top: 14px; }
 .more-projects summary { cursor: pointer; padding: 8px 13px; width: fit-content; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
 .more-projects summary:hover { border-color: var(--accent); }
@@ -158,9 +218,11 @@ h2.section-title .count { font-family: var(--sans); font-size: 13px; font-weight
   transition: transform .3s var(--ease-natural), box-shadow .3s var(--ease-natural), border-color .25s ease;
 }
 .project:hover {
-  transform: translateY(-3px);
   box-shadow: 0 10px 28px rgba(26,64,69,.08);
   border-color: #9ebfc0;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .project:hover { transform: translateY(-2px); }
 }
 #projects > .cards { gap: 18px; }
 #projects > .cards .project { padding: clamp(16px, 2.2vw, 25px); }
@@ -378,6 +440,7 @@ footer a:hover { color: var(--accent); }
 <body>
 {% include nav.html %}
 <div id="progress" aria-hidden="true"></div>
+<div class="cursor-glow" aria-hidden="true"><span class="glow-trail"></span><span></span></div>
 
 <div class="page">
 
@@ -651,6 +714,53 @@ footer a:hover { color: var(--accent); }
   }
   document.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+
+  /* Update pointer effects only when the mouse moves. */
+  var pointerMotion = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  var glow = document.querySelector('.cursor-glow');
+  var pointerFrame = 0;
+  var lastPointer;
+  var activeCard = null;
+
+  function setActiveCard(card) {
+    if (card === activeCard) return;
+    if (activeCard) activeCard.classList.remove('has-pointer-glow');
+    activeCard = card;
+    if (activeCard) activeCard.classList.add('has-pointer-glow');
+  }
+
+  function hidePointerGlow() {
+    cancelAnimationFrame(pointerFrame);
+    pointerFrame = 0;
+    glow.classList.remove('is-active');
+    setActiveCard(null);
+  }
+
+  function drawPointerGlow() {
+    pointerFrame = 0;
+    var x = lastPointer.clientX;
+    var y = lastPointer.clientY;
+    var card = lastPointer.target instanceof Element ? lastPointer.target.closest('#projects > .cards .project') : null;
+    if (card) {
+      var bounds = card.getBoundingClientRect();
+      card.style.setProperty('--card-x', (x - bounds.left) + 'px');
+      card.style.setProperty('--card-y', (y - bounds.top) + 'px');
+    }
+    setActiveCard(card);
+    glow.classList.toggle('is-tracking', glow.classList.contains('is-active'));
+    glow.style.setProperty('--cursor-x', x + 'px');
+    glow.style.setProperty('--cursor-y', y + 'px');
+    glow.classList.add('is-active');
+  }
+
+  document.addEventListener('pointermove', function (event) {
+    if (!pointerMotion.matches || event.pointerType !== 'mouse') return;
+    lastPointer = event;
+    if (!pointerFrame) pointerFrame = requestAnimationFrame(drawPointerGlow);
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', hidePointerGlow);
+  window.addEventListener('blur', hidePointerGlow);
+  pointerMotion.addEventListener('change', hidePointerGlow);
 
   /* Site directory */
   var directoryIsEnglish = function () { return document.documentElement.lang === 'en'; };
