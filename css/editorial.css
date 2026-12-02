@@ -120,7 +120,10 @@
 }
 
 /* Long-form articles. */
-.editorial-post { overflow-x: visible; }
+.editorial-post {
+  --reading-width: 720px;
+  overflow-x: visible;
+}
 .editorial-post .post-masthead {
   padding-block: clamp(24px, 5vw, 56px) 24px;
   border-bottom: 1px solid var(--line);
@@ -149,6 +152,7 @@
 .editorial-post :is(.post-container p, .post-container li) { overflow-wrap: anywhere; }
 .editorial-post .post-switch { margin: 0 0 12px; }
 .editorial-post #post-body p { margin: 0 0 1em; }
+.editorial-post #post-body > p { margin-bottom: 1.2em; }
 .editorial-post #post-body :is(ul, ol) { margin-bottom: 1.25em; padding-inline-start: 1.5em; }
 .editorial-post #post-body :is(ul, ol) :is(ul, ol) { margin-bottom: .4em; }
 .editorial-post #post-body :is(h2, h3, h4, h5, h6) {

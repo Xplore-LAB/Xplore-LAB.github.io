@@ -22,14 +22,18 @@ html { scroll-behavior: smooth; }
   background: var(--accent);
 }
 
+.editorial-home { --home-content-width: min(960px, 100% - 2 * var(--reading-gutter)); }
 .page {
-  width: min(960px, 100% - 2 * var(--reading-gutter));
+  width: var(--home-content-width);
   margin-inline: auto;
   padding-bottom: 48px;
 }
+@media (min-width: 1050px) {
+  .editorial-home .site-nav .site-nav__inner { width: var(--home-content-width); padding-inline: 0; }
+}
 
 /* Home introduction and section headings */
-header.hero { padding-top: clamp(28px, 4.5vw, 56px); }
+header.hero { padding-top: clamp(28px, 3.5vw, 48px); }
 .hero-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
 .hero-head .avatar { width: clamp(38px, 4vw, 46px); font-size: 1.75rem; }
 .hero h1 {
@@ -37,8 +41,8 @@ header.hero { padding-top: clamp(28px, 4.5vw, 56px); }
   letter-spacing: -.027em;
   margin: 0;
 }
-.hero .intro { max-width: 64ch; margin: 0; color: var(--ink-soft); }
-.page > section { margin-top: clamp(28px, 4vw, 44px); }
+.hero .intro { max-width: 58ch; margin: 0; color: var(--ink-soft); text-wrap: pretty; }
+.page > section { margin-top: clamp(28px, 3vw, 40px); }
 h2.section-title {
   font: 700 clamp(1.375rem, 2vw, 1.625rem)/1.3 var(--serif);
   margin: 0 0 14px;
@@ -50,15 +54,16 @@ h2.section-title .count {
   color: var(--ink-faint);
   margin-inline-start: 8px;
 }
+#research-title { border-bottom: 2px solid #b8d4e7; }
 
 /* Research summary and comparison */
 .featured-study {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   grid-template-areas: "copy results" "actions results";
   grid-template-rows: auto 1fr;
   align-items: start;
-  gap: 12px clamp(20px, 5vw, 48px);
+  gap: 12px clamp(20px, 4vw, 40px);
 }
 .study-copy { grid-area: copy; }
 .featured-study h3 {
@@ -69,17 +74,17 @@ h2.section-title .count {
 .study-results {
   grid-area: results;
   margin: 0;
-  padding-inline-start: 20px;
+  padding-inline-start: 24px;
   border-inline-start: 1px solid var(--line);
   line-height: 1.4;
 }
 .study-results figcaption { font-size: 1rem; font-weight: 700; }
-.study-context { margin: 4px 0 12px; font-size: .8125rem; color: var(--ink-faint); }
+.study-context { margin: 4px 0 12px; font-size: .875rem; color: var(--ink-faint); }
 .study-results dl { margin: 0; }
 .study-bar { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; margin-bottom: 8px; }
 .study-bar dt { align-self: end; min-width: 0; font-size: .875rem; }
-.study-bar dd { margin: 0; font-size: 1.0625rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.study-bar .bar-track { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: #e8edf2; }
+.study-bar dd { margin: 0; font-size: 1.125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.study-bar .bar-track { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: #e8edf2; }
 .bar-track span { display: block; width: calc(var(--rate) * 2.5%); height: 100%; border-radius: inherit; background: #6c8090; }
 .study-bar--result dd { color: var(--accent-deep); }
 .study-bar--result .bar-track span { background: var(--accent); }
@@ -99,7 +104,12 @@ h2.section-title .count {
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 36px; }
 .cards .project { display: flex; flex-direction: column; min-width: 0; }
 .cards .project .tags { margin-top: auto; padding-top: 8px; }
-#projects > .cards .project + .project { padding-inline-start: 20px; border-inline-start: 1px solid var(--line); }
+#projects > .cards .project > p { font-size: 1rem; }
+@media (min-width: 691px) {
+  #projects > .cards { column-gap: 0; }
+  #projects > .cards .project:first-child { padding-inline-end: 24px; }
+  #projects > .cards .project + .project { padding-inline-start: 24px; border-inline-start: 1px solid var(--line); }
+}
 .more-projects .project { padding-block-start: 10px; border-top: 1px solid var(--line); }
 .project > .resource-links { margin-top: auto; padding-top: 6px; }
 .project .logo-row img { filter: saturate(.25); }
@@ -123,21 +133,22 @@ h2.section-title .count {
 .post-list { list-style: none; margin: 0; padding: 0; }
 .post-list li {
   display: grid;
-  grid-template-columns: 6rem minmax(0, 1fr);
-  gap: 3px 12px;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  grid-template-areas: "date title";
+  gap: 3px 16px;
   align-items: baseline;
   padding-block: 6px;
   line-height: 1.5;
 }
-.post-list .date { font-size: .8125rem; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
-.post-list a { color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+.post-list .date { grid-area: date; font-size: .8125rem; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+.post-list a { grid-area: title; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
 .post-list a:is(:hover, :focus-visible) { color: var(--accent-deep); text-decoration: underline; text-underline-offset: .2em; }
 .writing-group { margin-bottom: 16px; }
 .writing-group h3.group-head { font: 650 .9375rem/1.4 var(--sans); color: var(--ink-soft); margin: 0 0 6px; }
 .writing-group h3.group-head .count { font-weight: 400; margin-inline-start: 7px; color: var(--ink-faint); }
 .writing-grid .writing-group {
   display: grid;
-  grid-template-columns: 10rem minmax(0, 1fr);
+  grid-template-columns: 8rem minmax(0, 1fr);
   gap: 4px 16px;
   align-items: baseline;
   margin: 0;
@@ -226,11 +237,15 @@ footer a:hover { color: var(--accent); }
   .study-results { padding: 12px 0 0; border: 0; border-top: 1px solid var(--line); }
   .study-actions a { min-height: 44px; display: inline-flex; align-items: center; }
   .cards { grid-template-columns: 1fr; gap: 12px; }
-  #projects > .cards .project + .project { padding: 12px 0 0; border: 0; border-top: 1px solid var(--line); }
+  #projects > .cards .project + .project { padding-top: 12px; border-top: 1px solid var(--line); }
   .writing-grid .writing-group { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 460px) {
-  .post-list li { grid-template-columns: minmax(0, 1fr); }
+  .post-list li {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "title" "date";
+    padding-block: 8px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -300,7 +315,7 @@ footer a:hover { color: var(--accent); }
 </style>
 {% include nav-assets.html %}
 </head>
-<body class="editorial">
+<body class="editorial editorial-home">
 {% include nav.html %}
 <div id="progress" aria-hidden="true"></div>
 <div class="page">
@@ -478,8 +493,9 @@ footer a:hover { color: var(--accent); }
         {% for post in group_posts limit:5 %}
         {% include blog-translation.html post=post %}
         <li>
-          <span class="date">{{ post.date | date: "%Y-%m-%d" }}</span>
           {% include post-title-link.html post=post translation=blog_translation %}
+          {% assign display_date = post.date | date: "%Y-%m-%d" %}
+          <time class="date" datetime="{{ display_date }}">{{ display_date }}</time>
         </li>
         {% endfor %}
       </ul>

@@ -44,7 +44,7 @@
 | 日期、图注和标签 | 13–14 px | 13–14 px | 系统无衬线，数字可用等宽数字 |
 
 - 字号用 `rem` 或 `clamp()` 实现，表中像素值以浏览器默认字号 16 px 为参照。英文衬线用 Georgia，中文优先宋体或思源宋体，正文使用系统字体栈，代码用系统等宽字体。
-- 桌面首页内容宽度上限 960 px，阅读页正文宽度 680–740 px。宽图可以超出正文列，但应控制在页面内容容器内。章节和正文左对齐，图表与正文之间保留明确间距。
+- 桌面首页内容宽度上限 960 px。视口达到 1050 px 时，首页导航与内容使用同一版心。简介上限 58 `ch`。文章正文版心上限 720 px，独立段落间距为字号的 1.2 倍。宽图可以超出正文列，但应控制在页面内容容器内。
 - 间距使用 4、8、12、16、24、32、48、64 px。桌面横向留白 32–40 px，手机 16–20 px。短列表优先使用细线分隔。
 - 以内容决定换列。研究区有足够空间容纳说明和图表时并排。窄屏顺序为标题、说明、图表、链接。文章目录和项目列表在窄屏排成单列。
 
@@ -68,7 +68,7 @@
 
 | 页面 | 内容顺序 | 版式要求 |
 | --- | --- | --- |
-| 首页 | 站名与简短自介 → 代表研究 → 精选项目 → 文章与绘图 → 常读与友情链接 | OKC-SFT 放在最靠前的研究区。摘要交代方法，图表给出经过核对的结果，复盘与数据集用文字链接。项目按名称、简介、入口排列，文章按分类与日期排列。 |
+| 首页 | 站名与简短自介 → 代表研究 → 精选项目 → 文章与绘图 → 常读与友情链接 | 代表研究标题用 2 px 浅蓝底线。OKC-SFT 摘要与结果并排，窄屏改为纵向。项目按名称、简介、入口排列。文章按分类归组，桌面日期对齐，窄屏先显示标题。 |
 | 文章目录 | 标题与范围 → 分类入口 → 按类或时间排列的文章 | 每条展示标题、日期和可选短摘要。主题标签补充检索信息。分类名称与导航一致。 |
 | 长文 | 标题 → 简介与元信息 → 目录（多节长文）→ 正文 → 来源和相关内容 | 标题区和正文沿用阅读版心。正文中的图跟随对应论述。宽屏可以附侧栏目录，窄屏把目录放到正文前。 |
 | 关于页 | 姓名与方向 → 代表工作 → 经历与联系方式 | 用简短自述和真实成果建立背景，项目详情沿用首页或正文链接。 |
@@ -107,7 +107,7 @@
 
 通用样式调整以本节为依据，沿用现有 Jekyll 公共布局和导航。影响多个页面的颜色、字体与间距由共享 CSS 集中定义。专用工具如需自己的数据布局，在该页面的实现中说明原因和影响。
 
-规范的文档结构参考 [USWDS 设计变量](https://designsystem.digital.gov/design-tokens/) 和 [GOV.UK Design System](https://design-system.service.gov.uk/)。首页和索引参考 [Karpathy](https://karpathy.github.io/) 与 [Chip Huyen](https://huyenchip.com/)，长文和专题参考 [Lil’Log](https://lilianweng.github.io/posts/2023-06-23-agent/) 与 [Liuliming](https://keepkeen.github.io/series/reinforcement-learning-paper-reading/)，配图与叙述的关系参考 [Jay Alammar](https://jalammar.github.io/illustrated-transformer/) 和 [colah](https://colah.github.io/posts/2015-08-Understanding-LSTMs/)。
+规范的文档结构参考 [USWDS 设计变量](https://designsystem.digital.gov/design-tokens/) 和 [GOV.UK Design System](https://design-system.service.gov.uk/)。首页对齐与分隔参考 [Yining Hua](https://ningkko.github.io/)，文章索引参考 [Karpathy](https://karpathy.github.io/) 与 [Chip Huyen](https://huyenchip.com/)，长文和专题参考 [Lil’Log](https://lilianweng.github.io/posts/2023-06-23-agent/) 与 [Liuliming](https://keepkeen.github.io/series/reinforcement-learning-paper-reading/)，配图与叙述的关系参考 [Jay Alammar](https://jalammar.github.io/illustrated-transformer/) 和 [colah](https://colah.github.io/posts/2015-08-Understanding-LSTMs/)。
 
 ## 主题来源与搭建说明
 
