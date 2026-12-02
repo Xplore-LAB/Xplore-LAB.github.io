@@ -1,8 +1,9 @@
 ---
 lang: en
+editorial: true
 ---
 <!doctype html>
-<html lang="en" data-bilingual>
+<html class="editorial-root" lang="en" data-bilingual>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,62 +14,9 @@ lang: en
 <meta property="og:url" content="https://xplore-lab.github.io/">
 <script>document.documentElement.classList.add('js');</script>
 <style>
-:root {
-  --accent: #54695b;
-  --accent-deep: #3b4c41;
-  --ink: #282e2a;
-  --ink-soft: #4b554e;
-  --ink-faint: #616b63;
-  --line: #dddfd7;
-  --wash: #eeefe9;
-  --paper: #f7f6f2;
-  --surface: #fffefa;
-  --ease-natural: cubic-bezier(0.22, 1, 0.36, 1);
-  --serif: Georgia, "Times New Roman", "Songti SC", serif;
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-}
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  font-family: var(--sans);
-  font-size: 17px;
-  line-height: 1.75;
-  color: var(--ink);
-  background: var(--paper);
-  -webkit-font-smoothing: antialiased;
-}
-::selection { background: #dce3d8; }
-.page :is(a, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
-/* Match the shared navigation to the homepage palette. */
-.site-nav[data-site-nav] {
-  color: var(--ink); background: var(--surface); border-color: var(--line); box-shadow: none;
-}
-.site-nav[data-site-nav] .site-nav__brand { color: var(--ink); }
-.site-nav[data-site-nav] :is(.site-nav__label, .site-nav__entry) { color: var(--ink-soft); }
-.site-nav[data-site-nav] :is(.site-nav__label, .site-nav__entry):is(:hover, :focus, [aria-current]),
-.site-nav[data-site-nav] .site-nav__group:is([open], [data-current]) > .site-nav__label {
-  background: var(--wash); color: var(--accent-deep);
-}
-.site-nav[data-site-nav] .site-nav__language {
-  background: var(--wash); border-color: var(--line);
-}
-.site-nav[data-site-nav] .site-nav__language > button { color: var(--ink-soft); }
-.site-nav[data-site-nav] .site-nav__language > button:hover { background: var(--line); }
-.site-nav[data-site-nav] .site-nav__language > button[aria-pressed="true"] {
-  background: var(--accent-deep); color: var(--surface);
-}
-.site-nav[data-site-nav] .site-nav__panel { border-color: var(--line); background: var(--surface); }
-.site-nav[data-site-nav] :is(.site-nav__section-label, .site-nav__description) { color: var(--ink-faint); }
-.site-nav[data-site-nav] :is(a, summary, button):focus-visible { outline-color: var(--accent); }
-@media (max-width: 900px) {
-  .site-nav[data-site-nav][data-enhanced] :is(.site-nav__toggle, .site-nav__links) {
-    background: var(--surface); border-color: var(--line); color: var(--ink-soft);
-  }
-}
-
-/* 顶部阅读进度条 */
 #progress {
   position: fixed; top: 0; left: 0; z-index: 1001;
   height: 2px; width: 0%;
@@ -82,8 +30,9 @@ body {
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .cursor-glow {
     display: block;
-    position: fixed;
+    position: absolute;
     inset: 0;
+    z-index: -2;
     overflow: hidden;
     pointer-events: none;
     opacity: 0;
@@ -122,7 +71,7 @@ body {
 }
 
 /* Hero */
-header.hero { position: relative; isolation: isolate; padding: clamp(40px, 6vw, 78px) 0 10px; }
+header.hero { position: relative; isolation: isolate; padding: clamp(28px, 5vw, 64px) 0 10px; }
 header.hero::after {
   content: "";
   position: absolute;
@@ -135,9 +84,9 @@ header.hero::after {
 }
 .hero h1 {
   font-family: var(--serif);
-  font-size: clamp(40px, 7vw, 82px);
-  line-height: 1;
-  letter-spacing: -.055em;
+  font-size: clamp(2.125rem, 5vw, 3.75rem);
+  line-height: 1.1;
+  letter-spacing: -.035em;
   margin: 0;
 }
 .hero p.intro { max-width: 59ch; margin: 0; font-size: clamp(16px, 1.75vw, 19px); color: var(--ink-soft); }
@@ -145,20 +94,13 @@ header.hero::after {
 /* 区块 */
 section { padding: 38px 0 8px; }
 h2.section-title {
-  font-family: var(--serif); font-size: clamp(21px, 2.5vw, 29px); font-weight: 700;
+  font-family: var(--serif); font-size: clamp(1.375rem, 2.5vw, 1.75rem); font-weight: 700;
   line-height: 1.3; margin: 0 0 16px;
 }
 h2.section-title .count { font-family: var(--sans); font-size: 13px; font-weight: 400; color: var(--ink-faint); margin-left: 8px; }
 
 /* Hero 头部：头像 + 姓名 */
 .hero-head { display: flex; align-items: center; gap: clamp(10px, 2vw, 23px); margin-bottom: 18px; }
-.hero-head .avatar {
-  display: grid; place-items: center;
-  width: clamp(42px, 5.4vw, 64px); aspect-ratio: 1;
-  border-radius: 50%; background: var(--accent-deep); color: var(--surface);
-  font: clamp(25px, 3.2vw, 38px)/1 var(--serif);
-  flex-shrink: 0;
-}
 
 /* Featured research and resource links */
 .featured-study {
@@ -169,14 +111,14 @@ h2.section-title .count { font-family: var(--sans); font-size: 13px; font-weight
   gap: 22px clamp(24px, 4vw, 52px);
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 24px;
+  border-radius: var(--radius-feature);
   padding: clamp(18px, 3vw, 34px);
-  box-shadow: 0 6px 22px rgba(43,48,42,.045);
+  box-shadow: var(--shadow-feature);
 }
 .study-copy { grid-area: copy; align-self: center; }
 .featured-study h3 {
   font-family: var(--serif);
-  font-size: clamp(24px, 3.1vw, 38px);
+  font-size: clamp(1.375rem, 2.8vw, 1.75rem);
   line-height: 1.15;
   margin: 0 0 13px;
 }
@@ -186,7 +128,7 @@ h2.section-title .count { font-family: var(--sans); font-size: 13px; font-weight
   align-self: center;
   margin: 0;
   padding: clamp(15px, 2.5vw, 26px);
-  border-radius: 15px;
+  border-radius: var(--radius-panel);
   border: 1px solid var(--line);
   color: var(--ink);
   background: var(--wash);
@@ -202,7 +144,7 @@ h2.section-title .count { font-family: var(--sans); font-size: 13px; font-weight
 .bar-track span { display: block; width: calc(var(--rate) * 2.5%); height: 100%; border-radius: inherit; background: #777e77; }
 .study-bar--result dd { color: var(--accent-deep); }
 .study-bar--result .bar-track span { background: var(--accent); }
-.study-scale { display: flex; justify-content: space-between; color: var(--ink-faint); font-size: 11px; }
+.study-scale { display: flex; justify-content: space-between; color: var(--ink-faint); font-size: .8125rem; }
 .resource-links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 12px; }
 .resource-links a, .more-projects summary {
   color: var(--accent-deep);
@@ -212,7 +154,7 @@ h2.section-title .count { font-family: var(--sans); font-size: 13px; font-weight
 .resource-links a { padding-block: 4px; text-underline-offset: 3px; }
 .resource-links a:hover { text-decoration-thickness: 2px; }
 .study-actions { grid-area: actions; align-items: center; gap: 8px 10px; margin: 0; }
-.study-actions a { padding: 8px 13px; border: 1px solid var(--line); border-radius: 9px; text-decoration: none; }
+.study-actions a { padding: 8px 13px; border: 1px solid var(--line); border-radius: var(--radius-control); text-decoration: none; }
 .study-actions a:hover { background: var(--wash); text-decoration: underline; }
 .study-actions .primary-link {
   display: inline-flex; align-items: center; gap: 10px;
@@ -233,7 +175,7 @@ h2.section-title .count { font-family: var(--sans); font-size: 13px; font-weight
   .study-actions .primary-link:is(:hover, :focus-visible)::after { transform: translateX(3px) rotate(-45deg); }
 }
 .more-projects { margin-top: 14px; }
-.more-projects summary { cursor: pointer; padding: 8px 13px; width: fit-content; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.more-projects summary { cursor: pointer; padding: 8px 13px; width: fit-content; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); }
 .more-projects summary:hover { border-color: var(--accent); }
 .more-projects[open] summary { margin-bottom: 14px; }
 .project > .resource-links { margin-top: auto; padding-top: 12px; }
@@ -245,8 +187,8 @@ h2.section-title .count { font-family: var(--sans); font-size: 13px; font-weight
 .project {
   padding: 16px 18px; margin-bottom: 12px;
   border: 1px solid var(--line);
-  border-radius: 14px; background: var(--surface);
-  transition: transform .3s var(--ease-natural), box-shadow .3s var(--ease-natural), border-color .25s ease;
+  border-radius: var(--radius-panel); background: var(--surface);
+  transition: transform .2s var(--ease-natural), box-shadow .2s ease, border-color .2s ease;
 }
 .project:hover {
   box-shadow: 0 8px 20px rgba(43,48,42,.055);
@@ -298,10 +240,8 @@ h2.section-title .count { font-family: var(--sans); font-size: 13px; font-weight
 .writing-grid .writing-group {
   min-width: 0;
   margin: 0;
-  padding: 16px 18px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--surface);
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
 }
 .writing-grid h3.group-head { color: var(--accent-deep); letter-spacing: .025em; }
 .writing-grid .post-list li { display: block; line-height: 1.5; }
@@ -387,7 +327,8 @@ footer a:hover { color: var(--accent); }
 }
 @media (max-width: 690px) {
   body { font-size: 16px; }
-  header.hero { padding: 35px 0 4px; }
+  header.hero { padding: 28px 0 4px; }
+  .hero h1 { font-size: clamp(2.125rem, 6vw, 2.5rem); }
   header.hero::after { opacity: .23; }
   section { padding-top: 28px; }
   .featured-study {
@@ -395,7 +336,6 @@ footer a:hover { color: var(--accent); }
     grid-template-areas: "copy" "results" "actions";
     grid-template-rows: auto;
     gap: 16px;
-    border-radius: 18px;
   }
   .study-actions a { min-height: 44px; display: inline-flex; align-items: center; }
   #projects > .cards { grid-template-columns: 1fr; gap: 12px; }
@@ -469,14 +409,13 @@ footer a:hover { color: var(--accent); }
 </style>
 {% include nav-assets.html %}
 </head>
-<body>
+<body class="editorial">
 {% include nav.html %}
 <div id="progress" aria-hidden="true"></div>
-<div class="cursor-glow" aria-hidden="true"><span class="glow-trail"></span><span></span></div>
-
 <div class="page">
 
   <header class="hero">
+    <div class="cursor-glow" aria-hidden="true"><span class="glow-trail"></span><span></span></div>
     <div class="hero-head">
       <span class="avatar" aria-hidden="true">X</span>
       <h1>Xplore-LAB</h1>
@@ -750,6 +689,7 @@ footer a:hover { color: var(--accent); }
   /* Update pointer effects only when the mouse moves. */
   var pointerMotion = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
   var glow = document.querySelector('.cursor-glow');
+  var hero = glow.parentElement;
   var pointerFrame = 0;
   var lastPointer;
   var activeCard = null;
@@ -779,9 +719,14 @@ footer a:hover { color: var(--accent); }
       card.style.setProperty('--card-y', (y - bounds.top) + 'px');
     }
     setActiveCard(card);
+    if (!hero.contains(lastPointer.target)) {
+      glow.classList.remove('is-active');
+      return;
+    }
+    var heroBounds = hero.getBoundingClientRect();
     glow.classList.toggle('is-tracking', glow.classList.contains('is-active'));
-    glow.style.setProperty('--cursor-x', x + 'px');
-    glow.style.setProperty('--cursor-y', y + 'px');
+    glow.style.setProperty('--cursor-x', (x - heroBounds.left) + 'px');
+    glow.style.setProperty('--cursor-y', (y - heroBounds.top) + 'px');
     glow.classList.add('is-active');
   }
 

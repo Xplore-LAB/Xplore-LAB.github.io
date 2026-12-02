@@ -1,4 +1,7 @@
 <link rel="stylesheet" href="{{ '/css/site-nav.css' | prepend: site.baseurl }}?v={{ site.github.build_revision | default: 'nav-2' }}">
+{% if page.editorial or page.layout == 'post' %}
+<link rel="stylesheet" href="{{ '/css/editorial.css' | relative_url }}?v={{ site.github.build_revision | default: 'editorial-1' }}">
+{% endif %}
 <script defer src="{{ '/js/site-nav.js' | prepend: site.baseurl }}?v={{ site.github.build_revision | default: 'nav-2' }}"></script>
 {% assign fig_page_url = page.url | remove: '.html' %}
 {% if fig_page_url contains '/figures' %}

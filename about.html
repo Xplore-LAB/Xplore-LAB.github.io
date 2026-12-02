@@ -1,90 +1,46 @@
 ---
 title: About
 lang: zh-CN
+editorial: true
 ---
 <!doctype html>
-<html lang="zh-CN" data-bilingual>
+<html class="editorial-root" lang="zh-CN" data-bilingual>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-en="About | Xplore-LAB">关于 | Xplore-LAB</title>
 <meta name="description" content="Xplore-LAB 主理人 Kevin：控制工程硕士，AI 应用开发与工业数据智能。" data-en="Kevin runs Xplore-LAB and works on AI applications and industrial data intelligence." data-language-attribute="content">
-<script>document.documentElement.classList.add('js');</script>
 <style>
-:root {
-  --accent: #0ea5e9;
-  --accent-deep: #6366f1;
-  --ink: #24292f;
-  --ink-soft: #57606a;
-  --ink-faint: #8b949e;
-  --line: #e5e9ee;
-  --wash: #f6f8fa;
-  --ease-natural: cubic-bezier(0.22, 1, 0.36, 1);
-  --serif: Georgia, "Times New Roman", "Songti SC", serif;
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-}
 * { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: var(--sans);
-  font-size: 17px;
-  line-height: 1.75;
-  color: var(--ink);
-  background: #fff;
-  -webkit-font-smoothing: antialiased;
-}
-::selection { background: rgba(14,165,233,.18); }
+
 #progress {
   position: fixed; top: 0; left: 0; z-index: 20;
   height: 2px; width: 0%;
   background: linear-gradient(90deg, var(--accent), var(--accent-deep));
 }
-.page { max-width: 880px; margin: 0 auto; padding: 0 28px 80px; }
-nav {
-  display: flex; justify-content: space-between; align-items: baseline;
-  padding: 28px 0 0;
-}
-.wordmark {
-  font-family: var(--serif); font-size: 20px; font-weight: 700;
-  color: var(--ink); text-decoration: none;
-}
-.nav-links { display: flex; gap: 22px; }
-.nav-links a {
-  color: var(--ink-soft); text-decoration: none; font-size: 15px;
-  background-image: linear-gradient(var(--accent), var(--accent));
-  background-size: 0% 1.5px; background-repeat: no-repeat; background-position: left 96%;
-  transition: background-size .3s var(--ease-natural), color .2s ease;
-  padding-bottom: 2px;
-}
-.nav-links a:hover { color: var(--ink); background-size: 100% 1.5px; }
-
-header.about-hero { padding: 64px 0 30px; display: flex; gap: 22px; align-items: center; }
-.about-hero .avatar {
-  width: 84px; height: 84px; border-radius: 50%;
-  box-shadow: 0 4px 18px rgba(14,165,233,.28); flex-shrink: 0;
-}
+header.about-hero { padding: clamp(28px, 5vw, 56px) 0 24px; display: flex; gap: 16px; align-items: center; }
 .about-hero h1 {
-  font-family: var(--serif); font-size: clamp(30px, 6vw, 40px);
+  font: 700 clamp(1.75rem, 4vw, 2.625rem)/1.15 var(--serif);
   margin: 0 0 6px;
 }
-.about-hero .role { margin: 0; font-size: 14px; color: var(--ink-faint); letter-spacing: .04em; }
+.about-hero .role { margin: 0; font-size: .875rem; color: var(--ink-faint); }
 
 .motto {
   margin: 0 0 8px; padding: 14px 18px;
   border-left: 3px solid var(--accent); background: var(--wash);
-  border-radius: 0 8px 8px 0;
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
   color: var(--ink-soft); font-size: 15px;
 }
 .intro { color: var(--ink); }
 
 section { padding: 26px 0 4px; }
 h2.section-title {
-  font-family: var(--serif); font-size: 22px; font-weight: 700;
+  font: 700 clamp(1.375rem, 2.5vw, 1.75rem)/1.3 var(--serif);
   margin: 0 0 16px; padding-bottom: 10px;
   border-bottom: 1px solid var(--line);
 }
 ul.plain { list-style: none; margin: 0; padding: 0; }
-ul.plain li { padding: 7px 0; border-bottom: 1px dashed var(--line); }
+ul.plain li { padding: 8px 0; border-bottom: 1px solid var(--line); }
 ul.plain li:last-child { border-bottom: none; }
 ul.plain .lead { color: var(--ink); }
 ul.plain .sub { color: var(--ink-faint); font-size: 14px; }
@@ -102,40 +58,29 @@ footer {
 }
 footer a { color: var(--ink-soft); text-decoration: none; }
 footer a:hover { color: var(--accent); }
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
+main a { color: var(--accent-deep); text-decoration: underline; text-underline-offset: .16em; }
+main a:hover { color: var(--ink); }
 
-.js .reveal { opacity: 0; transform: translateY(10px); transition: opacity .6s var(--ease-natural), transform .6s var(--ease-natural); }
-.js .reveal.visible { opacity: 1; transform: none; }
-@media (max-width: 640px) {
-  body { font-size: 16px; }
-  .nav-links { gap: 16px; }
-  header.about-hero { padding: 44px 0 24px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .js .reveal { opacity: 1; transform: none; transition: none; }
-  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
-}
 </style>
 {% include nav-assets.html %}
 </head>
-<body>
+<body class="editorial">
 {% include nav.html %}
 <div id="progress" aria-hidden="true"></div>
-<div class="page">
+<main class="reading-page">
 
   <header class="about-hero">
-    <img class="avatar" src="/img/avatar.svg" alt="Xplore-LAB 字母标识" data-en="Xplore-LAB wordmark" data-language-attribute="alt">
+    <span class="avatar" aria-hidden="true">X</span>
     <div>
       <h1>Kevin</h1>
       <p class="role" data-en="Xplore-LAB Founder · AI Applications · Industrial Data Intelligence">Xplore-LAB 主理人 · AI 应用开发 · 工业数据智能</p>
     </div>
   </header>
 
-  <p class="motto reveal" data-en="Bringing large language models from research papers into working products.">把大语言模型从论文读到落地，实现从研究到产品的完整闭环。</p>
-  <p class="intro reveal"><span data-en="Hi, I’m Kevin. I run Xplore-LAB, have a master’s degree in control engineering, and focus on AI applications and industrial data intelligence. I currently research LLMs for game algorithms as an intern at an internet company. This lab hosts my paper breakdowns, scientific figure guides, and the daily ">Hi，我是 Kevin，Xplore-LAB 主理人。控制工程专业硕士，专注于 AI 应用开发与工业数据智能，目前在互联网公司做游戏算法研究实习（LLM 方向）。这个实验室沉淀我的全部产出：论文拆解、科研绘图方法，以及每天自动更新的 </span><a href="https://xplore-lab.github.io/llm-tracker/" data-en="LLM Papers Tracker">大模型情报站</a><span data-en=".">。</span></p>
+  <p class="motto" data-en="Bringing large language models from research papers into working products.">把大语言模型从论文读到落地，实现从研究到产品的完整闭环。</p>
+  <p class="intro"><span data-en="Hi, I’m Kevin. I run Xplore-LAB, have a master’s degree in control engineering, and focus on AI applications and industrial data intelligence. I currently research LLMs for game algorithms as an intern at an internet company. This lab hosts my paper breakdowns, scientific figure guides, and the daily ">Hi，我是 Kevin，Xplore-LAB 主理人。控制工程专业硕士，专注于 AI 应用开发与工业数据智能，目前在互联网公司做游戏算法研究实习（LLM 方向）。这个实验室沉淀我的全部产出：论文拆解、科研绘图方法，以及每天自动更新的 </span><a href="https://xplore-lab.github.io/llm-tracker/" data-en="LLM Papers Tracker">大模型情报站</a><span data-en=".">。</span></p>
 
-  <section class="reveal">
+  <section>
     <h2 class="section-title" data-en="About Xplore-LAB">关于 Xplore-LAB</h2>
     <p class="intro" style="margin-bottom:14px"><span data-en="Xplore-LAB is a personal AI lab where I read papers, run experiments, and build tools. Find the work in the ">Xplore-LAB 是一个个人 AI 实验室，探索路线只有一条：读论文、做实验、出工具。所有产出以 </span><a href="https://github.com/Xplore-LAB" data-en="GitHub organization">GitHub 组织</a><span data-en=". Featured projects:">为家，代表项目：</span></p>
     <ul class="plain">
@@ -145,7 +90,7 @@ a:hover { text-decoration: underline; }
     </ul>
   </section>
 
-  <section class="reveal">
+  <section>
     <h2 class="section-title" data-en="Education">教育经历</h2>
     <ul class="plain">
       <li><span class="lead" data-en="Control Engineering">控制工程</span> <span class="sub" data-en="Master’s · Industrial Data Intelligence">硕士 · 工业数据智能方向</span></li>
@@ -153,7 +98,7 @@ a:hover { text-decoration: underline; }
     </ul>
   </section>
 
-  <section class="reveal">
+  <section>
     <h2 class="section-title" data-en="Technical Skills">技术能力</h2>
     <div class="cat">
       <h3 data-en="AI Engineering">AI 工程</h3>
@@ -173,7 +118,7 @@ a:hover { text-decoration: underline; }
     </div>
   </section>
 
-  <section class="reveal">
+  <section>
     <h2 class="section-title" data-en="Projects and Research">项目与研究</h2>
     <ul class="plain">
       <li>
@@ -211,7 +156,7 @@ a:hover { text-decoration: underline; }
     </ul>
   </section>
 
-  <section class="reveal">
+  <section>
     <h2 class="section-title" data-en="Honors and Awards">荣誉奖项</h2>
     <ul class="plain">
       <li><span class="lead" data-en="University awards for outstanding graduate student, graduate student leadership, and Youth League leadership">校级优秀研究生、优秀研究生干部、优秀团干部</span></li>
@@ -220,7 +165,7 @@ a:hover { text-decoration: underline; }
     </ul>
   </section>
 
-  <section class="reveal">
+  <section>
     <h2 class="section-title" data-en="Now">近期</h2>
     <ul class="plain">
       <li><span class="lead" data-en="OKC-SFT First-Author Paper">OKC-SFT 一作论文</span> <span class="sub" data-en="Under review at CAC 2026">投稿 CAC 2026 在审</span></li>
@@ -229,7 +174,7 @@ a:hover { text-decoration: underline; }
     </ul>
   </section>
 
-  <section class="reveal">
+  <section>
     <h2 class="section-title" data-en="Contact">联系</h2>
     <ul class="plain">
       <li><span class="lead"><a href="https://github.com/Xplore-LAB">GitHub · Xplore-LAB</a></span> <span class="sub" data-en="Projects and source code">项目与代码都在这里</span></li>
@@ -240,26 +185,11 @@ a:hover { text-decoration: underline; }
     <span>© 2026 Xplore-LAB</span>
     <span><a data-en="Home" href="/">首页</a> · <a href="/tags/" data-en="Writing">文章</a> · <a href="/figures/" data-en="Scientific Figures">绘图</a> · <a href="https://github.com/Xplore-LAB">GitHub</a></span>
   </footer>
-</div>
+</main>
 
 {% raw %}
 <script>
 (function () {
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-  if (reduced || !('IntersectionObserver' in window)) {
-    revealEls.forEach(function (el) { el.classList.add('visible'); });
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.1 });
-    revealEls.forEach(function (el, i) {
-      el.style.transitionDelay = (i % 6) * 60 + 'ms';
-      io.observe(el);
-    });
-  }
   var progress = document.getElementById('progress');
   function onScroll() {
     var h = document.documentElement;

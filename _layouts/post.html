@@ -6,186 +6,127 @@ layout: default
 {% assign post_language = page.lang | default: 'zh-CN' %}
 {% if blog_translation %}{% assign post_language = 'en' %}{% endif %}
 
-<!-- Image to hack wechat -->
-<!-- <img src="/img/icon_wechat.png" width="0" height="0"> -->
-<!-- <img src="{{ site.baseurl }}/{% if page.header-img %}{{ page.header-img }}{% else %}{{ site.header-img }}{% endif %}" width="0" height="0"> -->
-
-<!-- Post Header -->
-<style type="text/css">
-    header.intro-header{
-        position: relative;
-        background-image: url('{{ site.baseurl }}/{% if page.header-img %}{{ page.header-img }}{% else %}{{ site.header-img }}{% endif %}')
-    }
-
-    {% if page.header-mask %}
-    header.intro-header .header-mask{
-        width: 100%;
-        height: 100%;
-        position: absolute;
-        background: rgba(0,0,0, {{ page.header-mask }});
-    }
-    {% endif %}
-</style>
-<header class="intro-header" >
-    <div class="header-mask"></div>
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
-                <div class="post-heading">
-                    <div class="tags">
-                        {% for tag in page.tags %}
-                        {% assign tag_en = blog_translation.tags[forloop.index0] | default: tag %}
-                        <a class="tag" href="{{ site.baseurl }}/tags/#{{ tag }}" title="{{ tag | escape }}">{% include site-text.html en=tag_en zh=tag language=post_language %}</a>
-                        {% endfor %}
-                    </div>
-                    <h1{% if blog_translation %} data-zh="{{ page.title | escape }}"{% endif %}>{{ blog_translation.title | default: page.title | escape }}</h1>
-                    {% comment %}
-                        always create a h2 for keeping the margin , Hux
-                    {% endcomment %}
-                    {% comment %} if page.subtitle {% endcomment %}
-                    <h2 class="subheading"{% if blog_translation %} data-zh="{{ page.subtitle | escape }}"{% endif %}>{{ blog_translation.subtitle | default: page.subtitle | escape }}</h2>
-                    {% comment %} endif {% endcomment %}
-                    {% capture date_en %}on {{ page.date | date: "%B %-d, %Y" }}{% endcapture %}
-                    {% capture date_zh %}· {{ page.date | date: "%Y 年 %-m 月 %-d 日" }}{% endcapture %}
-                    <span class="meta">{% include site-text.html en='Posted by' zh='作者' language=post_language %} {{ page.author | default: site.title }} {% include site-text.html en=date_en zh=date_zh language=post_language %}</span>
-                </div>
-            </div>
+<main class="reading-page">
+    <header class="post-masthead">
+        <div class="tags">
+            {% for tag in page.tags %}
+            {% assign tag_en = blog_translation.tags[forloop.index0] | default: tag %}
+            <a class="tag" href="{{ site.baseurl }}/tags/#{{ tag }}" title="{{ tag | escape }}">{% include site-text.html en=tag_en zh=tag language=post_language %}</a>
+            {% endfor %}
         </div>
-    </div>
-</header>
+        <h1 class="post-title"{% if blog_translation %} data-zh="{{ page.title | escape }}"{% endif %}>{{ blog_translation.title | default: page.title | escape }}</h1>
+        {% if page.subtitle or blog_translation.subtitle %}
+        <p class="post-subtitle"{% if blog_translation %} data-zh="{{ page.subtitle | escape }}"{% endif %}>{{ blog_translation.subtitle | default: page.subtitle | escape }}</p>
+        {% endif %}
+        {% capture date_en %}on {{ page.date | date: "%B %-d, %Y" }}{% endcapture %}
+        {% capture date_zh %}· {{ page.date | date: "%Y 年 %-m 月 %-d 日" }}{% endcapture %}
+        <p class="post-meta">{% include site-text.html en='Posted by' zh='作者' language=post_language %} {{ page.author | default: site.title }} {% include site-text.html en=date_en zh=date_zh language=post_language %}</p>
+    </header>
 
-<!-- Post Content -->
-<article>
-    <div class="container">
-        <div class="row">
-
-    <!-- Post Container -->
-            <div class="
-                col-lg-8 col-lg-offset-2
-                col-md-10 col-md-offset-1
-                post-container">
-
-                {% if blog_translation %}
-                    <p><button type="button" class="btn btn-default btn-sm" id="post-language" aria-controls="post-body" data-set-site-language="zh-CN" lang="zh-CN" hidden>查看中文原文</button></p>
-                    <div id="post-body" lang="en">{{ blog_translation.markdown | markdownify }}</div>
-                    <template id="post-original">{{ content }}</template>
-                    <script defer src="{{ '/js/post-language.js' | relative_url }}?v={{ site.github.build_revision | default: 'language-2' }}"></script>
-                {% else %}
-                    {{ content }}
-                {% endif %}
-
-                <hr style="visibility: hidden;">
-
-                <ul class="pager">
-                    {% if page.previous.url %}
-                    {% include blog-translation.html post=page.previous %}
-                    <li class="previous">
-                        <a href="{{ page.previous.url | prepend: site.baseurl | replace: '//', '/' }}" data-toggle="tooltip" data-placement="top" title="{{ blog_translation.title | default: page.previous.title | escape }}"{% if blog_translation %} data-zh="{{ page.previous.title | escape }}" data-language-attribute="title"{% endif %}>
-                        {% include site-text.html en='Previous' zh='上一篇' language=post_language %}<br>
-                        <span{% if blog_translation %} data-zh="{{ page.previous.title | escape }}" data-en-lang="en" data-zh-lang="{{ page.previous.lang | default: 'zh-CN' }}"{% else %} lang="{{ page.previous.lang | default: 'zh-CN' }}"{% endif %}>{{ blog_translation.title | default: page.previous.title | escape }}</span>
-                        </a>
-                    </li>
-                    {% endif %}
-                    {% if page.next.url %}
-                    {% include blog-translation.html post=page.next %}
-                    <li class="next">
-                        <a href="{{ page.next.url | prepend: site.baseurl | replace: '//', '/' }}" data-toggle="tooltip" data-placement="top" title="{{ blog_translation.title | default: page.next.title | escape }}"{% if blog_translation %} data-zh="{{ page.next.title | escape }}" data-language-attribute="title"{% endif %}>
-                        {% include site-text.html en='Next' zh='下一篇' language=post_language %}<br>
-                        <span{% if blog_translation %} data-zh="{{ page.next.title | escape }}" data-en-lang="en" data-zh-lang="{{ page.next.lang | default: 'zh-CN' }}"{% else %} lang="{{ page.next.lang | default: 'zh-CN' }}"{% endif %}>{{ blog_translation.title | default: page.next.title | escape }}</span>
-                        </a>
-                    </li>
-                    {% endif %}
-                </ul>
-
-
-                <!--Gitalk评论start  -->
-                {% if site.gitalk.enable %}
-                <!-- 引入Gitalk评论插件  -->
-                <link rel="stylesheet" href="https://unpkg.com/gitalk/dist/gitalk.css">
-                <script src="https://unpkg.com/gitalk@latest/dist/gitalk.min.js"></script>
-                <div id="gitalk-container"></div>
-                <!-- 引入一个生产md5的js，用于对id值进行处理，防止其过长 -->
-                <!-- Thank DF:https://github.com/NSDingFan/NSDingFan.github.io/issues/3#issuecomment-407496538 -->
-                <script src="{{ site.baseurl }}/js/md5.min.js"></script>
-                <script type="text/javascript">
-                    var gitalk = new Gitalk({
-                    clientID: '{{site.gitalk.clientID}}',
-                    clientSecret: '{{site.gitalk.clientSecret}}',
-                    repo: '{{site.gitalk.repo}}',
-                    owner: '{{site.gitalk.owner}}',
-                    admin: ['{{site.gitalk.admin}}'],
-                    distractionFreeMode: {{site.gitalk.distractionFreeMode}},
-                    id: md5(location.pathname),
-                    });
-                    gitalk.render('gitalk-container');
-                </script>
-                {% endif %}
-                <!-- Gitalk end -->
-
-                {% if site.disqus_username %}
-                <!-- disqus 评论框 start -->
-                <div class="comment">
-                    <div id="disqus_thread" class="disqus-thread"></div>
-                </div>
-                <!-- disqus 评论框 end -->
-                {% endif %}
-
-            </div>  
-
-    <!-- Side Catalog Container -->
+    <article class="post-container">
+        {% if blog_translation %}
+        <p class="post-switch"><button type="button" class="btn btn-default btn-sm" id="post-language" aria-controls="post-body" data-set-site-language="zh-CN" lang="zh-CN" hidden>查看中文原文</button></p>
+        {% endif %}
         {% if page.catalog %}
-            <div class="
-                col-lg-2 col-lg-offset-0
-                visible-lg-block
-                sidebar-container
-                catalog-container">
-                <div class="side-catalog">
-                    <hr class="hidden-sm hidden-xs">
-                    <h5>
-                        <a class="catalog-toggle" href="#">{% include site-text.html en='CATALOG' zh='目录' language=post_language %}</a>
-                    </h5>
-                    <ul class="catalog-body"></ul>
-                </div>
-            </div>
+        <details class="post-catalog" hidden>
+            <summary>{% include site-text.html en='Table of contents' zh='目录' language=post_language %}</summary>
+            <ul class="catalog-body"></ul>
+        </details>
+        {% endif %}
+        {% if blog_translation %}
+        <div id="post-body" lang="en">{{ blog_translation.markdown | markdownify }}</div>
+        <template id="post-original">{{ content }}</template>
+        <script defer src="{{ '/js/post-language.js' | relative_url }}?v={{ site.github.build_revision | default: 'language-3' }}"></script>
+        {% else %}
+        <div id="post-body" lang="{{ post_language }}">{{ content }}</div>
         {% endif %}
 
-    <!-- Sidebar Container -->
-            <div class="
-                col-lg-8 col-lg-offset-2
-                col-md-10 col-md-offset-1
-                sidebar-container">
+        <ul class="pager">
+            {% if page.previous.url %}
+            {% include blog-translation.html post=page.previous %}
+            <li class="previous">
+                <a href="{{ page.previous.url | prepend: site.baseurl | replace: '//', '/' }}" data-toggle="tooltip" data-placement="top" title="{{ blog_translation.title | default: page.previous.title | escape }}"{% if blog_translation %} data-zh="{{ page.previous.title | escape }}" data-language-attribute="title"{% endif %}>
+                {% include site-text.html en='Previous' zh='上一篇' language=post_language %}<br>
+                <span{% if blog_translation %} data-zh="{{ page.previous.title | escape }}" data-en-lang="en" data-zh-lang="{{ page.previous.lang | default: 'zh-CN' }}"{% else %} lang="{{ page.previous.lang | default: 'zh-CN' }}"{% endif %}>{{ blog_translation.title | default: page.previous.title | escape }}</span>
+                </a>
+            </li>
+            {% endif %}
+            {% if page.next.url %}
+            {% include blog-translation.html post=page.next %}
+            <li class="next">
+                <a href="{{ page.next.url | prepend: site.baseurl | replace: '//', '/' }}" data-toggle="tooltip" data-placement="top" title="{{ blog_translation.title | default: page.next.title | escape }}"{% if blog_translation %} data-zh="{{ page.next.title | escape }}" data-language-attribute="title"{% endif %}>
+                {% include site-text.html en='Next' zh='下一篇' language=post_language %}<br>
+                <span{% if blog_translation %} data-zh="{{ page.next.title | escape }}" data-en-lang="en" data-zh-lang="{{ page.next.lang | default: 'zh-CN' }}"{% else %} lang="{{ page.next.lang | default: 'zh-CN' }}"{% endif %}>{{ blog_translation.title | default: page.next.title | escape }}</span>
+                </a>
+            </li>
+            {% endif %}
+        </ul>
 
-                <!-- Featured Tags -->
-                {% if site.featured-tags %}
-                <section>
-                    <hr class="hidden-sm hidden-xs">
-                    <h5><a href="/tags/">FEATURED TAGS</a></h5>
-                    <div class="tags">
-        				{% for tag in site.tags %}
-                            {% if tag[1].size > site.featured-condition-size %}
-                <a href="/tags/#{{ tag[0] }}" title="{{ tag[0] }}" rel="{{ tag[1].size }}">
-                                    {{ tag[0] }}
-                                </a>
-                            {% endif %}
-        				{% endfor %}
-        			</div>
-                </section>
-                {% endif %}
 
-                <!-- Friends Blog -->
-                {% if site.friends %}
-                <hr>
-                <h5>FRIENDS</h5>
-                <ul class="list-inline">
-                    {% for friend in site.friends %}
-                        <li><a href="{{friend.href}}">{{friend.title}}</a></li>
-                    {% endfor %}
-                </ul>
-                {% endif %}
-            </div>
+        <!--Gitalk评论start  -->
+        {% if site.gitalk.enable %}
+        <!-- 引入Gitalk评论插件  -->
+        <link rel="stylesheet" href="https://unpkg.com/gitalk/dist/gitalk.css">
+        <script src="https://unpkg.com/gitalk@latest/dist/gitalk.min.js"></script>
+        <div id="gitalk-container"></div>
+        <!-- 引入一个生产md5的js，用于对id值进行处理，防止其过长 -->
+        <!-- Thank DF:https://github.com/NSDingFan/NSDingFan.github.io/issues/3#issuecomment-407496538 -->
+        <script src="{{ site.baseurl }}/js/md5.min.js"></script>
+        <script type="text/javascript">
+            var gitalk = new Gitalk({
+            clientID: '{{site.gitalk.clientID}}',
+            clientSecret: '{{site.gitalk.clientSecret}}',
+            repo: '{{site.gitalk.repo}}',
+            owner: '{{site.gitalk.owner}}',
+            admin: ['{{site.gitalk.admin}}'],
+            distractionFreeMode: {{site.gitalk.distractionFreeMode}},
+            id: md5(location.pathname),
+            });
+            gitalk.render('gitalk-container');
+        </script>
+        {% endif %}
+        <!-- Gitalk end -->
+
+        {% if site.disqus_username %}
+        <!-- disqus 评论框 start -->
+        <div class="comment">
+            <div id="disqus_thread" class="disqus-thread"></div>
         </div>
-    </div>
-</article>
+        <!-- disqus 评论框 end -->
+        {% endif %}
+    </article>
+    {% if site.featured-tags or site.friends %}
+    <aside class="sidebar-container">
+        <!-- Featured Tags -->
+        {% if site.featured-tags %}
+        <section>
+            <hr class="hidden-sm hidden-xs">
+            <h5><a href="/tags/">FEATURED TAGS</a></h5>
+            <div class="tags">
+				{% for tag in site.tags %}
+                    {% if tag[1].size > site.featured-condition-size %}
+        <a href="/tags/#{{ tag[0] }}" title="{{ tag[0] }}" rel="{{ tag[1].size }}">
+                            {{ tag[0] }}
+                        </a>
+                    {% endif %}
+				{% endfor %}
+			</div>
+        </section>
+        {% endif %}
+
+        <!-- Friends Blog -->
+        {% if site.friends %}
+        <hr>
+        <h5>FRIENDS</h5>
+        <ul class="list-inline">
+            {% for friend in site.friends %}
+                <li><a href="{{friend.href}}">{{friend.title}}</a></li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </aside>
+    {% endif %}
+</main>
 
 
 {% if site.disqus_username %}
@@ -227,7 +168,7 @@ layout: default
         //   placement: 'right',
         //   icon: '#'
         // };
-        anchors.add().remove('.intro-header h1').remove('.subheading').remove('.sidebar-container h5');
+        anchors.add('#post-body h2, #post-body h3, #post-body h4, #post-body h5, #post-body h6');
     })
 </script>
 <style>

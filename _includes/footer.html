@@ -214,50 +214,25 @@
 
 
 
-<!-- Side Catalog -->
 {% if page.catalog %}
-<script type="text/javascript">
-    function generateCatalog (selector) {
-        var P = $('div.post-container'),a,n,t,l,i,c;
-        a = P.find('h1[id],h2[id],h3[id],h4[id],h5[id],h6[id]');
-        a.each(function () {
-            n = $(this).prop('tagName').toLowerCase();
-            i = "#"+$(this).prop('id');
-            t = $(this).text();
-            c = $('<a rel="nofollow">').attr('href', i).text(t);
-            l = $('<li class="'+n+'_nav"></li>').append(c);
-            $(selector).append(l);
-        });
-        return true;    
+<script>
+    function generateCatalog() {
+        const catalog = document.querySelector('.post-catalog');
+        if (!catalog) return;
+        const list = catalog.querySelector('.catalog-body');
+        const headings = document.querySelectorAll('#post-body :is(h2, h3, h4, h5, h6)[id]');
+        list.replaceChildren(...Array.from(headings, heading => {
+            const link = document.createElement('a');
+            link.href = '#' + encodeURIComponent(heading.id);
+            link.textContent = heading.textContent.trim();
+            const item = document.createElement('li');
+            if (heading.tagName !== 'H2') item.className = 'catalog-subsection';
+            item.append(link);
+            return item;
+        }));
+        catalog.hidden = !headings.length;
     }
-
-    generateCatalog(".catalog-body");
-
-    // toggle side catalog
-    $(".catalog-toggle").click((function(e){
-        e.preventDefault();
-        $('.side-catalog').toggleClass("fold")
-    }))
-
-    /*
-     * Doc: https://github.com/davist11/jQuery-One-Page-Nav
-     * Fork by Hux to support padding
-     */
-    async("{{ '/js/jquery.nav.js' | prepend: site.baseurl }}", function () {
-        $('.catalog-body').onePageNav({
-            currentClass: "active",
-            changeHash: !1,
-            easing: "swing",
-            filter: "",
-            scrollSpeed: 700,
-            scrollOffset: 0,
-            scrollThreshold: .2,
-            begin: null,
-            end: null,
-            scrollChange: null,
-            padding: 80
-        });
-    });
+    generateCatalog();
 </script>
 {% endif %}
 

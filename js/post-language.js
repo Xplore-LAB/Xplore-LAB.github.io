@@ -17,11 +17,7 @@
     button.textContent = showingOriginal ? 'Read in English' : '查看中文原文';
     button.lang = showingOriginal ? 'en' : 'zh-CN';
     button.dataset.setSiteLanguage = button.lang;
-    const catalog = document.querySelector('.catalog-body');
-    if (catalog && typeof generateCatalog === 'function') {
-      catalog.replaceChildren();
-      generateCatalog('.catalog-body');
-    }
+    if (typeof generateCatalog === 'function') generateCatalog();
   }
 
   showLanguage(document.documentElement.lang);
