@@ -1,5 +1,5 @@
 {
-    "generated_at": "2026-12-02T22:47:51.128280+00:00",
+    "generated_at": "2026-12-04T02:02:03.168541+00:00",
     "items": [
         {
             "desc": "大模型论文追踪·公司研究动态·论文速览",
@@ -98,6 +98,16 @@
             "group": "大项目"
         },
         {
+            "desc": "个人 Agent Skills 工具箱（WorkBuddy / Claude Code 可复用技能）",
+            "badge": "JavaScript",
+            "stars": 1,
+            "featured": false,
+            "path": "https://github.com/Xplore-LAB/Xplore-LAB-skills",
+            "emoji": "🟨",
+            "title": "Xplore-LAB-skills",
+            "group": "Agent 技能"
+        },
+        {
             "desc": "🩺💻 Claude Code 电脑健康检查技能：快速/深度双模式，保守阈值，只读安全",
             "badge": "Python",
             "stars": 1,
@@ -115,16 +125,6 @@
             "path": "https://github.com/Xplore-LAB/openclaw-scholar-pack",
             "emoji": "🟨",
             "title": "openclaw-scholar-pack",
-            "group": "Agent 技能"
-        },
-        {
-            "desc": "个人 Agent Skills 工具箱（WorkBuddy / Claude Code 可复用技能）",
-            "badge": "JavaScript",
-            "stars": 1,
-            "featured": false,
-            "path": "https://github.com/Xplore-LAB/Xplore-LAB-skills",
-            "emoji": "🟨",
-            "title": "Xplore-LAB-skills",
             "group": "Agent 技能"
         },
         {
