@@ -1,5 +1,5 @@
 {
-    "generated_at": "2026-12-20T06:32:13.686459+00:00",
+    "generated_at": "2026-12-21T02:47:59.309570+00:00",
     "items": [
         {
             "desc": "大模型论文追踪·公司研究动态·论文速览",
@@ -38,16 +38,6 @@
             "group": "站点"
         },
         {
-            "desc": "🤖 大模型情报局 | 每日自动追踪 arXiv 前沿论文：13k+ 论文、34 个实验室、模型时间线与学习路径",
-            "badge": "HTML",
-            "stars": 5,
-            "featured": false,
-            "path": "https://github.com/Xplore-LAB/llm-tracker",
-            "emoji": "🌐",
-            "title": "llm-tracker",
-            "group": "大项目"
-        },
-        {
             "desc": "每日科技新闻自动聚合 - 多源抓取/自动摘要/定时更新",
             "badge": "Python",
             "stars": 0,
@@ -55,6 +45,16 @@
             "path": "https://github.com/Xplore-LAB/tech-news",
             "emoji": "🐍",
             "title": "tech-news",
+            "group": "大项目"
+        },
+        {
+            "desc": "🤖 大模型情报局 | 每日自动追踪 arXiv 前沿论文：13k+ 论文、34 个实验室、模型时间线与学习路径",
+            "badge": "HTML",
+            "stars": 5,
+            "featured": false,
+            "path": "https://github.com/Xplore-LAB/llm-tracker",
+            "emoji": "🌐",
+            "title": "llm-tracker",
             "group": "大项目"
         },
         {
@@ -98,6 +98,16 @@
             "group": "大项目"
         },
         {
+            "desc": "🩺💻 电脑体检 Agent Skill：只读检查性能、磁盘、网络、硬件与系统，生成可交互离线 HTML 报告，支持 Windows / macOS / Linux",
+            "badge": "Python",
+            "stars": 1,
+            "featured": false,
+            "path": "https://github.com/Xplore-LAB/pc-doctor",
+            "emoji": "🐍",
+            "title": "pc-doctor",
+            "group": "Agent 技能"
+        },
+        {
             "desc": "个人 Agent Skills 工具箱（WorkBuddy / Claude Code 可复用技能）",
             "badge": "JavaScript",
             "stars": 1,
@@ -105,16 +115,6 @@
             "path": "https://github.com/Xplore-LAB/Xplore-LAB-skills",
             "emoji": "🟨",
             "title": "Xplore-LAB-skills",
-            "group": "Agent 技能"
-        },
-        {
-            "desc": "🩺💻 Claude Code 电脑健康检查技能：快速/深度双模式，保守阈值，只读安全",
-            "badge": "Python",
-            "stars": 1,
-            "featured": false,
-            "path": "https://github.com/Xplore-LAB/pc-doctor",
-            "emoji": "🐍",
-            "title": "pc-doctor",
             "group": "Agent 技能"
         },
         {
