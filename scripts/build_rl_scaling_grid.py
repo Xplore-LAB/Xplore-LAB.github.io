@@ -1,26 +1,7 @@
-"""Generate publication-grade 2x4 dual-Y-axis RL Scaling grid figure (PNG, SVG, PDF)."""
-
 from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
-
-plt.rcParams.update({
-    "font.family": "serif",
-    "font.serif": ["Latin Modern Roman", "DejaVu Serif", "Times New Roman"],
-    "mathtext.fontset": "cm",
-    "axes.linewidth": 0.9,
-    "axes.edgecolor": "#222222",
-    "figure.dpi": 300,
-    "savefig.dpi": 300,
-})
-
-COLOR_SCORE = "#33496b"
-COLOR_STEPS = "#c2574c"
-COLOR_AXIS  = "#222222"
-COLOR_GRID  = "#e6e6e6"
-COLOR_YLEFT = "#5a6675"
-
 PANELS = [
     ("Coding Experience",
      [0.12, 0.25, 0.37, 0.40, 0.50, 0.47, 0.49, 0.65, 0.60, 0.59, 0.54, 0.64, 0.62, 0.64, 0.72, 0.85, 0.60, 0.90, 0.81, 0.78, 0.89, 0.88],
@@ -48,77 +29,64 @@ PANELS = [
      [0.09, 0.18, 0.17, 0.29, 0.46, 0.65, 0.76, 0.71, 0.78, 0.85, 0.81, 0.80, 0.81, 0.78, 0.80]),
 ]
 
+# Run python draw.py with NumPy and matplotlib. Lato is optional.
+# Source: Xplore-LAB blog, scripts/build_rl_scaling_grid.py (2b3ab6d).
+# Illustrative coordinates only. No calibration to actual steps or FLOPs.
+plt.rcParams.update({'font.family':['Lato','DejaVu Sans'], 'pdf.fonttype':42,
+                     'svg.fonttype':'path','text.color':'#182D42'})
+blue, orange = '#115B9F', '#C55319'
+styles = [dict(color=blue, lw=2.1), dict(color=orange, lw=1.85, ls=(0,(3,1.6)))]
+output = Path.cwd()
+if "__file__" in globals() and Path(__file__).name == "build_rl_scaling_grid.py":
+    output = Path(__file__).resolve().parents[1] / "img" / "figures"
+output.mkdir(parents=True, exist_ok=True)
 
-def main() -> None:
-    fig, axes = plt.subplots(2, 4, figsize=(13.2, 5.2))
-    fig.patch.set_facecolor("white")
-
-    for idx, (title, score, steps) in enumerate(PANELS):
-        row, col = divmod(idx, 4)
-        ax = axes[row, col]
-        ax2 = ax.twinx()
-
-        x = np.linspace(0.03, 0.97, len(score))
-        ax.set_xlim(0, 1)
-        ax.set_ylim(0, 1.02)
-        ax2.set_ylim(0, 1.02)
-
-        yticks = [0.2, 0.4, 0.6, 0.8]
-        ax.set_yticks(yticks)
-        ax2.set_yticks(yticks)
-        ax.set_xticks([])
-        ax.set_xticklabels([])
-        ax.set_yticklabels([])
-        ax2.set_yticklabels([])
-
-        ax.yaxis.grid(True, color=COLOR_GRID, linewidth=0.65, zorder=0)
-        ax.set_axisbelow(True)
-
-        ax.tick_params(axis="y", direction="out", length=3, width=0.7, color="#666666")
-        ax2.tick_params(axis="y", direction="out", length=3, width=0.7, color="#666666")
-
-        for a in (ax, ax2):
-            a.spines["top"].set_visible(False)
-            a.spines["bottom"].set_color(COLOR_AXIS)
-            a.spines["bottom"].set_linewidth(0.9)
-            a.spines["left"].set_color(COLOR_AXIS)
-            a.spines["left"].set_linewidth(0.9)
-            a.spines["right"].set_color(COLOR_AXIS)
-            a.spines["right"].set_linewidth(0.9)
-
-        ax.plot(x, score, color=COLOR_SCORE, linewidth=1.45, linestyle="-", zorder=3)
-        ax2.plot(x, steps, color=COLOR_STEPS, linewidth=1.3, linestyle=(0, (3.2, 2.0)), zorder=2)
-
-        ax.plot(0, 1.02, marker="^", markersize=4.5, color=COLOR_AXIS,
-                transform=ax.get_xaxis_transform(), clip_on=False, zorder=5)
-        if col == 3:
-            ax.plot(1, 1.02, marker="^", markersize=4.5, color=COLOR_AXIS,
-                    transform=ax.get_xaxis_transform(), clip_on=False, zorder=5)
-
-        ax.set_title(title, fontsize=11.5, color="#1a1a1a", pad=7)
-        ax.set_xlabel("RL FLOPs", fontsize=10.5, color="#1a1a1a", labelpad=6)
-
-        if col == 0:
-            ax.set_ylabel("Score (%)", fontsize=10.5, color=COLOR_YLEFT, labelpad=6)
-        if col == 3:
-            ax2.set_ylabel("Avg. steps", fontsize=10.5, color=COLOR_STEPS, labelpad=10, rotation=90)
-
-        if idx == 0:
-            handles = [
-                Line2D([0], [0], color=COLOR_SCORE, lw=1.5, ls="-", label="Score"),
-                Line2D([0], [0], color=COLOR_STEPS, lw=1.35, ls=(0, (3.2, 2.0)), label="Avg. steps"),
-            ]
-            ax.legend(handles=handles, loc="upper left", frameon=False,
-                      fontsize=9.5, handlelength=2.0, borderaxespad=0.4, labelspacing=0.35)
-
-    plt.tight_layout(w_pad=1.5, h_pad=1.4)
-
-    out_dir = Path(__file__).resolve().parent.parent / "img" / "figures"
-    for ext in ("png", "svg", "pdf"):
-        out = out_dir / f"rl-scaling-grid.{ext}"
-        fig.savefig(out, bbox_inches="tight", facecolor="white", pad_inches=0.18)
-        print("Saved:", out)
-
-
-if __name__ == "__main__":
-    main()
+def draw(split):
+    fig=plt.figure(figsize=(13.2,5.9), facecolor='white')
+    fig.text(.042,.935,'RL scaling across tasks',size=18,weight='bold',va='center')
+    handles=[Line2D([],[],**s) for s in styles]
+    labels=['Score','Average steps'] if split else ['Score  (left)','Average steps  (right)']
+    fig.legend(handles,labels,loc='center right',bbox_to_anchor=(.97,.934),
+               ncol=2, frameon=False, fontsize=12, handlelength=2.6)
+    fig.add_artist(Line2D([.042,.958],[.895,.895],transform=fig.transFigure,color='#BCCAD4',lw=.8))
+    for i,(name,score,steps) in enumerate(PANELS):
+        assert len(score)==len(steps) and np.isfinite([score,steps]).all()
+        row,col=divmod(i,4)
+        left=.043+.235*col
+        y=.526-.392*row
+        w=.211
+        fig.text(left,y+.309,chr(97+i),size=14,weight='bold',color='#587184')
+        fig.text(left+.018,y+.309,name,size=11.25,weight='bold')
+        x=np.linspace(.03,.97,len(score))
+        for k,vals in enumerate([score,steps]):
+            if split:
+                ax=fig.add_axes([left,y+.156*(1-k),w,.133])
+            elif k==0:
+                ax=fig.add_axes([left,y,w,.284])
+                first=ax
+            else:
+                ax=first.twinx()
+            ax.set(xlim=(0,1),ylim=(0,1.02),xticks=[])
+            ticks=[0,1] if split else [0,.25,.5,.75,1]
+            ax.set_yticks(ticks)
+            ax.set_yticklabels([f'{v:g}' if v in [0,.5,1] else '' for v in ticks])
+            ax.tick_params(length=0,pad=5,labelsize=10,colors=styles[k]['color'],
+                           labelleft=col==0 and (split or k==0),labelright=col==3 and k==1 and not split)
+            for spine in ax.spines.values():
+                spine.set_visible(False)
+            if split or not k:
+                ax.grid(axis='y',lw=.75,color='#DAE2E9')
+                ax.set_axisbelow(True)
+                if split:
+                    ax.axhline(.5,color='#E6EDF1',lw=.7,ls=':')
+            ax.plot(x,vals,**styles[k])
+            ax.plot(x[-1],vals[-1],marker='s' if k else 'o',ms=5.2,
+                    mec='white',mew=.75,color=styles[k]['color'])
+    fig.text(.5,.044,'Increasing RL FLOPs  →     ·     Illustrative data, both metrics on a 0–1 scale',
+             size=11.5,ha='center',color='#455D70')
+    for fmt in ('png','svg','pdf'):
+        fig.savefig(output / (("rl-scaling-split" if split else "rl-scaling-grid")+"."+fmt),dpi=300)
+    plt.close(fig)
+if __name__=='__main__':
+    for split in (False,True):
+        draw(split)

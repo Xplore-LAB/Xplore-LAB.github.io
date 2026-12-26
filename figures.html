@@ -1175,58 +1175,9 @@ fig.savefig("fig_arch.pdf")</code></pre>
       <summary><h3 data-page-node-id="sDBW0YBMnK7AEO4chl3L31"><span class="fnum" data-page-node-id="vON68TQVjzt6d4voOF65pu">03</span>训练曲线对比（折线图）</h3><span class="chev" aria-hidden="true">›</span></summary>
       <div class="card-body">
 
-      <p class="why" data-page-node-id="kjKajBF8ZL7yUDF3F3RZUK">多方法对比的主图。主线用实线与不确定性带，基线用虚线区分。此处固定 ±1.2 为示意范围，并非从重复实验估计的置信区间；真实统计示例见 D6。</p>
-      <svg viewBox="0 0 632 252" role="img" aria-label="训练曲线对比示例图" data-page-node-id="UJXxBNVvZmj3Zp4B8TBBgq">
-        <!-- 网格线 -->
-        <g stroke="#e5e9ee" stroke-width="1" data-page-node-id="G2qGorpkPq1hSKPESTO8Qs">
-          <line x1="58" y1="172.4" x2="606" y2="172.4" data-page-node-id="diWEz0wDrhFBi36E8bEqTf"/>
-          <line x1="58" y1="138.9" x2="606" y2="138.9" data-page-node-id="AsEJrFKFZzJE3Rj7LQloWd"/>
-          <line x1="58" y1="105.4" x2="606" y2="105.4" data-page-node-id="JpEgvtPzroXCHAGnegAskF"/>
-          <line x1="58" y1="71.9" x2="606" y2="71.9" data-page-node-id="ZCiCXECYmuEjBjLqRu322l"/>
-          <line x1="58" y1="38.4" x2="606" y2="38.4" data-page-node-id="RHLocokgW2mSvayrRnTqE0"/>
-        </g>
-        <!-- 置信带 -->
-        <path d="M58,36 C113,108 168,140 223,151 C278,158 440,160 606,162 L606,175 C440,173 278,172 223,166 C168,158 113,128 58,50 Z"
-              fill="#0072B2" opacity="0.14" data-page-node-id="WsJMYvBUlNxUwPyZmgjj5E"/>
-        <!-- 基线：未微调，水平虚线 -->
-        <line x1="58" y1="42.2" x2="606" y2="42.2" stroke="#999999" stroke-width="1.4" stroke-dasharray="5 4" data-page-node-id="anpGAcjUmY7lLpfVmLw7tv"/>
-        <!-- QA-SFT 基线 -->
-        <path d="M58,42.2 C130,55 240,74 333,81.5 C430,87 520,86 606,85.1"
-              fill="none" stroke="#E69F00" stroke-width="2" data-page-node-id="U4zAs8S4PpaBRtjn5KoyE3"/>
-        <!-- OKC-SFT -->
-        <path d="M58,42.2 C113,118 168,152 223,163 C278,168 440,168.5 606,168.4"
-              fill="none" stroke="#0072B2" stroke-width="2.4" data-page-node-id="qNfXGgRaNsUP5ap3ETqZyA"/>
-        <!-- 坐标轴 -->
-        <g stroke="#24292f" stroke-width="1.1" data-page-node-id="D4jGP2xMvTw8poP6XKaTkM">
-          <line x1="58" y1="18" x2="58" y2="206" data-page-node-id="64c9FHnEHZu0BJSYN60Cr3"/>
-          <line x1="58" y1="206" x2="606" y2="206" data-page-node-id="Q9O6xImMrZa1p0cuxOCUFi"/>
-        </g>
-        <!-- 刻度 -->
-        <g font-family="Georgia, serif" font-size="10" fill="#57606a" data-page-node-id="MwzB61RRCVMsf8zHRcTrRq">
-          <text x="50" y="176" text-anchor="end" data-page-node-id="gWhY3ySGRHg3DrUSA2D16P">15</text>
-          <text x="50" y="142.5" text-anchor="end" data-page-node-id="FA1r1IjDzvQTEFLX2nMqTC">20</text>
-          <text x="50" y="109" text-anchor="end" data-page-node-id="6vVJobB5c1kp1psi6snJtM">25</text>
-          <text x="50" y="75.5" text-anchor="end" data-page-node-id="xuWmSteFHYSFvwee1yCOPB">30</text>
-          <text x="50" y="42" text-anchor="end" data-page-node-id="CZZyF6Q0hnIyafaeU4B5zI">35</text>
-          <text x="58" y="220" text-anchor="middle" data-page-node-id="FKsCVlks9SoXGAGnN1aH7Q">0</text>
-          <text x="168" y="220" text-anchor="middle" data-page-node-id="sz5nx2HjLuyEJyAZLrOeMv">10</text>
-          <text x="277" y="220" text-anchor="middle" data-page-node-id="EpSDILQx24GPgBvg6PveJi">20</text>
-          <text x="387" y="220" text-anchor="middle" data-page-node-id="dgFr3TS88VAAm2wyo4QqT6">30</text>
-          <text x="496" y="220" text-anchor="middle" data-page-node-id="67Je09J80BCrBC7DcUsJ32">40</text>
-          <text x="606" y="220" text-anchor="middle" data-page-node-id="AU9ePF92bxEp2SevbNRSnK">50</text>
-        </g>
-        <text x="332" y="240" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#24292f" data-page-node-id="TBFASYQa13blmvLYjllScc">Training Steps (epoch)</text>
-        <text x="16" y="112" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#24292f" transform="rotate(-90 16 112)" data-page-node-id="CKtzk4xFNnttNbgbNoxDUB">Hallucination Rate (%)</text>
-        <!-- 图例 -->
-        <g font-family="Georgia, serif" font-size="10.5" fill="#24292f" data-page-node-id="FyuS559v7V3mm86u7u7sKz">
-          <line x1="430" y1="34" x2="452" y2="34" stroke="#0072B2" stroke-width="2.4" data-page-node-id="IeFKU9hZxonVTHFI4fJwHc"/>
-          <text x="458" y="38" data-page-node-id="sS6poq9ckdZg5fyGDIXENU">OKC-SFT (ours)</text>
-          <line x1="430" y1="52" x2="452" y2="52" stroke="#E69F00" stroke-width="2" data-page-node-id="XLDnExZo9Fi6nGmnl6TApF"/>
-          <text x="458" y="56" data-page-node-id="YDBB3jIKMa8pJTL2FpCDeP">QA-SFT baseline</text>
-          <line x1="430" y1="70" x2="452" y2="70" stroke="#999999" stroke-width="1.4" stroke-dasharray="5 4" data-page-node-id="9AZE9jtw9KOZC0tWAsC7tZ"/>
-          <text x="458" y="74" data-page-node-id="N5J0QPG4GALVvvs4s1McnF">Base model</text>
-        </g>
-      </svg>
+      <p class="why">示意数据。三条曲线从同一起点出发，右端直接标出方法和末轮数值。蓝色带固定为 ±1.2 个百分点，仅示意范围，不能用来判断统计显著性。</p>
+      <a href="/img/figures/training-curves.png" target="_blank" rel="noopener"><img class="advanced-preview" src="/img/figures/training-curves.svg" alt="训练曲线" loading="lazy"></a>
+      <p class="paper-provenance">下载训练曲线 · <a href="/img/figures/training-curves.png" download>PNG（300 DPI）</a> · <a href="/img/figures/training-curves.svg" download>SVG</a> · <a href="/img/figures/training-curves.pdf" download>PDF</a></p>
       <details class="code" data-page-node-id="oBSMhNQKw8JzXJggDZcz13">
         <summary data-page-node-id="fbdjAmy0ZpZqeUrEByxtYc">查看 matplotlib 代码</summary>
         <div class="code-wrap" data-page-node-id="S1GBCBnGiDishh5igGVWRR">
@@ -1239,21 +1190,36 @@ okc = 34.4 - (34.4 - 15.6) * (1 - np.exp(-epochs / 8))
 qa = 34.4 - 6.4 * (1 - np.exp(-epochs / 20))
 base = np.full_like(epochs, 34.4, dtype=float)
 
-fig, ax = plt.subplots(figsize=(3.5, 2.6))
-ax.fill_between(epochs, okc - 1.2, okc + 1.2,
-                color="#0072B2", alpha=0.15, linewidth=0)
-ax.plot(epochs, okc, color="#0072B2", lw=1.8, label="OKC-SFT (ours)")
-ax.plot(epochs, qa, color="#E69F00", lw=1.4, label="QA-SFT baseline")
-ax.plot(epochs, base, color="#999999", lw=1.1, ls="--", label="Base model")
+plt.rcParams.update({
+    "font.family": ["Lato", "DejaVu Sans"], "font.size": 12,
+    "text.color": "#182D42", "axes.labelcolor": "#182D42",
+    "xtick.color": "#455D70", "ytick.color": "#455D70",
+    "axes.spines.top": False, "axes.spines.right": False,
+    "axes.spines.left": False, "axes.spines.bottom": False,
+    "xtick.major.size": 0, "ytick.major.size": 0,
+    "axes.axisbelow": True, "pdf.fonttype": 42,
+})
+blue, orange, slate = "#115B9F", "#C55319", "#53687B"
 
-ax.set_xlabel("Training Steps (epoch)")
-ax.set_ylabel("Hallucination Rate (%)")
-ax.set_ylim(10, 38)
-ax.spines[["top", "right"]].set_visible(False)
-ax.grid(axis="y", lw=0.6, color="#e5e9ee")
-ax.set_axisbelow(True)
-ax.legend(loc="upper right")
-fig.savefig("fig1_curve.pdf")</code></pre>
+fig, ax = plt.subplots(figsize=(8, 4), layout="constrained")
+ax.fill_between(epochs, okc-1.2, okc+1.2, color=blue, alpha=.13, lw=0)
+for name, values, color, line in [
+    ("Base", base, slate, ":"),
+    ("QA-SFT", qa, orange, "--"),
+    ("OKC-SFT", okc, blue, "-"),
+]:
+    ax.plot(epochs, values, color=color, ls=line, lw=2.2)
+    ax.plot(epochs[-1], values[-1], "o", color=color, ms=6)
+    ax.annotate(f"{name}   {values[-1]:.1f}%", (epochs[-1], values[-1]),
+                xytext=(9, 0), textcoords="offset points",
+                va="center", color=color, weight="bold")
+ax.set(xlim=(0, 69), ylim=(10, 37), xlabel="Training epoch",
+       ylabel="Hallucination rate (%)", xticks=range(0, 51, 10))
+ax.grid(axis="y", color="#DFE7ED")
+
+for ext in ("png", "svg", "pdf"):
+    fig.savefig(f"training-curves.{ext}", dpi=300)
+plt.close(fig)</code></pre>
         </div>
       </details>
       </div>
@@ -1534,33 +1500,24 @@ fig.savefig("fig_scaling.pdf")</code></pre>
       <summary><h3><span class="fnum">11</span>RL Scaling 多任务双 Y 轴折线图（2×4 小倍数）</h3><span class="chev" aria-hidden="true">›</span></summary>
       <div class="card-body">
 
-      <p class="why">大模型技术报告经典的「多任务趋势 + 双指标对照」版式。5 个出片关键点：LaTeX 衬线体（Latin Modern Roman）、藏蓝实线（<code>#33496b</code>）配低饱和砖红虚线（<code>#c2574c</code>）、隐藏刻度数字只留 4 条极淡水平网格线看趋势、去掉顶框并用 <code>twinx()</code> 在 Y 轴顶端补小箭头、仅左上角放无框图例且左右轴标只出现于外侧列。</p>
-      <a href="/img/figures/rl-scaling-grid.png" target="_blank" rel="noopener"><img class="advanced-preview" src="/img/figures/rl-scaling-grid.png" alt="RL Scaling 2x4 双 Y 轴小倍数折线图模板" loading="lazy"></a>
-      <p class="paper-provenance"><a href="/img/figures/rl-scaling-grid.png" download>下载高清 PNG（300 DPI）</a> · <a href="/img/figures/rl-scaling-grid.svg" download>下载矢量 SVG</a> · <a href="/img/figures/rl-scaling-grid.pdf" download>下载矢量 PDF</a></p>
+      <p class="why">八项任务共用一套图例。蓝色实线表示得分，橙色虚线表示平均步数。两组示意值均在 0–1 范围内，横坐标仅表示计算量递增的顺序，无法据此读出实际 FLOPs 或步数。</p>
+      <h4>A · 双轴叠线</h4>
+      <p>看两条曲线何时同向、何时分开。左轴读得分，右轴读步数，交点不代表两个指标的实际数值相等。</p>
+      <a href="/img/figures/rl-scaling-grid.png" target="_blank" rel="noopener"><img class="advanced-preview" src="/img/figures/rl-scaling-grid.svg" alt="双轴叠线图" loading="lazy"></a>
+      <p class="paper-provenance">下载双轴叠线图 · <a href="/img/figures/rl-scaling-grid.png" download>PNG（300 DPI）</a> · <a href="/img/figures/rl-scaling-grid.svg" download>SVG</a> · <a href="/img/figures/rl-scaling-grid.pdf" download>PDF</a></p>
+      <h4>B · 上下分轨</h4>
+      <p>两条线重叠时，保留横向位置，把得分放在上方、步数放在下方。例如面板 f 的两条线在中段几乎重合，分开后可以逐条追踪。</p>
+      <a href="/img/figures/rl-scaling-split.png" target="_blank" rel="noopener"><img class="advanced-preview" src="/img/figures/rl-scaling-split.svg" alt="上下分轨图" loading="lazy"></a>
+      <p class="paper-provenance">下载上下分轨图 · <a href="/img/figures/rl-scaling-split.png" download>PNG（300 DPI）</a> · <a href="/img/figures/rl-scaling-split.svg" download>SVG</a> · <a href="/img/figures/rl-scaling-split.pdf" download>PDF</a></p>
       <details class="code">
         <summary>查看 matplotlib 代码</summary>
         <div class="code-wrap">
           <button class="copy-btn" type="button">复制</button>
-          <pre><code>import numpy as np
+          <pre><code>from pathlib import Path
+import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
-
-plt.rcParams.update({
-    "font.family": "serif",
-    "font.serif": ["Latin Modern Roman", "DejaVu Serif", "Times New Roman"],
-    "mathtext.fontset": "cm",
-    "axes.linewidth": 0.9,
-    "axes.edgecolor": "#222222",
-})
-
-COLOR_SCORE = "#33496b"  # 学术深藏蓝
-COLOR_STEPS = "#c2574c"  # 学术砖红
-COLOR_AXIS  = "#222222"
-COLOR_GRID  = "#e6e6e6"
-COLOR_YLEFT = "#5a6675"
-
-# 每项为 (子图标题, Score 序列, Avg. steps 序列)，替换为真实实验数据即可
-panels = [
+PANELS = [
     ("Coding Experience",
      [0.12, 0.25, 0.37, 0.40, 0.50, 0.47, 0.49, 0.65, 0.60, 0.59, 0.54, 0.64, 0.62, 0.64, 0.72, 0.85, 0.60, 0.90, 0.81, 0.78, 0.89, 0.88],
      [0.15, 0.12, 0.10, 0.14, 0.13, 0.14, 0.27, 0.34, 0.48, 0.60, 0.70, 0.80, 0.88, 0.80, 0.77, 0.73, 0.68, 0.60, 0.55, 0.50, 0.52, 0.53]),
@@ -1587,56 +1544,67 @@ panels = [
      [0.09, 0.18, 0.17, 0.29, 0.46, 0.65, 0.76, 0.71, 0.78, 0.85, 0.81, 0.80, 0.81, 0.78, 0.80]),
 ]
 
-fig, axes = plt.subplots(2, 4, figsize=(13.2, 5.2))
-for idx, (title, score, steps) in enumerate(panels):
-    row, col = divmod(idx, 4)
-    ax = axes[row, col]
-    ax2 = ax.twinx()
+# Run python draw.py with NumPy and matplotlib. Lato is optional.
+# Source: Xplore-LAB blog, scripts/build_rl_scaling_grid.py (2b3ab6d).
+# Illustrative coordinates only. No calibration to actual steps or FLOPs.
+plt.rcParams.update({'font.family':['Lato','DejaVu Sans'], 'pdf.fonttype':42,
+                     'svg.fonttype':'path','text.color':'#182D42'})
+blue, orange = '#115B9F', '#C55319'
+styles = [dict(color=blue, lw=2.1), dict(color=orange, lw=1.85, ls=(0,(3,1.6)))]
+output = Path.cwd()
+if "__file__" in globals() and Path(__file__).name == "build_rl_scaling_grid.py":
+    output = Path(__file__).resolve().parents[1] / "img" / "figures"
+output.mkdir(parents=True, exist_ok=True)
 
-    x = np.linspace(0.03, 0.97, len(score))
-    ax.set_xlim(0, 1)
-    ax.set_ylim(0, 1.02)
-    ax2.set_ylim(0, 1.02)
-
-    yticks = [0.2, 0.4, 0.6, 0.8]
-    ax.set_yticks(yticks)
-    ax2.set_yticks(yticks)
-    ax.set_xticks([])
-    ax.set_yticklabels([])
-    ax2.set_yticklabels([])
-    ax.yaxis.grid(True, color=COLOR_GRID, lw=0.65, zorder=0)
-    ax.set_axisbelow(True)
-    ax.tick_params(axis="y", direction="out", length=3, width=0.7, color="#666")
-    ax2.tick_params(axis="y", direction="out", length=3, width=0.7, color="#666")
-
-    for a in (ax, ax2):
-        a.spines["top"].set_visible(False)
-
-    ax.plot(x, score, color=COLOR_SCORE, lw=1.45, ls="-", zorder=3)
-    ax2.plot(x, steps, color=COLOR_STEPS, lw=1.3, ls=(0, (3.2, 2.0)), zorder=2)
-
-    # 左 Y 轴及最右列右 Y 轴顶端补小箭头
-    ax.plot(0, 1.02, marker="^", ms=4.5, color=COLOR_AXIS,
-            transform=ax.get_xaxis_transform(), clip_on=False, zorder=5)
-    if col == 3:
-        ax.plot(1, 1.02, marker="^", ms=4.5, color=COLOR_AXIS,
-                transform=ax.get_xaxis_transform(), clip_on=False, zorder=5)
-
-    ax.set_title(title, fontsize=11.5, color="#1a1a1a", pad=7)
-    ax.set_xlabel("RL FLOPs", fontsize=10.5, color="#1a1a1a", labelpad=6)
-    if col == 0:
-        ax.set_ylabel("Score (%)", fontsize=10.5, color=COLOR_YLEFT, labelpad=6)
-    if col == 3:
-        ax2.set_ylabel("Avg. steps", fontsize=10.5, color=COLOR_STEPS, labelpad=10, rotation=90)
-    if idx == 0:
-        handles = [
-            Line2D([0], [0], color=COLOR_SCORE, lw=1.5, ls="-", label="Score"),
-            Line2D([0], [0], color=COLOR_STEPS, lw=1.35, ls=(0, (3.2, 2.0)), label="Avg. steps"),
-        ]
-        ax.legend(handles=handles, loc="upper left", frameon=False, fontsize=9.5)
-
-plt.tight_layout(w_pad=1.5, h_pad=1.4)
-fig.savefig("rl_scaling_grid.pdf", bbox_inches="tight")</code></pre>
+def draw(split):
+    fig=plt.figure(figsize=(13.2,5.9), facecolor='white')
+    fig.text(.042,.935,'RL scaling across tasks',size=18,weight='bold',va='center')
+    handles=[Line2D([],[],**s) for s in styles]
+    labels=['Score','Average steps'] if split else ['Score  (left)','Average steps  (right)']
+    fig.legend(handles,labels,loc='center right',bbox_to_anchor=(.97,.934),
+               ncol=2, frameon=False, fontsize=12, handlelength=2.6)
+    fig.add_artist(Line2D([.042,.958],[.895,.895],transform=fig.transFigure,color='#BCCAD4',lw=.8))
+    for i,(name,score,steps) in enumerate(PANELS):
+        assert len(score)==len(steps) and np.isfinite([score,steps]).all()
+        row,col=divmod(i,4)
+        left=.043+.235*col
+        y=.526-.392*row
+        w=.211
+        fig.text(left,y+.309,chr(97+i),size=14,weight='bold',color='#587184')
+        fig.text(left+.018,y+.309,name,size=11.25,weight='bold')
+        x=np.linspace(.03,.97,len(score))
+        for k,vals in enumerate([score,steps]):
+            if split:
+                ax=fig.add_axes([left,y+.156*(1-k),w,.133])
+            elif k==0:
+                ax=fig.add_axes([left,y,w,.284])
+                first=ax
+            else:
+                ax=first.twinx()
+            ax.set(xlim=(0,1),ylim=(0,1.02),xticks=[])
+            ticks=[0,1] if split else [0,.25,.5,.75,1]
+            ax.set_yticks(ticks)
+            ax.set_yticklabels([f'{v:g}' if v in [0,.5,1] else '' for v in ticks])
+            ax.tick_params(length=0,pad=5,labelsize=10,colors=styles[k]['color'],
+                           labelleft=col==0 and (split or k==0),labelright=col==3 and k==1 and not split)
+            for spine in ax.spines.values():
+                spine.set_visible(False)
+            if split or not k:
+                ax.grid(axis='y',lw=.75,color='#DAE2E9')
+                ax.set_axisbelow(True)
+                if split:
+                    ax.axhline(.5,color='#E6EDF1',lw=.7,ls=':')
+            ax.plot(x,vals,**styles[k])
+            ax.plot(x[-1],vals[-1],marker='s' if k else 'o',ms=5.2,
+                    mec='white',mew=.75,color=styles[k]['color'])
+    fig.text(.5,.044,'Increasing RL FLOPs  →     ·     Illustrative data, both metrics on a 0–1 scale',
+             size=11.5,ha='center',color='#455D70')
+    for fmt in ('png','svg','pdf'):
+        fig.savefig(output / (("rl-scaling-split" if split else "rl-scaling-grid")+"."+fmt),dpi=300)
+    plt.close(fig)
+if __name__=='__main__':
+    for split in (False,True):
+        draw(split)</code></pre>
         </div>
       </details>
       </div>
@@ -1876,54 +1844,9 @@ fig.savefig("fig_stability_boxplot.pdf")</code></pre>
       <summary><h3><span class="fnum">09</span>超参敏感性（小倍数图）</h3><span class="chev" aria-hidden="true">›</span></summary>
       <div class="card-body">
 
-      <p class="why">审稿人常问「结果对超参有多敏感」。共享坐标轴的 2x2 小倍数图，一眼看出最优区间是否宽、峰值出现在哪。共享 y 轴让四个面板可以直接横向比较。</p>
-      <svg viewBox="0 0 632 340" role="img" aria-label="超参敏感性小倍数图示例">
-        <!-- 面板 1: depth 12 -->
-        <text x="190" y="28" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="#24292f">depth 12</text>
-        <rect x="90" y="40" width="200" height="110" fill="none" stroke="#e5e9ee" stroke-width="1"/>
-        <polyline points="100,138 145,121 190,109 235,124 280,143" fill="none" stroke="#0072B2" stroke-width="1.4"/>
-        <g fill="#0072B2">
-          <circle cx="100" cy="138" r="2.4"/><circle cx="145" cy="121" r="2.4"/>
-          <circle cx="235" cy="124" r="2.4"/><circle cx="280" cy="143" r="2.4"/>
-        </g>
-        <circle cx="190" cy="109" r="4.5" fill="none" stroke="#D55E00" stroke-width="1.4"/>
-        <!-- 面板 2: depth 18 -->
-        <text x="480" y="28" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="#24292f">depth 18</text>
-        <rect x="380" y="40" width="200" height="110" fill="none" stroke="#e5e9ee" stroke-width="1"/>
-        <polyline points="390,131 435,112 480,100 525,117 570,138" fill="none" stroke="#0072B2" stroke-width="1.4"/>
-        <g fill="#0072B2">
-          <circle cx="390" cy="131" r="2.4"/><circle cx="435" cy="112" r="2.4"/>
-          <circle cx="525" cy="117" r="2.4"/><circle cx="570" cy="138" r="2.4"/>
-        </g>
-        <circle cx="480" cy="100" r="4.5" fill="none" stroke="#D55E00" stroke-width="1.4"/>
-        <!-- 面板 3: depth 24 -->
-        <text x="190" y="193" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="#24292f">depth 24</text>
-        <rect x="90" y="205" width="200" height="110" fill="none" stroke="#e5e9ee" stroke-width="1"/>
-        <polyline points="100,303 145,283 190,270 235,287 280,309" fill="none" stroke="#0072B2" stroke-width="1.4"/>
-        <g fill="#0072B2">
-          <circle cx="100" cy="303" r="2.4"/><circle cx="145" cy="283" r="2.4"/>
-          <circle cx="235" cy="287" r="2.4"/><circle cx="280" cy="309" r="2.4"/>
-        </g>
-        <circle cx="190" cy="270" r="4.5" fill="none" stroke="#D55E00" stroke-width="1.4"/>
-        <!-- 面板 4: depth 30 -->
-        <text x="480" y="193" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="#24292f">depth 30</text>
-        <rect x="380" y="205" width="200" height="110" fill="none" stroke="#e5e9ee" stroke-width="1"/>
-        <polyline points="390,309 435,289 480,277 525,304 570,315" fill="none" stroke="#0072B2" stroke-width="1.4"/>
-        <g fill="#0072B2">
-          <circle cx="390" cy="309" r="2.4"/><circle cx="435" cy="289" r="2.4"/>
-          <circle cx="525" cy="304" r="2.4"/><circle cx="570" cy="315" r="2.4"/>
-        </g>
-        <circle cx="480" cy="277" r="4.5" fill="none" stroke="#D55E00" stroke-width="1.4"/>
-        <!-- 共享刻度提示 -->
-        <g font-family="Georgia, serif" font-size="9" fill="#8b949e" text-anchor="middle">
-          <text x="100" y="162">1e-4</text><text x="190" y="162">1e-3</text><text x="280" y="162">1e-2</text>
-          <text x="390" y="162">1e-4</text><text x="480" y="162">1e-3</text><text x="570" y="162">1e-2</text>
-          <text x="100" y="327">1e-4</text><text x="190" y="327">1e-3</text><text x="280" y="327">1e-2</text>
-          <text x="390" y="327">1e-4</text><text x="480" y="327">1e-3</text><text x="570" y="327">1e-2</text>
-        </g>
-        <text x="335" y="338" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#24292f">Learning Rate (log scale)</text>
-        <text x="34" y="170" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#24292f" transform="rotate(-90 34 170)">Accuracy (%)</text>
-      </svg>
+      <p class="why">示意数据。四个面板共用纵轴，横轴按对数间距排列。橙色空心圈标出各深度下采样点中的最高准确率。比较峰值两侧的降幅，可以看出学习率变化对各模型的影响。</p>
+      <a href="/img/figures/learning-rate.png" target="_blank" rel="noopener"><img class="advanced-preview" src="/img/figures/learning-rate.svg" alt="超参敏感性" loading="lazy"></a>
+      <p class="paper-provenance">下载超参敏感性 · <a href="/img/figures/learning-rate.png" download>PNG（300 DPI）</a> · <a href="/img/figures/learning-rate.svg" download>SVG</a> · <a href="/img/figures/learning-rate.pdf" download>PDF</a></p>
       <details class="code">
         <summary>查看 matplotlib 代码</summary>
         <div class="code-wrap">
@@ -1939,23 +1862,38 @@ accs = {
     "depth 30": [85.2, 87.6, 88.9, 85.8, 81.4],
 }
 
-fig, axes = plt.subplots(2, 2, figsize=(7.16, 4.4),
-                         sharex=True, sharey=True)
+plt.rcParams.update({
+    "font.family": ["Lato", "DejaVu Sans"], "font.size": 12,
+    "text.color": "#182D42", "axes.labelcolor": "#182D42",
+    "xtick.color": "#455D70", "ytick.color": "#455D70",
+    "axes.spines.top": False, "axes.spines.right": False,
+    "axes.spines.left": False, "axes.spines.bottom": False,
+    "xtick.major.size": 0, "ytick.major.size": 0,
+    "axes.axisbelow": True, "pdf.fonttype": 42,
+})
+blue, orange, slate = "#115B9F", "#C55319", "#53687B"
+
+fig, axes = plt.subplots(2, 2, figsize=(8, 5), sharex=True, sharey=True,
+                         layout="constrained")
+fig.get_layout_engine().set(wspace=.12, hspace=.08)
 for ax, (name, acc) in zip(axes.flat, accs.items()):
-    ax.plot(lrs, acc, marker="o", markersize=3.5,
-            linewidth=1.4, color="#0072B2")
     best = int(np.argmax(acc))
-    ax.plot(lrs[best], acc[best], marker="o", markersize=7,
-            markerfacecolor="none", markeredgecolor="#D55E00",
-            markeredgewidth=1.4)
-    ax.set_xscale("log")
-    ax.set_title(name, fontsize=9)
-    ax.grid(linewidth=0.5, alpha=0.4)
-    ax.set_axisbelow(True)
-fig.supxlabel("Learning Rate (log scale)")
-fig.supylabel("Accuracy (%)")
-fig.tight_layout()
-fig.savefig("fig_sensitivity_panels.pdf")</code></pre>
+    ax.set(xscale="log", ylim=(80, 91), yticks=[80, 83, 86, 89])
+    ax.set_xticks(lrs, ["0.0001", "0.0003", "0.001", "0.003", "0.01"])
+    ax.minorticks_off()
+    ax.tick_params(axis="x", labelsize=10)
+    ax.margins(x=.09)
+    ax.set_title(name.capitalize(), loc="left", weight="bold", fontsize=13)
+    ax.set_title(f"{acc[best]:.1f}%", loc="right", color=orange, fontsize=13)
+    ax.grid(axis="y", color="#DFE7ED")
+    ax.plot(lrs, acc, "o-", color=blue, lw=2, ms=5)
+    ax.plot(lrs[best], acc[best], "o", ms=9, mfc="white", mec=orange, mew=2)
+fig.supxlabel("Learning rate (log scale)", fontsize=12)
+fig.supylabel("Accuracy (%)", fontsize=12)
+
+for ext in ("png", "svg", "pdf"):
+    fig.savefig(f"learning-rate.{ext}", dpi=300)
+plt.close(fig)</code></pre>
         </div>
       </details>
       </div>
@@ -1964,69 +1902,9 @@ fig.savefig("fig_sensitivity_panels.pdf")</code></pre>
       <summary><h3><span class="fnum">10</span>精度与延迟权衡（帕累托前沿）</h3><span class="chev" aria-hidden="true">›</span></summary>
       <div class="card-body">
 
-      <p class="why">部署场景的标准叙事图。前沿帮助比较成本与效果；被支配的方法仍可能是必要基线，不能仅凭此图排除。左上是更好的方向，阴影标出被支配区域。</p>
-      <svg viewBox="0 0 632 300" role="img" aria-label="精度与延迟帕累托前沿图示例">
-        <!-- 被支配区域阴影 -->
-        <polygon points="140,250 140,200 170,150 215,112.5 305,80 470,62.5 560,62.5 560,250"
-                 fill="#f0f1f3"/>
-        <!-- 网格线 -->
-        <g stroke="#e5e9ee" stroke-width="1">
-          <line x1="80" y1="200" x2="560" y2="200"/>
-          <line x1="80" y1="150" x2="560" y2="150"/>
-          <line x1="80" y1="100" x2="560" y2="100"/>
-          <line x1="80" y1="50" x2="560" y2="50"/>
-          <line x1="200" y1="30" x2="200" y2="250"/>
-          <line x1="320" y1="30" x2="320" y2="250"/>
-          <line x1="440" y1="30" x2="440" y2="250"/>
-        </g>
-        <!-- 坐标轴 -->
-        <line x1="80" y1="30" x2="80" y2="250" stroke="#8b949e" stroke-width="1"/>
-        <line x1="80" y1="250" x2="560" y2="250" stroke="#8b949e" stroke-width="1"/>
-        <g font-family="Georgia, serif" font-size="10" fill="#57606a" text-anchor="end">
-          <text x="72" y="254">86</text>
-          <text x="72" y="204">88</text>
-          <text x="72" y="154">90</text>
-          <text x="72" y="104">92</text>
-          <text x="72" y="54">94</text>
-        </g>
-        <g font-family="Georgia, serif" font-size="10" fill="#57606a" text-anchor="middle">
-          <text x="80" y="266">0</text>
-          <text x="200" y="266">80</text>
-          <text x="320" y="266">160</text>
-          <text x="440" y="266">240</text>
-          <text x="560" y="266">320</text>
-        </g>
-        <!-- 帕累托前沿虚线 -->
-        <polyline points="140,200 170,150 215,112.5 305,80 470,62.5"
-                  fill="none" stroke="#D55E00" stroke-width="1.4" stroke-dasharray="5 3"/>
-        <!-- 被支配点 -->
-        <g fill="#BBBBBB">
-          <circle cx="260" cy="175" r="3.5"/>
-          <circle cx="350" cy="137.5" r="3.5"/>
-          <circle cx="425" cy="125" r="3.5"/>
-          <circle cx="230" cy="225" r="3.5"/>
-          <circle cx="530" cy="100" r="3.5"/>
-        </g>
-        <!-- 前沿点 -->
-        <g fill="#0072B2" stroke="#ffffff" stroke-width="1.2">
-          <circle cx="140" cy="200" r="4"/>
-          <circle cx="170" cy="150" r="4"/>
-          <circle cx="215" cy="112.5" r="4"/>
-          <circle cx="305" cy="80" r="4"/>
-          <circle cx="470" cy="62.5" r="4"/>
-        </g>
-        <text x="330" y="58" font-family="Georgia, serif" font-size="10" fill="#D55E00" font-style="italic">Pareto frontier</text>
-        <text x="498" y="215" font-family="Georgia, serif" font-size="9.5" fill="#8b949e" font-style="italic">dominated</text>
-        <!-- 图例 -->
-        <g font-family="Georgia, serif" font-size="10" fill="#24292f">
-          <circle cx="382" cy="238" r="4" fill="#0072B2" stroke="#ffffff" stroke-width="1.2"/>
-          <text x="392" y="242">Pareto front</text>
-          <circle cx="472" cy="238" r="3.5" fill="#BBBBBB"/>
-          <text x="482" y="242">Dominated</text>
-        </g>
-        <text x="320" y="290" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#24292f">Latency (ms)</text>
-        <text x="34" y="140" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#24292f" transform="rotate(-90 34 140)">Accuracy (%)</text>
-      </svg>
+      <p class="why">示意数据。蓝点为帕累托最优方案，即在当前候选中，无法在不牺牲另一项指标的情况下进一步降低延迟或提高准确率。阶梯线表示给定延迟预算下可达到的最高准确率，浅蓝区域表示已有方案的延迟和准确率均不劣于该区域中的点。</p>
+      <a href="/img/figures/latency-frontier.png" target="_blank" rel="noopener"><img class="advanced-preview" src="/img/figures/latency-frontier.svg" alt="精度与延迟权衡" loading="lazy"></a>
+      <p class="paper-provenance">下载精度与延迟权衡 · <a href="/img/figures/latency-frontier.png" download>PNG（300 DPI）</a> · <a href="/img/figures/latency-frontier.svg" download>SVG</a> · <a href="/img/figures/latency-frontier.pdf" download>PDF</a></p>
       <details class="code">
         <summary>查看 matplotlib 代码</summary>
         <div class="code-wrap">
@@ -2050,25 +1928,38 @@ def pareto_front(points):
 
 front = pareto_front(models)
 fx, fy = zip(*front)
-lat = [m[0] for m in models]
-acc = [m[1] for m in models]
 
-fig, ax = plt.subplots(figsize=(3.5, 2.8))
-ax.fill_between(fx, fy, 86, color="#f0f1f3", zorder=1)
-ax.scatter(lat, acc, s=26, c="#BBBBBB", zorder=2,
-           label="Dominated")
-ax.plot(fx, fy, ls="--", color="#D55E00",
-        linewidth=1.2, zorder=3)
-ax.scatter(fx, fy, s=36, c="#0072B2", zorder=4,
+plt.rcParams.update({
+    "font.family": ["Lato", "DejaVu Sans"], "font.size": 12,
+    "text.color": "#182D42", "axes.labelcolor": "#182D42",
+    "xtick.color": "#455D70", "ytick.color": "#455D70",
+    "axes.spines.top": False, "axes.spines.right": False,
+    "axes.spines.left": False, "axes.spines.bottom": False,
+    "xtick.major.size": 0, "ytick.major.size": 0,
+    "axes.axisbelow": True, "pdf.fonttype": 42,
+})
+blue, orange, slate = "#115B9F", "#C55319", "#53687B"
+
+fig, ax = plt.subplots(figsize=(8, 4.3), layout="constrained")
+x = [*fx, 320]
+y = [*fy, fy[-1]]
+ax.fill_between(x, 86, y, step="post", color="#EAF3FA")
+ax.step(x, y, where="post", lw=1.8, color=blue)
+ax.scatter(fx, fy, s=76, color=blue, edgecolor="white", zorder=3,
            label="Pareto front")
-ax.set_xlabel("Latency (ms)")
-ax.set_ylabel("Accuracy (%)")
-ax.set_ylim(86, 94.5)
-ax.legend(loc="lower right")
-ax.grid(linewidth=0.5, alpha=0.4)
-ax.set_axisbelow(True)
-ax.spines[["top", "right"]].set_visible(False)
-fig.savefig("fig_pareto.pdf")</code></pre>
+dx, dy = zip(*(p for p in models if p not in front))
+ax.scatter(dx, dy, marker="x", s=54, color=slate, lw=2, label="Dominated")
+for a, b in front:
+    ax.annotate(f"{b:.1f}%", (a, b), xytext=(-12 if a == fx[0] else 6, 8),
+                textcoords="offset points", color=blue, weight="bold")
+ax.set(xlim=(20, 320), ylim=(86, 94.7), xticks=[40, 60, 90, 150, 200, 260, 300],
+       xlabel="Latency budget (ms)", ylabel="Accuracy (%)")
+ax.grid(axis="y", color="#DFE7ED")
+ax.legend(loc="lower right", ncol=2, frameon=False)
+
+for ext in ("png", "svg", "pdf"):
+    fig.savefig(f"latency-frontier.{ext}", dpi=300)
+plt.close(fig)</code></pre>
         </div>
       </details>
       </div>
