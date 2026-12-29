@@ -82,6 +82,11 @@
   id: demos
   sections:
     - links:
+        - title: 窗边画铺
+          title_en: Windowcat Studio
+          url: /windowcat/
+          description: 切换锁屏和主屏，试搭猫咪壁纸
+          description_en: Try paired lock and home screens
         - title: Postbird 信鸽
           title_en: Postbird
           url: /demo-postbird/

@@ -1,0 +1,193 @@
+---
+title: Windowcat Studio · 窗边画铺
+permalink: /windowcat/
+lang: en
+---
+<!doctype html>
+<html lang="en" data-bilingual>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Windowcat Studio · 窗边画铺 | Xplore-LAB</title>
+<meta name="description" content="An interactive study of paired phone screens. Tap to find out what happens next. 试试用锁屏和主屏讲一段猫咪故事。">
+<meta name="referrer" content="no-referrer">
+{% include nav-assets.html %}
+<style>
+body{margin:0;background:white;color:#193c38;font:16px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main,main *{box-sizing:border-box}
+main{max-width:1030px;padding:24px 32px 32px;margin:auto;--tint:#e5f3ee;--green:#19594e}
+main button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+main :focus-visible{outline:3px solid #b75325;outline-offset:4px}
+main a{color:var(--green);font-weight:600;text-decoration-thickness:1px;text-underline-offset:4px}
+main h1,main h2,main p{margin:0}
+main h1{font:700 25px/1.4 Georgia,"Songti SC",serif;display:flex;align-items:center;gap:10px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 20px}
+.tabs{display:flex;gap:24px}.tabs button{color:#546762;min-height:44px;border-bottom:2px solid transparent}
+.tabs [aria-pressed=true]{font-weight:650;color:var(--green);border-color:var(--green)}
+main section{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center;gap:clamp(28px,6vw,74px)}
+main [hidden]{display:none!important}
+main h2{font:700 clamp(29px,3vw,42px)/1.24 Georgia,"Noto Serif CJK SC",serif}
+main p{margin:10px 0 14px}.hint,main footer{font-size:14px;color:#536662}
+.stage{background:var(--tint);min-height:532px;display:grid;place-items:center;position:relative}
+.phone{position:relative;display:block;isolation:isolate;overflow:hidden;border-radius:16% / 7.4%;width:min(232px,24vw);aspect-ratio:324/702;box-shadow:0 0 0 6px #172829,0 0 0 8px #a8b1ae,0 18px 30px #153d3f25;container-type:inline-size}
+.phone img{width:100%;height:100%;display:block}
+.phone::before{content:"";position:absolute;top:1.5%;left:36%;width:28%;height:3%;background:#182222;border-radius:20px}
+.phone::after{content:"";position:absolute;bottom:1.8%;left:34%;width:32%;height:.7%;background:#fffe;border-radius:5px}
+.clock{position:absolute;top:12%;width:100%;text-align:center;left:0;color:#fff;font:500 24cqw/1 Arial;letter-spacing:-1.5cqw;text-shadow:0 1px 6px #173f3d33}
+.apps{display:grid;position:absolute;inset:10% 5% auto;grid-template-columns:repeat(4,1fr);gap:5cqw}
+.apps span{display:grid;place-items:center;background:#ffffffc9;border-radius:25%;color:#285648;aspect-ratio:1;font-size:9cqw;font-weight:550}
+#flip{display:inline-flex;min-height:44px;align-items:center;gap:12px;border-radius:8px;background:#19594e;color:white;padding:9px 20px;font-weight:550}
+#flip::after{content:"⇄";font-size:21px}
+#books,#albums{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:24px 0 16px}
+#albums{grid-template-columns:1fr 1fr 1fr}
+#books button,#albums button{border:1px solid #acbfb9;border-radius:7px;font-size:15px;line-height:1.3;padding:11px 5px;min-height:48px}
+#books [aria-pressed=true],#albums [aria-pressed=true]{background:var(--tint);border-color:var(--green);font-weight:650}
+#cats{display:grid;gap:11px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#cats button{font-size:14px;line-height:1.35;border-radius:4px}
+#cats img{display:block;width:100%;object-fit:cover;object-position:center 86%;aspect-ratio:3/4;margin-bottom:7px;border-radius:6px}
+#cats [aria-pressed=true] img{outline:3px solid #19765e;outline-offset:2px}
+#cats [aria-pressed=true]{font-weight:bold;color:#0d614c}
+#compare{display:flex;justify-content:center;gap:26px;padding:20px 8px}
+#compare .phone{width:min(16vw,162px)}#compare .phone:only-child{width:min(24vw,220px)}
+#reset,#back{margin-right:16px;color:var(--green);text-decoration:underline;text-underline-offset:4px;min-height:40px}
+#result{font-weight:600}#compareBtn{color:white;background:var(--green);padding:9px 17px;border-radius:6px;margin-right:13px}
+#travel img{width:100%;display:block}main footer{border-top:1px solid #dce5e0;margin-top:30px;padding-top:14px}
+@media(max-width:760px){
+ main{padding:14px 16px 26px;max-width:550px}.head{flex-direction:column;gap:4px;margin:0 0 12px}
+ main h1{font-size:21px}.tabs{font-size:14px;gap:16px;justify-content:space-around}
+ .tabs button{min-height:40px}.stage{width:100%;min-height:unset;padding:21px}
+ .phone{width:clamp(123px,18svh,174px);box-shadow:0 0 0 4px #172829,0 0 0 5px #a8b1ae,0 9px 20px #153d3f1c}
+ main section{display:flex;flex-direction:column;gap:15px;text-align:center}main article,#cats{width:100%}main h2{font-size:26px}
+ main p{margin:6px 0 10px}#books,#albums{margin:14px 0 12px}#books button,#albums button{font-size:14px;min-height:43px;padding:8px 4px}
+ .hint,main footer,#cats button{font-size:13px}#compare{gap:18px;width:100%}#compare .phone{width:min(37vw,143px)}#compare .phone:only-child{width:160px}
+ #travel>img{max-width:360px}main footer{margin-top:20px}#cats{gap:10px}#cats img{aspect-ratio:1}
+}
+@media(max-width:355px){.tabs{gap:12px;font-size:13px}#cats button{font-size:12px}}
+</style>
+</head>
+<body>
+{% include nav.html %}
+<main>
+<div class="head"><h1><svg width="35" height="30" viewBox="0 0 38 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 19 5 3l9 7a20 20 0 0 1 10 0l9-7 1 16q0 11-15 11T4 19Z"/><path d="M12 17v3m14-3v3m-9 2h4"/></svg><span data-zh="窗边画铺">Windowcat Studio</span></h1>
+<div class="tabs"><button data-target="story" data-zh="解锁以后">Story pairs</button><button data-target="snow" data-zh="雪夜面包香">Six cats</button><button data-target="travel" data-zh="小橘出门了">Ginger’s trip</button></div></div>
+<section id="story"><div class="stage"><button id="phone" class="phone" aria-label="Switch screens"></button></div>
+<article><h2 id="storyName"></h2><p id="plot" aria-live="polite"></p><button id="flip"></button><div id="books"></div>
+<p class="hint" data-zh="把两张静态壁纸分别设为锁屏和主屏。解锁回到桌面，就能看到故事的下一幕。">Set one still image as your lock screen and the other as your home screen. Unlock to see the second half of the story.</p>
+<a id="storyLink" rel="noopener noreferrer" target="_blank" href="https://zhuankuai.com/o/bread/uZh4VOP1"></a>
+<p class="hint" id="storyHint"></p></article></section>
+<section id="snow" hidden><div id="cats"></div><div id="compare" hidden></div>
+<article><h2 data-zh="雪夜面包香">A snowy bakery</h2>
+<p data-zh="试选一只或两只猫，看看它们在锁屏上的样子。">Pick one or two cats to compare on a lock screen.</p>
+<p id="result" aria-live="polite"></p><button id="compareBtn"></button><button id="reset" data-zh="重新选">Reset</button>
+<p class="hint" data-zh="单张 0.99 元，任选两张 1.59 元。打开砖块儿后，再点一次相同的方案编号。">CNY 0.99 each or 1.59 for two. Select the same option number on Zhuankuai.</p>
+<a id="order" rel="noopener noreferrer" target="_blank" hidden></a></article></section>
+<section id="travel" hidden><img id="trip" alt=""><article>
+<h2 data-zh="小橘出门了">Ginger goes out</h2><p id="caption"></p><div id="albums"></div>
+<a id="tripLink" rel="noopener noreferrer" target="_blank"></a><p class="hint" data-zh="海边列车免费，领取时需登录 BOOTH。另五张打包为 ZIP，350 日元。">Sign in to BOOTH for the free seaside scene. The other five come in one ZIP for 350 JPY.</p></article></section>
+<footer data-zh="AI 辅助插画实验。页面仅展示带标记的预览和上屏效果，时钟与图标仅作示意。成品供个人使用，领取、付款和下载由对应平台处理。">An experiment in AI-assisted illustration. These are preview images. The clock and icons are simulated. For personal use only. Downloads and payments are handled by the linked platforms.</footer>
+</main>
+<script>
+(() => {
+ const $=id=>document.getElementById(id)
+ const base='/img/windowcat/'
+ const label=(cn,en)=>document.documentElement.lang==='en'?en:cn
+ const pairs=[
+   ['01',['借一把伞','Under one umbrella'],['小猫把伞往旁边挪了一点。','The cat made a little room under its umbrella.'],['雨停了，青蛙送来一朵花。','When the rain stopped, the frog brought a flower.']],
+   ['02',['钓一弯月','Fishing for the moon'],['今晚，鱼线有点沉。','Something heavy tugged at the line.'],['钓上来的月亮，刚好睡一只猫。','The moon was just big enough for a catnap.']],
+   ['03',['等一盏灯','Waiting up'],['雪一直下，窗边的猫在等谁？','Who is the cat waiting for in the snow?'],['你一到家，它就睡着了。','As soon as you got home, it fell asleep.']],
+   ['00',['春风来信 · 免费','First spring · Free'],['它伸出小爪子，想接住春天。','A little paw reaches for spring.'],['等它不动了，蝴蝶就落在鼻尖。','When it sat still, a butterfly landed on its nose.']]
+ ]
+ const cats=[['橘猫','Ginger'],['奶牛猫','Tuxedo'],['布偶猫','Ragdoll'],['英短蓝猫','British blue'],['美短银虎斑','Silver tabby'],['三花猫','Calico']]
+ const trip=[
+   ['coast',['海边列车','By the sea'],['红色列车驶过海边，小橘坐在站台上。','Ginger watches a red train pass the seaside station.']],
+   ['pair',['月夜与雪','Moon & snow'],['在屋顶睡一晚，再去雪地里的面包店。','Spend a night on a rooftop, then find a bakery in the snow.']],
+   ['trio',['池塘与天空','Pond & sky'],['给锦鲤寄信，乘气球升空，撑伞走过枫叶林。','A message for the koi, a balloon ride and a walk in the autumn rain.']]
+ ]
+ let book=0,home=false,album=0,comparing=false
+ const picks=new Set()
+ function phone(el,file,alt,desktop=false){
+   const img=new Image()
+   img.src=base+file+'.jpg';img.alt=alt
+   const layer=document.createElement('span');layer.setAttribute('aria-hidden','true')
+   if(desktop){
+     layer.className='apps'
+     for(const v of ['☼','✉','◷','✎','♫','◎','⌂','✿']){
+       const icon=document.createElement('span');icon.textContent=v;layer.append(icon)
+     }
+   } else {layer.className='clock';layer.textContent='20:48';if(file==='00a')layer.style.color='#783822'}
+   el.replaceChildren(img,layer)
+ }
+ function choices(area,entries,handler){
+   entries.forEach((_,i)=>{
+     const btn=document.createElement('button')
+     btn.onclick=()=>handler(i)
+     $(area).append(btn)
+   })
+   return [...$(area).children]
+ }
+ const books=choices('books',pairs,i=>{book=i;home=false;story()})
+ const albums=choices('albums',trip,i=>{album=i;journey()})
+ const tiles=choices('cats',cats,i=>{
+   if(picks.has(i))picks.delete(i)
+   else if(picks.size===2){$('result').textContent=label('已选两只，请先取消其中一只。','Deselect a cat to try another.');return}
+   else picks.add(i)
+   bakery()
+ })
+ function story(){
+   const pair=pairs[book],free=book===3
+   $('storyName').textContent=label(...pair[1]).split(' · ')[0]
+   $('plot').textContent=label(...pair[home?3:2])
+   $('flip').textContent=home?label('回到锁屏','Back to lock screen'):label('解锁，看下一幕','Unlock the next scene')
+   $('phone').setAttribute('aria-label',$('flip').textContent)
+   phone($('phone'),pair[0]+(home?'b':'a'),$('plot').textContent,home)
+   books.forEach((e,i)=>{e.textContent=label(...pairs[i][1]);e.setAttribute('aria-pressed',i===book)})
+   $('storyLink').textContent=free?label('到砖块儿领取免费两张','Free pair on Zhuankuai'):label('在砖块儿查看三组壁纸','View all three pairs on Zhuankuai')
+   $('storyHint').textContent=free?label('选择「春风来信」免费试用档。','Select the free 春风来信 option.'):label('套装共 6 张，3.90 元。「春风来信」可单独免费领取。','Six images for CNY 3.90. Try First Spring for free.')
+ }
+ function journey(){
+   const page=trip[album]
+   $('caption').textContent=label(...page[2])
+   $('trip').alt=$('caption').textContent;$('trip').src=base+page[0]+'.jpg'
+   albums.forEach((e,i)=>{e.textContent=label(...trip[i][1]);e.setAttribute('aria-pressed',i===album)})
+   $('tripLink').href='https://windowcat.booth.pm/items/'+(album?'9562071':'9562586')
+   $('tripLink').textContent=album?label('在 BOOTH 查看五张套装','See the set on BOOTH'):label('在 BOOTH 领取海边列车','Free download on BOOTH')
+ }
+ function bakery(){
+   const selected=[...picks].sort((a,b)=>a-b), option=selected.map(i=>i+1).join('')
+   tiles.forEach((el,i)=>{
+     el.setAttribute('aria-pressed',picks.has(i))
+     const img=el.querySelector('img')||new Image()
+     if(!img.hasAttribute('src')){img.src=base+'cat'+(i+1)+'.jpg';img.alt=''}
+     el.replaceChildren(img,(i+1)+' '+label(...cats[i]))
+   })
+   $('cats').hidden=comparing;$('compare').hidden=!comparing
+   $('compare').replaceChildren()
+   if(comparing)for(const i of selected){
+     const el=document.createElement('span');el.className='phone';phone(el,'cat'+(i+1),label(...cats[i]));$('compare').append(el)
+   }
+   $('compareBtn').textContent=comparing?label('返回选猫','Choose cats'):label('试一下锁屏','Preview')
+   $('result').textContent=option?label('方案 ','Option ')+option+' · '+selected.map(i=>label(...cats[i])).join(' + ')+label('　¥',' · CNY ')+(selected.length===2?'1.59':'0.99'):''
+   $('order').hidden=$('reset').hidden=$('compareBtn').hidden=!option
+   $('order').textContent=label('去砖块儿选 '+option+' 号方案','Find option '+option+' on Zhuankuai')
+   if(option)$('order').href='https://zhuankuai.com/o/bread/uBMu9T9PZ'
+   else $('order').removeAttribute('href')
+ }
+ $('phone').onclick=$('flip').onclick=()=>{home=!home;story()}
+ $('compareBtn').onclick=()=>{comparing=!comparing;bakery()}
+ $('reset').onclick=()=>{picks.clear();comparing=false;bakery();tiles[0].focus()}
+ const tabs=[...document.querySelectorAll('main [data-target]')]
+ function render(){
+   const current=tabs.find(t=>'#'+t.dataset.target===location.hash)||tabs[0]
+   for(const t of tabs){t.setAttribute('aria-pressed',t===current);$(t.dataset.target).hidden=t!==current}
+   if(current===tabs[0])story()
+   if(current===tabs[1])bakery()
+   if(current===tabs[2])journey()
+ }
+ tabs.forEach(t=>t.onclick=()=>{history.replaceState(null,'','#'+t.dataset.target);render()})
+ document.addEventListener('site-language-change',render)
+ window.addEventListener('hashchange',render)
+ render()
+})()
+</script>
+</body>
+</html>
