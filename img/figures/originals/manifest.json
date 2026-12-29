@@ -18,12 +18,21 @@
     "width": 1668,
     "height": 988,
     "caption": "Figure 2: A diagram illustrating the three steps of our method: (1) supervised ﬁne-tuning (SFT), (2)\nreward model (RM) training, and (3) reinforcement learning via proximal policy optimization (PPO)\non this reward model. Blue arrows indicate that this data is used to train one of our models. In Step 2,\nboxes A-D are samples from our models that get ranked by labelers. See Section 3 for more details\non our method.",
-    "comparison_note": "原图三阶段横排，包含标注员、模型训练和采样；重绘仅保留阶段骨架。",
+    "comparison_note": "第二栏的两行排序都是 D > C > A = B。沿蓝色箭头看，第一栏的示范用于微调 GPT-3，第二栏的排序用于训练奖励模型，第三栏的奖励回到 PPO 策略。",
     "png": "instructgpt.png",
     "pdf": "instructgpt.pdf",
     "redraw": "instructgpt-redraw.svg",
-    "method": "PDF region rendering; original text, vectors and images retained; no redrawing",
-    "rights": "Original figure copyright belongs to the paper rights holders; site code license does not apply."
+    "method": "Original PNG and cropped PDF only. Rendered from the recorded paper region, retaining its text, vectors and images.",
+    "rights": "Original figure copyright belongs to the paper rights holders; site code license does not apply.",
+    "redraw_method": "Editable SVG reconstructed from published figure geometry and labels",
+    "raster_details": 0,
+    "heading": "InstructGPT（NeurIPS 2022）",
+    "topic": "三阶段训练",
+    "introduction": "跟着同一条月球登陆提示，先看人怎样写示范，再看人怎样给四个回答排序。第三栏换成新提示，展示奖励如何反馈给策略。",
+    "reading": [
+      "按训练阶段分栏，每栏左边写动作，右边画参与者和产物。同一条提示在前两栏重复出现，读者可以直接比较两种标注任务。",
+      "把回答编号保留到排序结果里，A 与 B 并列的信息就不会在合并箭头时消失。"
+    ]
   },
   {
     "case": "P2",
@@ -44,12 +53,21 @@
     "width": 1892,
     "height": 767,
     "caption": "Figure 1: Overall pre-training and ﬁne-tuning procedures for BERT. Apart from output layers, the same architec-\ntures are used in both pre-training and ﬁne-tuning. The same pre-trained model parameters are used to initialize\nmodels for different down-stream tasks. During ﬁne-tuning, all parameters are ﬁne-tuned. [CLS] is a special\nsymbol added in front of every input example, and [SEP] is a special separator token (e.g. separating ques-\ntions/answers).",
-    "comparison_note": "原图含预训练任务头和多个微调任务；重绘只保留双阶段关系。",
+    "comparison_note": "三条灰色虚线分别指向三个下游模型。每个模型都从同一组预训练参数开始，微调时各自更新参数。",
     "png": "bert.png",
     "pdf": "bert.pdf",
     "redraw": "bert-redraw.svg",
-    "method": "PDF region rendering; original text, vectors and images retained; no redrawing",
-    "rights": "Original figure copyright belongs to the paper rights holders; site code license does not apply."
+    "method": "Original PNG and cropped PDF only. Rendered from the recorded paper region, retaining its text, vectors and images.",
+    "rights": "Original figure copyright belongs to the paper rights holders; site code license does not apply.",
+    "redraw_method": "Editable SVG reconstructed from published figure geometry and labels",
+    "raster_details": 0,
+    "heading": "BERT（NAACL 2019）",
+    "topic": "预训练与微调",
+    "introduction": "左边展示预训练任务，右边叠放 MNLI、NER 和 SQuAD 三个微调任务。最前面的问答示例标出了答案的起点和终点。",
+    "reading": [
+      "从底部往上读，粉色词元、黄色嵌入和绿色输出保持逐列对应。两边的 [CLS] 与 [SEP] 是定位输入结构的锚点。",
+      "把左侧的 NSP、Mask LM 和右侧的 Start/End Span 放在模型外沿，能同时看出编码器结构的复用和输出任务的变化。"
+    ]
   },
   {
     "case": "P3",
@@ -70,12 +88,21 @@
     "width": 972,
     "height": 1405,
     "caption": "Figure 1: The Transformer - model architecture.",
-    "comparison_note": "原图保留完整编解码子层、残差与归一化；重绘压缩了这些结构。",
+    "comparison_note": "交叉注意力下方有三个输入箭头。两个来自编码器输出，另一个由解码器下层转入，三者保持分开。",
     "png": "transformer.png",
     "pdf": "transformer.pdf",
     "redraw": "transformer-redraw.svg",
-    "method": "PDF region rendering; original text, vectors and images retained; no redrawing",
-    "rights": "Original figure copyright belongs to the paper rights holders; site code license does not apply."
+    "method": "Original PNG and cropped PDF only. Rendered from the recorded paper region, retaining its text, vectors and images.",
+    "rights": "Original figure copyright belongs to the paper rights holders; site code license does not apply.",
+    "redraw_method": "Editable SVG reconstructed from published figure geometry and labels",
+    "raster_details": 0,
+    "heading": "Transformer（NeurIPS 2017）",
+    "topic": "编码器与解码器",
+    "introduction": "从两列底部的嵌入和位置编码出发，沿残差线向上读。右侧解码器比左侧编码器多出一层交叉注意力。",
+    "reading": [
+      "沿方框外侧逐条追踪残差路径。左侧两条、右侧三条，各自回到一个 Add & Norm。",
+      "两侧的 N× 表示整块重复。只画一层内部结构，就能给跨列的连线留出走线空间。"
+    ]
   },
   {
     "case": "P4",
@@ -96,12 +123,21 @@
     "width": 2051,
     "height": 755,
     "caption": "Figure 1. Summary of our approach. While standard image models jointly train an image feature extractor and a linear classiﬁer to predict",
-    "comparison_note": "原图还含文本构造分类器和零样本预测两步；重绘主要展示对比训练。",
+    "comparison_note": "训练矩阵沿对角线标出配对项。右侧的一行相似度只标出第三列，沿这一列向上找到文本向量，向下读到 “A photo of a dog.”。",
     "png": "clip.png",
     "pdf": "clip.pdf",
     "redraw": "clip-redraw.svg",
-    "method": "PDF region rendering; original text, vectors and images retained; no redrawing",
-    "rights": "Original figure copyright belongs to the paper rights holders; site code license does not apply."
+    "method": "Original PNG and cropped PDF only. Rendered from the recorded paper region, retaining its text, vectors and images.",
+    "rights": "Original figure copyright belongs to the paper rights holders; site code license does not apply.",
+    "redraw_method": "Editable SVG reconstructed from published figure geometry and labels with local bitmap examples from the figure",
+    "raster_details": 5,
+    "heading": "CLIP（ICML 2021）",
+    "topic": "对比训练与零样本预测",
+    "introduction": "左侧把一批图像和文本两两配对。右上把类别名写进提示模板，右下用一张新图寻找最匹配的类别。",
+    "reading": [
+      "文本编码器和文本向量共用紫色，图像分支共用绿色。训练和预测区沿用相同的颜色与行列方向。",
+      "在左侧用省略号表示批次可扩展，右侧只保留一个测试样本。矩阵的高度随输入数量改变。"
+    ]
   },
   {
     "case": "P5",
@@ -122,12 +158,21 @@
     "width": 1238,
     "height": 226,
     "caption": "Figure 2: The directed graphical model considered in this work.",
-    "comparison_note": "原图 xT 在左、x0 在右；生成方向向右、加噪方向向左。重绘改变了状态排列，不能照搬其方向说明。",
+    "comparison_note": "中间的实线从 x_t 指向 x_{t−1}，对应 pθ。下方虚线从 x_{t−1} 返回 x_t，对应 q。两个条件分布的条件项正好交换。",
     "png": "ddpm.png",
     "pdf": "ddpm.pdf",
     "redraw": "ddpm-redraw.svg",
-    "method": "PDF region rendering; original text, vectors and images retained; no redrawing",
-    "rights": "Original figure copyright belongs to the paper rights holders; site code license does not apply."
+    "method": "Original PNG and cropped PDF only. Rendered from the recorded paper region, retaining its text, vectors and images.",
+    "rights": "Original figure copyright belongs to the paper rights holders; site code license does not apply.",
+    "redraw_method": "Editable SVG reconstructed from published figure geometry and labels with local bitmap examples from the figure",
+    "raster_details": 3,
+    "heading": "DDPM（NeurIPS 2020）",
+    "topic": "生成与加噪的方向",
+    "introduction": "先定位两个端点。左端是噪声状态 x_T，右端是图像 x₀。沿上方实线向右读生成过程，沿虚线向左读加噪过程。",
+    "reading": [
+      "把条件分布写在对应的箭头旁边，读者可以用竖线右侧的条件项核对箭头起点。",
+      "只在中间展开一对相邻状态，用省略号压缩其余时间步。三个样例小图沿用原论文的画面。"
+    ]
   },
   {
     "case": "P6",
@@ -148,12 +193,21 @@
     "width": 1459,
     "height": 755,
     "caption": "Figure 1: Model overview. We split an image into ﬁxed-size patches, linearly embed each of them,\nadd position embeddings, and feed the resulting sequence of vectors to a standard Transformer\nencoder. In order to perform classiﬁcation, we use the standard approach of adding an extra learnable\n“classiﬁcation token” to the sequence. The illustration of the Transformer encoder was inspired by\nVaswani et al. (2017).",
-    "comparison_note": "原图同时展开 Transformer Encoder 内部与分类头；重绘强调 patch 转 token。",
+    "comparison_note": "左侧九个图块对应位置 1 至 9。右侧虚线外展开了一个编码器层，注意力和 MLP 前面各有一次归一化，旁边各有一条残差路径。",
     "png": "vit.png",
     "pdf": "vit.pdf",
     "redraw": "vit-redraw.svg",
-    "method": "PDF region rendering; original text, vectors and images retained; no redrawing",
-    "rights": "Original figure copyright belongs to the paper rights holders; site code license does not apply."
+    "method": "Original PNG and cropped PDF only. Rendered from the recorded paper region, retaining its text, vectors and images.",
+    "rights": "Original figure copyright belongs to the paper rights holders; site code license does not apply.",
+    "redraw_method": "Editable SVG reconstructed from published figure geometry and labels with local bitmap examples from the figure",
+    "raster_details": 2,
+    "heading": "ViT（ICLR 2021）",
+    "topic": "图像分块与编码器",
+    "introduction": "从左下角的 3 × 3 图块开始，沿九个图块的投影向上读。带星号的分类标记占据额外的位置 0，经过编码器后连接分类头。",
+    "reading": [
+      "保留二维网格和一维序列里的同一批图块，屋顶、天空和庭院的位置就能帮助读者追踪展开顺序。",
+      "先用一个长框概括编码器，再在右侧画出重复 L 次的结构。分类头留在总览中，层内运算集中在展开图里。"
+    ]
   },
   {
     "case": "P7",
@@ -174,12 +228,21 @@
     "width": 1968,
     "height": 939,
     "caption": "Figure 3.8: Performance on SuperGLUE increases with model size and number of examples in context. A value\nof K = 32 means that our model was shown 32 examples per task, for 256 examples total divided across the 8 tasks in\nSuperGLUE. We report GPT-3 values on the dev set, so our numbers are not directly comparable to the dotted reference\nlines (our test set results are in Table 3.8). The BERT-Large reference model was ﬁne-tuned on the SuperGLUE training\nset (125K examples), whereas BERT++ was ﬁrst ﬁne-tuned on MultiNLI (392K examples) and SWAG (113K examples)\nbefore further ﬁne-tuning on the SuperGLUE training set (for a total of 630K ﬁne-tuning examples). We ﬁnd the\ndifference in performance between the BERT-Large and BERT++ to be roughly equivalent to the difference between\nGPT-3 with one example per context versus eight examples per context.",
-    "comparison_note": "选用 Figure 3.8：左图是模型规模，右图是上下文示例数。原图是两个面板；重绘多任务曲线并非逐点复现，示意数值不可当作原论文结果。",
+    "comparison_note": "两图共用 SuperGLUE 分数刻度。折线和圆点按原图位置描绘，有读图误差。论文图注还提醒，GPT-3 使用开发集，不能据此与虚线基准直接排名。",
     "png": "gpt3.png",
     "pdf": "gpt3.pdf",
     "redraw": "gpt3-redraw.svg",
-    "method": "PDF region rendering; original text, vectors and images retained; no redrawing",
-    "rights": "Original figure copyright belongs to the paper rights holders; site code license does not apply."
+    "method": "Original PNG and cropped PDF only. Rendered from the recorded paper region, retaining its text, vectors and images.",
+    "rights": "Original figure copyright belongs to the paper rights holders; site code license does not apply.",
+    "redraw_method": "Editable two-panel SVG. Polylines transcribed from the printed figure in display coordinates, with reading uncertainty. No raw scores inferred.",
+    "raster_details": 0,
+    "heading": "GPT-3（NeurIPS 2020）",
+    "topic": "SuperGLUE 双面板",
+    "introduction": "左图比较不同参数量下的零样本、单样本和少样本表现。右图固定 175B 模型，只改变上下文中的示例数 K。",
+    "reading": [
+      "左图的横轴是以十亿计的参数量，右图的横轴是 K。对照左图橙线的最后一点和右图 K = 32 的点，可以定位两幅图共有的条件。",
+      "保留左图橙线在 2.6B 到 6.7B 之间的小幅回落，也保留右图靠近原点的密集刻度。引用精确数值需回查论文数据。"
+    ]
   },
   {
     "case": "P8",
@@ -200,12 +263,21 @@
     "width": 1672,
     "height": 355,
     "caption": "Figure 1: DPO optimizes for human preferences while avoiding reinforcement learning. Existing methods\nfor fine-tuning language models with human feedback first fit a reward model to a dataset of prompts and\nhuman preferences over pairs of responses, and then use RL to find a policy that maximizes the learned reward.\nIn contrast, DPO directly optimizes for the policy best satisfying the preferences with a simple classification\nobjective, fitting an implicit reward model whose corresponding optimal policy can be extracted in closed form.",
-    "comparison_note": "原图 RLHF 与 DPO 左右并排；重绘改为上下两行。原图包含采样与奖励计算回路。",
+    "comparison_note": "左侧上弧表示奖励标注，下弧表示采样回答。沿两条弧线读完一圈，再看右侧保留下来的单向训练路径。",
     "png": "dpo.png",
     "pdf": "dpo.pdf",
     "redraw": "dpo-redraw.svg",
-    "method": "PDF region rendering; original text, vectors and images retained; no redrawing",
-    "rights": "Original figure copyright belongs to the paper rights holders; site code license does not apply."
+    "method": "Original PNG and cropped PDF only. Rendered from the recorded paper region, retaining its text, vectors and images.",
+    "rights": "Original figure copyright belongs to the paper rights holders; site code license does not apply.",
+    "redraw_method": "Editable SVG reconstructed from published figure geometry and labels",
+    "raster_details": 0,
+    "heading": "DPO（NeurIPS 2023）",
+    "topic": "两条偏好学习路径",
+    "introduction": "左右两栏都从同一对偏好回答出发。左侧 RLHF 在奖励模型与语言模型策略之间往返，右侧 DPO 从偏好数据直接训练最终模型。",
+    "reading": [
+      "把同一条爵士乐提示、奖杯和回答对放在两栏起点，读者可以在相同输入下比较后续步骤。",
+      "左侧给两个模型和反馈回路留出更宽的空间。右侧更短的路径呈现训练环节的差别，图中没有训练耗时数据。"
+    ]
   },
   {
     "case": "P9",
@@ -226,12 +298,21 @@
     "width": 1805,
     "height": 880,
     "caption": "Figure 2: Illustration of a Switch Transformer encoder block. We replace the dense feed",
-    "comparison_note": "原图左侧是编码器模块定位，右侧展开稀疏 FFN；左侧不是密集 FFN 对照。每个 token 选一个专家，两个 token 可选择不同专家。",
+    "comparison_note": "More 走 FFN 2，门控权重为 0.65。Parameters 走 FFN 1，权重为 0.8。两条虚线分别把选中专家的权重送到乘法节点。",
     "png": "switch.png",
     "pdf": "switch.pdf",
     "redraw": "switch-redraw.svg",
-    "method": "PDF region rendering; original text, vectors and images retained; no redrawing",
-    "rights": "Original figure copyright belongs to the paper rights holders; site code license does not apply."
+    "method": "Original PNG and cropped PDF only. Rendered from the recorded paper region, retaining its text, vectors and images.",
+    "rights": "Original figure copyright belongs to the paper rights holders; site code license does not apply.",
+    "redraw_method": "Editable SVG reconstructed from published figure geometry and labels",
+    "raster_details": 0,
+    "heading": "Switch Transformer（JMLR 2022）",
+    "topic": "逐词元路由",
+    "introduction": "左侧标出 Switching FFN Layer 在编码器中的位置。右侧沿 More 和 Parameters 两个词元向上读，观察它们怎样选择不同的专家。",
+    "reading": [
+      "每个词元旁边都画出四个候选专家。加粗的边框和标签指明选中的专家，蓝色柱高表示路由器给出的分布。",
+      "左侧的斜虚线指示放大区域，右侧的弯虚线传递门控权重。对照落点，可以区分这两种虚线。"
+    ]
   },
   {
     "case": "P10",
@@ -252,11 +333,20 @@
     "width": 1609,
     "height": 800,
     "caption": "Figure 1: Chain-of-thought prompting enables large language models to tackle complex arithmetic,\ncommonsense, and symbolic reasoning tasks. Chain-of-thought reasoning processes are highlighted.",
-    "comparison_note": "原图包含网球示例和食堂测试题两组输入输出；重绘只保留提示对照。原图最终答案为 27 与 9。",
+    "comparison_note": "左栏模型输出 27，原图用红叉标错。右栏先算 23 − 20 = 3，再算 3 + 6 = 9，最后用绿勾标出正确答案。",
     "png": "cot.png",
     "pdf": "cot.pdf",
     "redraw": "cot-redraw.svg",
-    "method": "PDF region rendering; original text, vectors and images retained; no redrawing",
-    "rights": "Original figure copyright belongs to the paper rights holders; site code license does not apply."
+    "method": "Original PNG and cropped PDF only. Rendered from the recorded paper region, retaining its text, vectors and images.",
+    "rights": "Original figure copyright belongs to the paper rights holders; site code license does not apply.",
+    "redraw_method": "Editable SVG reconstructed from published figure geometry and labels",
+    "raster_details": 0,
+    "heading": "Chain-of-Thought（NeurIPS 2022）",
+    "topic": "示例与回答对照",
+    "introduction": "两栏都先给出网球示例，再问食堂还剩多少苹果。右栏在示例答案中加入了计算步骤。",
+    "reading": [
+      "蓝色底纹标记提示示例里的中间步骤，绿色底纹标记模型输出中的中间步骤。网球题的答案 11 在两栏保持一致。",
+      "把相同问题和不同回答放在对应位置，读者能逐行复核这道题。整体效果仍需查看论文中的评测结果。"
+    ]
   }
 ]

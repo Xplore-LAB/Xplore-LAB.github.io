@@ -44,7 +44,7 @@ class Drawing:
   # Embed a label-only font subset so SVG image previews use the same face.
   from fontTools import subset
   from fontTools.ttLib import TTFont
-  font=TTFont(OUT/'Roboto-Light.ttf');options=subset.Options();sub=subset.Subsetter(options=options)
+  font=TTFont(OUT/'Roboto-Light.ttf',recalcTimestamp=False);options=subset.Options();sub=subset.Subsetter(options=options)
   sub.populate(text=''.join(e.text or '' for e in self.root.iter() if e.tag.endswith(('text','tspan'))));sub.subset(font)
   font.flavor='woff2';buf=io.BytesIO();font.save(buf)
   embedded=base64.b64encode(buf.getvalue()).decode()
@@ -66,7 +66,7 @@ def build():
  f.group('encoder-main-stream')
  for y0,y1 in [(1285,1222),(1131,1099),(1060,934),(841,832),(788,712),(620,611)]:f.path(f'M321 {y0} V{y1}',abs(y0-y1)>20)
  f.group('decoder-main-stream')
- for y0,y1 in [(1285,1222),(1131,1103),(1066,932),(806,798),(753,678),(588,576),(533,492),(401,390),(345,297),(251,213),(168,128)]:f.path(f'M645 {y0} V{y1}',abs(y0-y1)>20)
+ for y0,y1 in [(1285,1222),(1131,1103),(1066,932),(806,798),(588,576),(533,492),(401,390),(345,297),(251,213),(168,128)]:f.path(f'M645 {y0} V{y1}',abs(y0-y1)>20)
  # Encoder residual paths: input to self-attention Add&Norm; FFN input to upper Add&Norm.
  f.group('encoder-self-attention-residual');f.path('M321 992 H176 Q155 992 155 971 V835 Q155 811 179 811 H210',True)
  f.group('encoder-feed-forward-residual');f.path('M321 750 H177 Q155 750 155 728 V613 Q155 589 178 589 H210',True)
@@ -77,7 +77,7 @@ def build():
  f.group('decoder-masked-attention-residual');f.path('M645 993 H783 Q806 993 806 970 V800 Q806 776 782 776 H756',True)
  f.group('decoder-cross-attention-residual');f.path('M645 736 H782 Q805 736 805 713 V579 Q805 555 782 555 H756',True)
  f.group('decoder-feed-forward-residual');f.path('M645 521 H782 Q805 521 805 497 V390 Q805 365 782 365 H756',True)
- # Encoder output supplies K and V; masked-decoder output supplies Q.
+ # The Q bend below replaces the vertical stream here. K and V arrive separately from the encoder.
  # Original routes intentionally enter at left/center/right rather than semantic QKV labels.
  f.group('encoder-output-to-decoder-kv')
  f.path('M321 568 V541 Q321 518 344 518 H461 Q485 518 485 542 V689 Q485 713 509 713 H542 Q565 713 565 689 V678',True)

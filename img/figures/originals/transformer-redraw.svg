@@ -1,43 +1,209 @@
-<svg viewBox="0 0 632 220" role="img" aria-label="Transformer 编码器解码器双塔示意">
-        <defs>
-          <marker id="arr2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-            <path d="M0,0 L7,3.5 L0,7 Z" fill="#8b949e"/>
-          </marker>
-        </defs>
-        <!-- 编码器塔 -->
-        <g text-anchor="middle">
-          <rect x="96" y="60" width="140" height="106" rx="8" fill="#f6f8fa" stroke="#8b949e" stroke-width="0.8"/>
-          <text x="244" y="76" font-size="10" fill="#57606a">N×</text>
-          <rect x="110" y="74" width="112" height="24" rx="4" fill="#dceaf5" stroke="#0072B2" stroke-width="0.8"/>
-          <text x="166" y="90" font-size="9.5" fill="#24292f">Feed Forward</text>
-          <rect x="110" y="106" width="112" height="24" rx="4" fill="#fff" stroke="#b0b8c0" stroke-width="0.8"/>
-          <text x="166" y="122" font-size="9.5" fill="#24292f">Multi-Head Attn</text>
-          <text x="166" y="152" font-size="8.5" fill="#8b949e">Add &amp; Norm × 2</text>
-          <rect x="116" y="184" width="100" height="20" rx="4" fill="#fff" stroke="#0072B2"/>
-          <text x="166" y="198" font-size="9" fill="#24292f">Inputs + Embed</text>
-          <line x1="166" y1="184" x2="166" y2="168" stroke="#8b949e" stroke-width="1.2" marker-end="url(#arr2)"/>
-        </g>
-        <!-- 解码器塔 -->
-        <g text-anchor="middle">
-          <rect x="396" y="46" width="150" height="120" rx="8" fill="#f6f8fa" stroke="#8b949e" stroke-width="0.8"/>
-          <text x="554" y="62" font-size="10" fill="#57606a">N×</text>
-          <rect x="410" y="60" width="122" height="22" rx="4" fill="#dceaf5" stroke="#0072B2" stroke-width="0.8"/>
-          <text x="471" y="75" font-size="9.5" fill="#24292f">Feed Forward</text>
-          <rect x="410" y="88" width="122" height="22" rx="4" fill="#fdeeda" stroke="#E69F00" stroke-width="0.8"/>
-          <text x="471" y="103" font-size="9.5" fill="#24292f">Cross MHA</text>
-          <rect x="410" y="116" width="122" height="22" rx="4" fill="#fff" stroke="#b0b8c0" stroke-width="0.8"/>
-          <text x="471" y="131" font-size="9.5" fill="#24292f">Masked MHA</text>
-          <rect x="416" y="184" width="110" height="20" rx="4" fill="#fff" stroke="#0072B2"/>
-          <text x="471" y="198" font-size="9" fill="#24292f">Outputs (右移)</text>
-          <line x1="471" y1="184" x2="471" y2="168" stroke="#8b949e" stroke-width="1.2" marker-end="url(#arr2)"/>
-          <rect x="416" y="12" width="110" height="20" rx="4" fill="#009E73"/>
-          <text x="471" y="26" font-size="9" fill="#fff">Linear + Softmax</text>
-          <line x1="471" y1="46" x2="471" y2="34" stroke="#8b949e" stroke-width="1.2" marker-end="url(#arr2)"/>
-        </g>
-        <!-- 交叉注意力：全场唯一斜线 -->
-        <line x1="236" y1="86" x2="408" y2="94" stroke="#D55E00" stroke-width="1.4" marker-end="url(#arr2)"/>
-        <line x1="236" y1="98" x2="408" y2="102" stroke="#D55E00" stroke-width="1.4" marker-end="url(#arr2)"/>
-        <text x="318" y="66" text-anchor="middle" font-size="9" fill="#D55E00" font-style="italic">cross attention</text>
-        <text x="166" y="44" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#24292f">Encoder</text>
-        <text x="471" y="216" text-anchor="middle" font-size="9.5" fill="#8b949e"> </text>
-      </svg>
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120mm" height="173.456790mm" viewBox="0 0 972 1405" role="img">
+  <title>Transformer — faithful editable reconstruction of Figure 1</title>
+  <desc>Reconstructed from Attention Is All You Need (Vaswani et al., 2017), Figure 1, PDF page 3. Original architecture, label order, residual paths, pastel colors and layout retained. Native editable SVG geometry and text; no embedded bitmap. Roboto Light is used to approximate the original typography. Reconstruction is not pixel-identical to the original.</desc>
+  <defs>
+    <marker id="arrowhead" viewBox="0 0 18 16" refX="17" refY="8" markerWidth="18" markerHeight="16" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L18 8 L0 16 L4.2 8 Z" fill="#000" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="972" height="1405" fill="white" />
+  <g id="encoder-stack">
+    <rect x="131.5" y="545.5" width="323" height="469" rx="28" fill="#f3f3f4" stroke="#000" stroke-width="5.2" />
+  </g>
+  <g id="decoder-stack">
+    <rect x="512" y="326.5" width="316" height="688" rx="30" fill="#f3f3f4" stroke="#000" stroke-width="5.2" />
+  </g>
+  <g id="encoder-main-stream">
+    <path d="M321 1285 V1222" fill="none" stroke="#000" stroke-width="5.2" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrowhead)" />
+    <path d="M321 1131 V1099" fill="none" stroke="#000" stroke-width="5.2" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrowhead)" />
+    <path d="M321 1060 V934" fill="none" stroke="#000" stroke-width="5.2" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrowhead)" />
+    <path d="M321 841 V832" fill="none" stroke="#000" stroke-width="5.2" stroke-linecap="butt" stroke-linejoin="round" />
+    <path d="M321 788 V712" fill="none" stroke="#000" stroke-width="5.2" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrowhead)" />
+    <path d="M321 620 V611" fill="none" stroke="#000" stroke-width="5.2" stroke-linecap="butt" stroke-linejoin="round" />
+  </g>
+  <g id="decoder-main-stream">
+    <path d="M645 1285 V1222" fill="none" stroke="#000" stroke-width="5.2" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrowhead)" />
+    <path d="M645 1131 V1103" fill="none" stroke="#000" stroke-width="5.2" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrowhead)" />
+    <path d="M645 1066 V932" fill="none" stroke="#000" stroke-width="5.2" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrowhead)" />
+    <path d="M645 806 V798" fill="none" stroke="#000" stroke-width="5.2" stroke-linecap="butt" stroke-linejoin="round" />
+    <path d="M645 588 V576" fill="none" stroke="#000" stroke-width="5.2" stroke-linecap="butt" stroke-linejoin="round" />
+    <path d="M645 533 V492" fill="none" stroke="#000" stroke-width="5.2" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrowhead)" />
+    <path d="M645 401 V390" fill="none" stroke="#000" stroke-width="5.2" stroke-linecap="butt" stroke-linejoin="round" />
+    <path d="M645 345 V297" fill="none" stroke="#000" stroke-width="5.2" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrowhead)" />
+    <path d="M645 251 V213" fill="none" stroke="#000" stroke-width="5.2" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrowhead)" />
+    <path d="M645 168 V128" fill="none" stroke="#000" stroke-width="5.2" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrowhead)" />
+  </g>
+  <g id="encoder-self-attention-residual">
+    <path d="M321 992 H176 Q155 992 155 971 V835 Q155 811 179 811 H210" fill="none" stroke="#000" stroke-width="5.2" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrowhead)" />
+  </g>
+  <g id="encoder-feed-forward-residual">
+    <path d="M321 750 H177 Q155 750 155 728 V613 Q155 589 178 589 H210" fill="none" stroke="#000" stroke-width="5.2" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrowhead)" />
+  </g>
+  <g id="encoder-self-attention-qkv">
+    <path d="M321 964 H262 Q241 964 241 943 V934" fill="none" stroke="#000" stroke-width="5.2" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrowhead)" />
+    <path d="M321 964 H379 Q400 964 400 943 V934" fill="none" stroke="#000" stroke-width="5.2" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrowhead)" />
+  </g>
+  <g id="decoder-masked-attention-qkv">
+    <path d="M645 964 H586 Q565 964 565 944 V934" fill="none" stroke="#000" stroke-width="5.2" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrowhead)" />
+    <path d="M645 964 H705 Q725 964 725 944 V934" fill="none" stroke="#000" stroke-width="5.2" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrowhead)" />
+  </g>
+  <g id="decoder-masked-attention-residual">
+    <path d="M645 993 H783 Q806 993 806 970 V800 Q806 776 782 776 H756" fill="none" stroke="#000" stroke-width="5.2" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrowhead)" />
+  </g>
+  <g id="decoder-cross-attention-residual">
+    <path d="M645 736 H782 Q805 736 805 713 V579 Q805 555 782 555 H756" fill="none" stroke="#000" stroke-width="5.2" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrowhead)" />
+  </g>
+  <g id="decoder-feed-forward-residual">
+    <path d="M645 521 H782 Q805 521 805 497 V390 Q805 365 782 365 H756" fill="none" stroke="#000" stroke-width="5.2" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrowhead)" />
+  </g>
+  <g id="encoder-output-to-decoder-kv">
+    <path d="M321 568 V541 Q321 518 344 518 H461 Q485 518 485 542 V689 Q485 713 509 713 H542 Q565 713 565 689 V678" fill="none" stroke="#000" stroke-width="5.2" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrowhead)" />
+    <path d="M509 713 H623 Q645 713 645 690 V678" fill="none" stroke="#000" stroke-width="5.2" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrowhead)" />
+  </g>
+  <g id="decoder-query-to-cross-attention">
+    <path d="M645 753 V735 Q645 712 668 712 H703 Q725 712 725 690 V678" fill="none" stroke="#000" stroke-width="5.2" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrowhead)" />
+  </g>
+  <g id="input-embedding">
+    <rect x="212.5" y="1133" width="217" height="87" rx="7" fill="#fce0e1" stroke="#000" stroke-width="5.2" />
+    <text x="321.0" y="1166.44" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="31" font-weight="300" text-anchor="middle" fill="#000">
+      <tspan x="321.0" dy="0">Input</tspan>
+      <tspan x="321.0" dy="37.199999999999996">Embedding</tspan>
+    </text>
+  </g>
+  <g id="output-embedding">
+    <rect x="537" y="1133" width="216" height="87" rx="7" fill="#fce0e1" stroke="#000" stroke-width="5.2" />
+    <text x="645.0" y="1166.44" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="31" font-weight="300" text-anchor="middle" fill="#000">
+      <tspan x="645.0" dy="0">Output</tspan>
+      <tspan x="645.0" dy="37.199999999999996">Embedding</tspan>
+    </text>
+  </g>
+  <g id="encoder-self-attention">
+    <rect x="212.5" y="843" width="217" height="87" rx="7" fill="#ffe2bb" stroke="#000" stroke-width="5.2" />
+    <text x="321.0" y="876.4399999999999" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="31" font-weight="300" text-anchor="middle" fill="#000">
+      <tspan x="321.0" dy="0">Multi-Head</tspan>
+      <tspan x="321.0" dy="37.199999999999996">Attention</tspan>
+    </text>
+  </g>
+  <g id="encoder-self-attention-add-norm">
+    <rect x="212.5" y="790" width="217" height="42" rx="7" fill="#f2f4c1" stroke="#000" stroke-width="5.2" />
+    <text x="321.0" y="819.54" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="31" font-weight="300" text-anchor="middle" fill="#000">
+      <tspan x="321.0" dy="0">Add &amp; Norm</tspan>
+    </text>
+  </g>
+  <g id="encoder-feed-forward">
+    <rect x="212.5" y="622" width="217" height="87" rx="7" fill="#c2e8f7" stroke="#000" stroke-width="5.2" />
+    <text x="321.0" y="655.4399999999999" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="31" font-weight="300" text-anchor="middle" fill="#000">
+      <tspan x="321.0" dy="0">Feed</tspan>
+      <tspan x="321.0" dy="37.199999999999996">Forward</tspan>
+    </text>
+  </g>
+  <g id="encoder-feed-forward-add-norm">
+    <rect x="212.5" y="569" width="217" height="41" rx="7" fill="#f2f4c1" stroke="#000" stroke-width="5.2" />
+    <text x="321.0" y="598.04" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="31" font-weight="300" text-anchor="middle" fill="#000">
+      <tspan x="321.0" dy="0">Add &amp; Norm</tspan>
+    </text>
+  </g>
+  <g id="decoder-masked-self-attention">
+    <rect x="537" y="807" width="216" height="123" rx="7" fill="#ffe2bb" stroke="#000" stroke-width="5.2" />
+    <text x="645.0" y="839.8399999999999" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="31" font-weight="300" text-anchor="middle" fill="#000">
+      <tspan x="645.0" dy="0">Masked</tspan>
+      <tspan x="645.0" dy="37.199999999999996">Multi-Head</tspan>
+      <tspan x="645.0" dy="37.199999999999996">Attention</tspan>
+    </text>
+  </g>
+  <g id="decoder-masked-self-attention-add-norm">
+    <rect x="537" y="754" width="216" height="42" rx="7" fill="#f2f4c1" stroke="#000" stroke-width="5.2" />
+    <text x="645.0" y="783.54" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="31" font-weight="300" text-anchor="middle" fill="#000">
+      <tspan x="645.0" dy="0">Add &amp; Norm</tspan>
+    </text>
+  </g>
+  <g id="decoder-cross-attention">
+    <rect x="537" y="589" width="216" height="87" rx="7" fill="#ffe2bb" stroke="#000" stroke-width="5.2" />
+    <text x="645.0" y="622.4399999999999" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="31" font-weight="300" text-anchor="middle" fill="#000">
+      <tspan x="645.0" dy="0">Multi-Head</tspan>
+      <tspan x="645.0" dy="37.199999999999996">Attention</tspan>
+    </text>
+  </g>
+  <g id="decoder-cross-attention-add-norm">
+    <rect x="537" y="534" width="216" height="41" rx="7" fill="#f2f4c1" stroke="#000" stroke-width="5.2" />
+    <text x="645.0" y="563.04" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="31" font-weight="300" text-anchor="middle" fill="#000">
+      <tspan x="645.0" dy="0">Add &amp; Norm</tspan>
+    </text>
+  </g>
+  <g id="decoder-feed-forward">
+    <rect x="537" y="401" width="216" height="87" rx="7" fill="#c2e8f7" stroke="#000" stroke-width="5.2" />
+    <text x="645.0" y="434.44" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="31" font-weight="300" text-anchor="middle" fill="#000">
+      <tspan x="645.0" dy="0">Feed</tspan>
+      <tspan x="645.0" dy="37.199999999999996">Forward</tspan>
+    </text>
+  </g>
+  <g id="decoder-feed-forward-add-norm">
+    <rect x="537" y="346" width="216" height="41" rx="7" fill="#f2f4c1" stroke="#000" stroke-width="5.2" />
+    <text x="645.0" y="375.04" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="31" font-weight="300" text-anchor="middle" fill="#000">
+      <tspan x="645.0" dy="0">Add &amp; Norm</tspan>
+    </text>
+  </g>
+  <g id="linear-projection">
+    <rect x="537" y="253" width="216" height="40" rx="7" fill="#dbdfef" stroke="#000" stroke-width="5.2" />
+    <text x="645.0" y="281.54" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="31" font-weight="300" text-anchor="middle" fill="#000">
+      <tspan x="645.0" dy="0">Linear</tspan>
+    </text>
+  </g>
+  <g id="softmax">
+    <rect x="537" y="169" width="216" height="40" rx="7" fill="#cce7cf" stroke="#000" stroke-width="5.2" />
+    <text x="645.0" y="197.54" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="31" font-weight="300" text-anchor="middle" fill="#000">
+      <tspan x="645.0" dy="0">Softmax</tspan>
+    </text>
+  </g>
+  <g id="input-position-addition">
+    <circle cx="321" cy="1078" r="16" fill="white" stroke="black" stroke-width="3" />
+    <path d="M310 1078 H332 M321 1067 V1089" fill="none" stroke="#000" stroke-width="2.7" stroke-linecap="butt" stroke-linejoin="round" />
+  </g>
+  <g id="input-positional-encoding">
+    <circle cx="236" cy="1078" r="35" fill="white" stroke="black" stroke-width="3" />
+    <path d="M202 1078 C207 1054 237 1055 237 1079 C237 1101 263 1101 270 1078" fill="none" stroke="#000" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round" />
+    <path d="M271 1078 H304" fill="none" stroke="#000" stroke-width="4.8" stroke-linecap="butt" stroke-linejoin="round" />
+  </g>
+  <g id="output-position-addition">
+    <circle cx="645" cy="1083" r="16" fill="white" stroke="black" stroke-width="3" />
+    <path d="M634 1083 H656 M645 1072 V1094" fill="none" stroke="#000" stroke-width="2.7" stroke-linecap="butt" stroke-linejoin="round" />
+  </g>
+  <g id="output-positional-encoding">
+    <circle cx="730" cy="1083" r="35" fill="white" stroke="black" stroke-width="3" />
+    <path d="M695 1083 C701 1060 730 1060 730 1084 C730 1107 757 1106 764 1083" fill="none" stroke="#000" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round" />
+    <path d="M662 1083 H695" fill="none" stroke="#000" stroke-width="4.8" stroke-linecap="butt" stroke-linejoin="round" />
+  </g>
+  <g id="stack-multiplicity">
+    <text x="76" y="809" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="36" font-weight="300" text-anchor="middle" fill="#000">
+      <tspan x="76" dy="0">N×</tspan>
+    </text>
+    <text x="882" y="696" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="36" font-weight="300" text-anchor="middle" fill="#000">
+      <tspan x="882" dy="0">N×</tspan>
+    </text>
+  </g>
+  <g id="input-output-labels">
+    <text x="321" y="1332" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="36" font-weight="300" text-anchor="middle" fill="#000">
+      <tspan x="321" dy="0">Inputs</tspan>
+    </text>
+    <text x="645" y="1332" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="36" font-weight="300" text-anchor="middle" fill="#000">
+      <tspan x="645" dy="0">Outputs</tspan>
+      <tspan x="645" dy="43.199999999999996">(shifted right)</tspan>
+    </text>
+    <text x="645" y="74" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="36" font-weight="300" text-anchor="middle" fill="#000">
+      <tspan x="645" dy="0">Output</tspan>
+      <tspan x="645" dy="43.199999999999996">Probabilities</tspan>
+    </text>
+  </g>
+  <g id="positional-encoding-labels">
+    <text x="26" y="1066" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="36" font-weight="300" text-anchor="start" fill="#000">
+      <tspan x="26" dy="0">Positional</tspan>
+      <tspan x="26" dy="43.199999999999996">Encoding</tspan>
+    </text>
+    <text x="786" y="1072" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="36" font-weight="300" text-anchor="start" fill="#000">
+      <tspan x="786" dy="0">Positional</tspan>
+      <tspan x="786" dy="43.199999999999996">Encoding</tspan>
+    </text>
+  </g>
+  <style>@font-face {font-family:'Roboto';font-style:normal;font-weight:300;src:url(data:font/woff2;base64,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) format('woff2');}</style>
+</svg>

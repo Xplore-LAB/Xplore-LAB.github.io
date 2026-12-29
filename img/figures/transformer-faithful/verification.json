@@ -1,6 +1,6 @@
 {
   "svg_audit": {
-    "svg": "src/projects/xplore-lab-site/img/figures/transformer-faithful/transformer-faithful.svg",
+    "svg": "img/figures/transformer-faithful/transformer-faithful.svg",
     "verdict": "PASS WITH WARNINGS",
     "auditable": true,
     "width_mm": 120.0,
@@ -26,7 +26,8 @@
     "pdf_text_verified": true,
     "master_unmodified": true,
     "add_norm_count": 5,
-    "embedded_raster_images": 0
+    "embedded_raster_images": 0,
+    "cross_attention": "Two inputs from encoder, one query from decoder, no vertical bridge."
   },
   "browser": [
     {

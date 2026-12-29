@@ -70,8 +70,8 @@
         - title: 原图与重绘对照
           title_en: Original and Redrawn Figures
           url: /figures/#fig-original-comparison
-          description: 对照阅读原图与教学重绘
-          description_en: Compare published figures with annotated redraws
+          description: 对照十篇论文原图与忠实重绘
+          description_en: Compare ten published figures with faithful SVG reconstructions
 - title: 项目演示
   title_en: Project Demos
   id: demos

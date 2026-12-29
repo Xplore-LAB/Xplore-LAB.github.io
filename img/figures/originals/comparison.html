@@ -1,9 +1,317 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>十篇论文原图与重绘对照</title><style>body{font:16px/1.7 system-ui,sans-serif;max-width:1150px;margin:auto;padding:24px;color:#1d2939}a{color:#0072b2}section{border-top:1px solid #ddd;padding:18px 0}
-/* Original paper regions and teaching redraws share one comparison row. */
-.paper-compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin:20px 0}
-.paper-compare figure{margin:0;min-width:0;padding:12px;border:1px solid var(--border,#e5e9ee);border-radius:10px;background:#fff}
-.paper-compare figcaption{font-size:13px;font-weight:650;color:#344054;margin-bottom:12px}
-.paper-compare img,.paper-compare svg{display:block;width:100%;height:auto;max-height:460px;object-fit:contain}
-.paper-provenance,.paper-difference{font-size:13px;line-height:1.9}.paper-difference{padding:10px 14px;background:#f6f8fa;border-left:3px solid #0072b2}
-@media(max-width:760px){.paper-compare{grid-template-columns:1fr}}
-</style><h1>十篇论文原图 × 教学重绘</h1><p>原图直接裁自论文 PDF；300 dpi PNG 保留原始内容，裁剪 PDF 保留来源中的矢量或位图。版权归原论文权利人；教学重绘不代表原论文实验结果。来源和裁剪坐标见 <a href="manifest.json">manifest.json</a>。</p><section id="instructgpt"><h2>P1 · InstructGPT</h2><div class="paper-compare"><figure><figcaption>论文原图 · Figure 2 · PDF 第 3 页</figcaption><a href="instructgpt.png" target="_blank" rel="noopener"><img src="instructgpt.png" alt="InstructGPT 论文原图 Figure 2，直接从 PDF 第 3 页提取" width="1668" height="988" loading="lazy"></a></figure><figure><figcaption>教学重绘 · 简化示意</figcaption><img src="instructgpt-redraw.svg" alt="InstructGPT 教学重绘"></figure></div><p class="paper-provenance"><a href="instructgpt.png" download>下载原图 PNG</a> · <a href="instructgpt.pdf" download>下载裁剪 PDF</a> · <a href="instructgpt-redraw.svg" download>教学重绘 SVG</a> · <a href="https://arxiv.org/pdf/2203.02155#page=3" target="_blank" rel="noopener">论文 PDF · 第 3 页</a></p><p class="paper-difference"><b>对照看什么：</b>原图三阶段横排，包含标注员、模型训练和采样；重绘仅保留阶段骨架。</p></section><section id="bert"><h2>P2 · BERT</h2><div class="paper-compare"><figure><figcaption>论文原图 · Figure 1 · PDF 第 3 页</figcaption><a href="bert.png" target="_blank" rel="noopener"><img src="bert.png" alt="BERT 论文原图 Figure 1，直接从 PDF 第 3 页提取" width="1892" height="767" loading="lazy"></a></figure><figure><figcaption>教学重绘 · 简化示意</figcaption><img src="bert-redraw.svg" alt="BERT 教学重绘"></figure></div><p class="paper-provenance"><a href="bert.png" download>下载原图 PNG</a> · <a href="bert.pdf" download>下载裁剪 PDF</a> · <a href="bert-redraw.svg" download>教学重绘 SVG</a> · <a href="https://aclanthology.org/N19-1423.pdf#page=3" target="_blank" rel="noopener">论文 PDF · 第 3 页</a></p><p class="paper-difference"><b>对照看什么：</b>原图含预训练任务头和多个微调任务；重绘只保留双阶段关系。</p></section><section id="transformer"><h2>P3 · Transformer</h2><div class="paper-compare"><figure><figcaption>论文原图 · Figure 1 · PDF 第 3 页</figcaption><a href="transformer.png" target="_blank" rel="noopener"><img src="transformer.png" alt="Transformer 论文原图 Figure 1，直接从 PDF 第 3 页提取" width="972" height="1405" loading="lazy"></a></figure><figure><figcaption>教学重绘 · 简化示意</figcaption><img src="transformer-redraw.svg" alt="Transformer 教学重绘"></figure></div><p class="paper-provenance"><a href="transformer.png" download>下载原图 PNG</a> · <a href="transformer.pdf" download>下载裁剪 PDF</a> · <a href="transformer-redraw.svg" download>教学重绘 SVG</a> · <a href="https://arxiv.org/pdf/1706.03762#page=3" target="_blank" rel="noopener">论文 PDF · 第 3 页</a></p><p class="paper-difference"><b>对照看什么：</b>原图保留完整编解码子层、残差与归一化；重绘压缩了这些结构。</p></section><section id="clip"><h2>P4 · CLIP</h2><div class="paper-compare"><figure><figcaption>论文原图 · Figure 1 · PDF 第 2 页</figcaption><a href="clip.png" target="_blank" rel="noopener"><img src="clip.png" alt="CLIP 论文原图 Figure 1，直接从 PDF 第 2 页提取" width="2051" height="755" loading="lazy"></a></figure><figure><figcaption>教学重绘 · 简化示意</figcaption><img src="clip-redraw.svg" alt="CLIP 教学重绘"></figure></div><p class="paper-provenance"><a href="clip.png" download>下载原图 PNG</a> · <a href="clip.pdf" download>下载裁剪 PDF</a> · <a href="clip-redraw.svg" download>教学重绘 SVG</a> · <a href="https://proceedings.mlr.press/v139/radford21a/radford21a.pdf#page=2" target="_blank" rel="noopener">论文 PDF · 第 2 页</a></p><p class="paper-difference"><b>对照看什么：</b>原图还含文本构造分类器和零样本预测两步；重绘主要展示对比训练。</p></section><section id="ddpm"><h2>P5 · DDPM</h2><div class="paper-compare"><figure><figcaption>论文原图 · Figure 2 · PDF 第 2 页</figcaption><a href="ddpm.png" target="_blank" rel="noopener"><img src="ddpm.png" alt="DDPM 论文原图 Figure 2，直接从 PDF 第 2 页提取" width="1238" height="226" loading="lazy"></a></figure><figure><figcaption>教学重绘 · 简化示意</figcaption><img src="ddpm-redraw.svg" alt="DDPM 教学重绘"></figure></div><p class="paper-provenance"><a href="ddpm.png" download>下载原图 PNG</a> · <a href="ddpm.pdf" download>下载裁剪 PDF</a> · <a href="ddpm-redraw.svg" download>教学重绘 SVG</a> · <a href="https://arxiv.org/pdf/2006.11239#page=2" target="_blank" rel="noopener">论文 PDF · 第 2 页</a></p><p class="paper-difference"><b>对照看什么：</b>原图 xT 在左、x0 在右；生成方向向右、加噪方向向左。重绘改变了状态排列，不能照搬其方向说明。</p></section><section id="vit"><h2>P6 · Vision Transformer</h2><div class="paper-compare"><figure><figcaption>论文原图 · Figure 1 · PDF 第 3 页</figcaption><a href="vit.png" target="_blank" rel="noopener"><img src="vit.png" alt="Vision Transformer 论文原图 Figure 1，直接从 PDF 第 3 页提取" width="1459" height="755" loading="lazy"></a></figure><figure><figcaption>教学重绘 · 简化示意</figcaption><img src="vit-redraw.svg" alt="Vision Transformer 教学重绘"></figure></div><p class="paper-provenance"><a href="vit.png" download>下载原图 PNG</a> · <a href="vit.pdf" download>下载裁剪 PDF</a> · <a href="vit-redraw.svg" download>教学重绘 SVG</a> · <a href="https://arxiv.org/pdf/2010.11929#page=3" target="_blank" rel="noopener">论文 PDF · 第 3 页</a></p><p class="paper-difference"><b>对照看什么：</b>原图同时展开 Transformer Encoder 内部与分类头；重绘强调 patch 转 token。</p></section><section id="gpt3"><h2>P7 · GPT-3</h2><div class="paper-compare"><figure><figcaption>论文原图 · Figure 3.8 · PDF 第 20 页</figcaption><a href="gpt3.png" target="_blank" rel="noopener"><img src="gpt3.png" alt="GPT-3 论文原图 Figure 3.8，直接从 PDF 第 20 页提取" width="1968" height="939" loading="lazy"></a></figure><figure><figcaption>教学重绘 · 简化示意</figcaption><img src="gpt3-redraw.svg" alt="GPT-3 教学重绘"></figure></div><p class="paper-provenance"><a href="gpt3.png" download>下载原图 PNG</a> · <a href="gpt3.pdf" download>下载裁剪 PDF</a> · <a href="gpt3-redraw.svg" download>教学重绘 SVG</a> · <a href="https://arxiv.org/pdf/2005.14165#page=20" target="_blank" rel="noopener">论文 PDF · 第 20 页</a></p><p class="paper-difference"><b>对照看什么：</b>选用 Figure 3.8：左图是模型规模，右图是上下文示例数。原图是两个面板；重绘多任务曲线并非逐点复现，示意数值不可当作原论文结果。</p></section><section id="dpo"><h2>P8 · DPO</h2><div class="paper-compare"><figure><figcaption>论文原图 · Figure 1 · PDF 第 2 页</figcaption><a href="dpo.png" target="_blank" rel="noopener"><img src="dpo.png" alt="DPO 论文原图 Figure 1，直接从 PDF 第 2 页提取" width="1672" height="355" loading="lazy"></a></figure><figure><figcaption>教学重绘 · 简化示意</figcaption><img src="dpo-redraw.svg" alt="DPO 教学重绘"></figure></div><p class="paper-provenance"><a href="dpo.png" download>下载原图 PNG</a> · <a href="dpo.pdf" download>下载裁剪 PDF</a> · <a href="dpo-redraw.svg" download>教学重绘 SVG</a> · <a href="https://arxiv.org/pdf/2305.18290#page=2" target="_blank" rel="noopener">论文 PDF · 第 2 页</a></p><p class="paper-difference"><b>对照看什么：</b>原图 RLHF 与 DPO 左右并排；重绘改为上下两行。原图包含采样与奖励计算回路。</p></section><section id="switch"><h2>P9 · Switch Transformer</h2><div class="paper-compare"><figure><figcaption>论文原图 · Figure 2 · PDF 第 4 页</figcaption><a href="switch.png" target="_blank" rel="noopener"><img src="switch.png" alt="Switch Transformer 论文原图 Figure 2，直接从 PDF 第 4 页提取" width="1805" height="880" loading="lazy"></a></figure><figure><figcaption>教学重绘 · 简化示意</figcaption><img src="switch-redraw.svg" alt="Switch Transformer 教学重绘"></figure></div><p class="paper-provenance"><a href="switch.png" download>下载原图 PNG</a> · <a href="switch.pdf" download>下载裁剪 PDF</a> · <a href="switch-redraw.svg" download>教学重绘 SVG</a> · <a href="https://www.jmlr.org/papers/volume23/21-0998/21-0998.pdf#page=4" target="_blank" rel="noopener">论文 PDF · 第 4 页</a></p><p class="paper-difference"><b>对照看什么：</b>原图左侧是编码器模块定位，右侧展开稀疏 FFN；左侧不是密集 FFN 对照。每个 token 选一个专家，两个 token 可选择不同专家。</p></section><section id="cot"><h2>P10 · Chain-of-Thought</h2><div class="paper-compare"><figure><figcaption>论文原图 · Figure 1 · PDF 第 1 页</figcaption><a href="cot.png" target="_blank" rel="noopener"><img src="cot.png" alt="Chain-of-Thought 论文原图 Figure 1，直接从 PDF 第 1 页提取" width="1609" height="800" loading="lazy"></a></figure><figure><figcaption>教学重绘 · 简化示意</figcaption><img src="cot-redraw.svg" alt="Chain-of-Thought 教学重绘"></figure></div><p class="paper-provenance"><a href="cot.png" download>下载原图 PNG</a> · <a href="cot.pdf" download>下载裁剪 PDF</a> · <a href="cot-redraw.svg" download>教学重绘 SVG</a> · <a href="https://arxiv.org/pdf/2201.11903#page=1" target="_blank" rel="noopener">论文 PDF · 第 1 页</a></p><p class="paper-difference"><b>对照看什么：</b>原图包含网球示例和食堂测试题两组输入输出；重绘只保留提示对照。原图最终答案为 27 与 9。</p></section></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>十篇论文原图与忠实重绘 · Xplore-LAB</title>
+  <link rel="stylesheet" href="comparison.css">
+  <script defer src="comparison.js"></script>
+</head>
+<body class="paper-reader">
+<h1>论文原图与忠实重绘</h1>
+<p>左图裁自论文 PDF，右图为可编辑 SVG。点图放大，拖动滑块核对文字、色块和连线。局部字体、图标和曲线位置可能有细微差异。</p>
+<nav class="index" aria-label="十篇论文"><a href="#instructgpt">InstructGPT</a>
+<a href="#bert">BERT</a>
+<a href="#transformer">Transformer</a>
+<a href="#clip">CLIP</a>
+<a href="#ddpm">DDPM</a>
+<a href="#vit">Vision Transformer</a>
+<a href="#gpt3">GPT-3</a>
+<a href="#dpo">DPO</a>
+<a href="#switch">Switch Transformer</a>
+<a href="#cot">Chain-of-Thought</a></nav>
+<main>
+<section id="instructgpt">
+  <h2>P1 · InstructGPT（NeurIPS 2022） · 三阶段训练</h2>
+  <p class="why">跟着同一条月球登陆提示，先看人怎样写示范，再看人怎样给四个回答排序。第三栏换成新提示，展示奖励如何反馈给策略。</p>
+  <div class="paper-compare" data-title="InstructGPT · Figure 2">
+    <figure>
+      <figcaption>论文原图 <span>Figure 2 · PDF 第 3 页</span></figcaption>
+      <a href="instructgpt.png" target="_blank" rel="noopener">
+        <img src="instructgpt.png" alt="InstructGPT 论文原图 Figure 2" width="1668" height="988" loading="lazy">
+      </a>
+    </figure>
+    <figure>
+      <figcaption>忠实重绘 <span>可编辑 SVG</span></figcaption>
+      <a href="instructgpt-redraw.svg" target="_blank" rel="noopener">
+        <img src="instructgpt-redraw.svg" alt="InstructGPT 忠实重绘 · 三阶段训练" width="1668" height="988" loading="lazy">
+      </a>
+    </figure>
+  </div>
+  <p class="paper-provenance">
+    <a class="redraw-download" href="instructgpt-redraw.svg" download="instructgpt-redraw.svg">下载重绘 SVG</a>
+    <a href="instructgpt.png" download>原图 PNG</a>
+    <a href="instructgpt.pdf" download>裁剪 PDF</a>
+    <a href="https://arxiv.org/pdf/2203.02155#page=3" target="_blank" rel="noopener">论文第 3 页</a>
+  </p>
+  <p class="paper-difference">第二栏的两行排序都是 D &gt; C &gt; A = B。沿蓝色箭头看，第一栏的示范用于微调 GPT-3，第二栏的排序用于训练奖励模型，第三栏的奖励回到 PPO 策略。</p>
+  <ol class="tips">
+    <li>按训练阶段分栏，每栏左边写动作，右边画参与者和产物。同一条提示在前两栏重复出现，读者可以直接比较两种标注任务。</li>
+    <li>把回答编号保留到排序结果里，A 与 B 并列的信息就不会在合并箭头时消失。</li>
+  </ol>
+</section>
+<section id="bert">
+  <h2>P2 · BERT（NAACL 2019） · 预训练与微调</h2>
+  <p class="why">左边展示预训练任务，右边叠放 MNLI、NER 和 SQuAD 三个微调任务。最前面的问答示例标出了答案的起点和终点。</p>
+  <div class="paper-compare" data-title="BERT · Figure 1">
+    <figure>
+      <figcaption>论文原图 <span>Figure 1 · PDF 第 3 页</span></figcaption>
+      <a href="bert.png" target="_blank" rel="noopener">
+        <img src="bert.png" alt="BERT 论文原图 Figure 1" width="1892" height="767" loading="lazy">
+      </a>
+    </figure>
+    <figure>
+      <figcaption>忠实重绘 <span>可编辑 SVG</span></figcaption>
+      <a href="bert-redraw.svg" target="_blank" rel="noopener">
+        <img src="bert-redraw.svg" alt="BERT 忠实重绘 · 预训练与微调" width="1892" height="767" loading="lazy">
+      </a>
+    </figure>
+  </div>
+  <p class="paper-provenance">
+    <a class="redraw-download" href="bert-redraw.svg" download="bert-redraw.svg">下载重绘 SVG</a>
+    <a href="bert.png" download>原图 PNG</a>
+    <a href="bert.pdf" download>裁剪 PDF</a>
+    <a href="https://aclanthology.org/N19-1423.pdf#page=3" target="_blank" rel="noopener">论文第 3 页</a>
+  </p>
+  <p class="paper-difference">三条灰色虚线分别指向三个下游模型。每个模型都从同一组预训练参数开始，微调时各自更新参数。</p>
+  <ol class="tips">
+    <li>从底部往上读，粉色词元、黄色嵌入和绿色输出保持逐列对应。两边的 [CLS] 与 [SEP] 是定位输入结构的锚点。</li>
+    <li>把左侧的 NSP、Mask LM 和右侧的 Start/End Span 放在模型外沿，能同时看出编码器结构的复用和输出任务的变化。</li>
+  </ol>
+</section>
+<section id="transformer">
+  <h2>P3 · Transformer（NeurIPS 2017） · 编码器与解码器</h2>
+  <p class="why">从两列底部的嵌入和位置编码出发，沿残差线向上读。右侧解码器比左侧编码器多出一层交叉注意力。</p>
+  <div class="paper-compare" data-title="Transformer · Figure 1">
+    <figure>
+      <figcaption>论文原图 <span>Figure 1 · PDF 第 3 页</span></figcaption>
+      <a href="transformer.png" target="_blank" rel="noopener">
+        <img src="transformer.png" alt="Transformer 论文原图 Figure 1" width="972" height="1405" loading="lazy">
+      </a>
+    </figure>
+    <figure>
+      <figcaption>忠实重绘 <span>可编辑 SVG</span></figcaption>
+      <a href="transformer-redraw.svg" target="_blank" rel="noopener">
+        <img src="transformer-redraw.svg" alt="Transformer 忠实重绘 · 编码器与解码器" width="972" height="1405" loading="lazy">
+      </a>
+    </figure>
+  </div>
+  <p class="paper-provenance">
+    <a class="redraw-download" href="transformer-redraw.svg" download="transformer-redraw.svg">下载重绘 SVG</a>
+    <a href="transformer.png" download>原图 PNG</a>
+    <a href="transformer.pdf" download>裁剪 PDF</a>
+    <a href="https://arxiv.org/pdf/1706.03762#page=3" target="_blank" rel="noopener">论文第 3 页</a>
+  </p>
+  <p class="paper-difference">交叉注意力下方有三个输入箭头。两个来自编码器输出，另一个由解码器下层转入，三者保持分开。</p>
+  <ol class="tips">
+    <li>沿方框外侧逐条追踪残差路径。左侧两条、右侧三条，各自回到一个 Add &amp; Norm。</li>
+    <li>两侧的 N× 表示整块重复。只画一层内部结构，就能给跨列的连线留出走线空间。</li>
+  </ol>
+</section>
+<section id="clip">
+  <h2>P4 · CLIP（ICML 2021） · 对比训练与零样本预测</h2>
+  <p class="why">左侧把一批图像和文本两两配对。右上把类别名写进提示模板，右下用一张新图寻找最匹配的类别。</p>
+  <div class="paper-compare" data-title="CLIP · Figure 1">
+    <figure>
+      <figcaption>论文原图 <span>Figure 1 · PDF 第 2 页</span></figcaption>
+      <a href="clip.png" target="_blank" rel="noopener">
+        <img src="clip.png" alt="CLIP 论文原图 Figure 1" width="2051" height="755" loading="lazy">
+      </a>
+    </figure>
+    <figure>
+      <figcaption>忠实重绘 <span>可编辑 SVG</span></figcaption>
+      <a href="clip-redraw.svg" target="_blank" rel="noopener">
+        <img src="clip-redraw.svg" alt="CLIP 忠实重绘 · 对比训练与零样本预测" width="2051" height="755" loading="lazy">
+      </a>
+    </figure>
+  </div>
+  <p class="paper-provenance">
+    <a class="redraw-download" href="clip-redraw.svg" download="clip-redraw.svg">下载重绘 SVG</a>
+    <a href="clip.png" download>原图 PNG</a>
+    <a href="clip.pdf" download>裁剪 PDF</a>
+    <a href="https://proceedings.mlr.press/v139/radford21a/radford21a.pdf#page=2" target="_blank" rel="noopener">论文第 2 页</a>
+  </p>
+  <p class="paper-difference">训练矩阵沿对角线标出配对项。右侧的一行相似度只标出第三列，沿这一列向上找到文本向量，向下读到 “A photo of a dog.”。</p>
+  <ol class="tips">
+    <li>文本编码器和文本向量共用紫色，图像分支共用绿色。训练和预测区沿用相同的颜色与行列方向。</li>
+    <li>在左侧用省略号表示批次可扩展，右侧只保留一个测试样本。矩阵的高度随输入数量改变。</li>
+  </ol>
+</section>
+<section id="ddpm">
+  <h2>P5 · DDPM（NeurIPS 2020） · 生成与加噪的方向</h2>
+  <p class="why">先定位两个端点。左端是噪声状态 x<sub>T</sub>，右端是图像 x₀。沿上方实线向右读生成过程，沿虚线向左读加噪过程。</p>
+  <div class="paper-compare" data-title="DDPM · Figure 2">
+    <figure>
+      <figcaption>论文原图 <span>Figure 2 · PDF 第 2 页</span></figcaption>
+      <a href="ddpm.png" target="_blank" rel="noopener">
+        <img src="ddpm.png" alt="DDPM 论文原图 Figure 2" width="1238" height="226" loading="lazy">
+      </a>
+    </figure>
+    <figure>
+      <figcaption>忠实重绘 <span>可编辑 SVG</span></figcaption>
+      <a href="ddpm-redraw.svg" target="_blank" rel="noopener">
+        <img src="ddpm-redraw.svg" alt="DDPM 忠实重绘 · 生成与加噪的方向" width="1238" height="226" loading="lazy">
+      </a>
+    </figure>
+  </div>
+  <p class="paper-provenance">
+    <a class="redraw-download" href="ddpm-redraw.svg" download="ddpm-redraw.svg">下载重绘 SVG</a>
+    <a href="ddpm.png" download>原图 PNG</a>
+    <a href="ddpm.pdf" download>裁剪 PDF</a>
+    <a href="https://arxiv.org/pdf/2006.11239#page=2" target="_blank" rel="noopener">论文第 2 页</a>
+  </p>
+  <p class="paper-difference">中间的实线从 x<sub>t</sub> 指向 x<sub>t−1</sub>，对应 p<sub>θ</sub>。下方虚线从 x<sub>t−1</sub> 返回 x<sub>t</sub>，对应 q。两个条件分布的条件项正好交换。</p>
+  <ol class="tips">
+    <li>把条件分布写在对应的箭头旁边，读者可以用竖线右侧的条件项核对箭头起点。</li>
+    <li>只在中间展开一对相邻状态，用省略号压缩其余时间步。三个样例小图沿用原论文的画面。</li>
+  </ol>
+</section>
+<section id="vit">
+  <h2>P6 · ViT（ICLR 2021） · 图像分块与编码器</h2>
+  <p class="why">从左下角的 3 × 3 图块开始，沿九个图块的投影向上读。带星号的分类标记占据额外的位置 0，经过编码器后连接分类头。</p>
+  <div class="paper-compare" data-title="Vision Transformer · Figure 1">
+    <figure>
+      <figcaption>论文原图 <span>Figure 1 · PDF 第 3 页</span></figcaption>
+      <a href="vit.png" target="_blank" rel="noopener">
+        <img src="vit.png" alt="Vision Transformer 论文原图 Figure 1" width="1459" height="755" loading="lazy">
+      </a>
+    </figure>
+    <figure>
+      <figcaption>忠实重绘 <span>可编辑 SVG</span></figcaption>
+      <a href="vit-redraw.svg" target="_blank" rel="noopener">
+        <img src="vit-redraw.svg" alt="Vision Transformer 忠实重绘 · 图像分块与编码器" width="1459" height="755" loading="lazy">
+      </a>
+    </figure>
+  </div>
+  <p class="paper-provenance">
+    <a class="redraw-download" href="vit-redraw.svg" download="vit-redraw.svg">下载重绘 SVG</a>
+    <a href="vit.png" download>原图 PNG</a>
+    <a href="vit.pdf" download>裁剪 PDF</a>
+    <a href="https://arxiv.org/pdf/2010.11929#page=3" target="_blank" rel="noopener">论文第 3 页</a>
+  </p>
+  <p class="paper-difference">左侧九个图块对应位置 1 至 9。右侧虚线外展开了一个编码器层，注意力和 MLP 前面各有一次归一化，旁边各有一条残差路径。</p>
+  <ol class="tips">
+    <li>保留二维网格和一维序列里的同一批图块，屋顶、天空和庭院的位置就能帮助读者追踪展开顺序。</li>
+    <li>先用一个长框概括编码器，再在右侧画出重复 L 次的结构。分类头留在总览中，层内运算集中在展开图里。</li>
+  </ol>
+</section>
+<section id="gpt3">
+  <h2>P7 · GPT-3（NeurIPS 2020） · SuperGLUE 双面板</h2>
+  <p class="why">左图比较不同参数量下的零样本、单样本和少样本表现。右图固定 175B 模型，只改变上下文中的示例数 K。</p>
+  <div class="paper-compare" data-title="GPT-3 · Figure 3.8">
+    <figure>
+      <figcaption>论文原图 <span>Figure 3.8 · PDF 第 20 页</span></figcaption>
+      <a href="gpt3.png" target="_blank" rel="noopener">
+        <img src="gpt3.png" alt="GPT-3 论文原图 Figure 3.8" width="1968" height="939" loading="lazy">
+      </a>
+    </figure>
+    <figure>
+      <figcaption>忠实重绘 <span>可编辑 SVG</span></figcaption>
+      <a href="gpt3-redraw.svg" target="_blank" rel="noopener">
+        <img src="gpt3-redraw.svg" alt="GPT-3 忠实重绘 · SuperGLUE 双面板" width="1968" height="939" loading="lazy">
+      </a>
+    </figure>
+  </div>
+  <p class="paper-provenance">
+    <a class="redraw-download" href="gpt3-redraw.svg" download="gpt3-redraw.svg">下载重绘 SVG</a>
+    <a href="gpt3.png" download>原图 PNG</a>
+    <a href="gpt3.pdf" download>裁剪 PDF</a>
+    <a href="https://arxiv.org/pdf/2005.14165#page=20" target="_blank" rel="noopener">论文第 20 页</a>
+  </p>
+  <p class="paper-difference">两图共用 SuperGLUE 分数刻度。折线和圆点按原图位置描绘，有读图误差。论文图注还提醒，GPT-3 使用开发集，不能据此与虚线基准直接排名。</p>
+  <ol class="tips">
+    <li>左图的横轴是以十亿计的参数量，右图的横轴是 K。对照左图橙线的最后一点和右图 K = 32 的点，可以定位两幅图共有的条件。</li>
+    <li>保留左图橙线在 2.6B 到 6.7B 之间的小幅回落，也保留右图靠近原点的密集刻度。引用精确数值需回查论文数据。</li>
+  </ol>
+</section>
+<section id="dpo">
+  <h2>P8 · DPO（NeurIPS 2023） · 两条偏好学习路径</h2>
+  <p class="why">左右两栏都从同一对偏好回答出发。左侧 RLHF 在奖励模型与语言模型策略之间往返，右侧 DPO 从偏好数据直接训练最终模型。</p>
+  <div class="paper-compare" data-title="DPO · Figure 1">
+    <figure>
+      <figcaption>论文原图 <span>Figure 1 · PDF 第 2 页</span></figcaption>
+      <a href="dpo.png" target="_blank" rel="noopener">
+        <img src="dpo.png" alt="DPO 论文原图 Figure 1" width="1672" height="355" loading="lazy">
+      </a>
+    </figure>
+    <figure>
+      <figcaption>忠实重绘 <span>可编辑 SVG</span></figcaption>
+      <a href="dpo-redraw.svg" target="_blank" rel="noopener">
+        <img src="dpo-redraw.svg" alt="DPO 忠实重绘 · 两条偏好学习路径" width="1672" height="355" loading="lazy">
+      </a>
+    </figure>
+  </div>
+  <p class="paper-provenance">
+    <a class="redraw-download" href="dpo-redraw.svg" download="dpo-redraw.svg">下载重绘 SVG</a>
+    <a href="dpo.png" download>原图 PNG</a>
+    <a href="dpo.pdf" download>裁剪 PDF</a>
+    <a href="https://arxiv.org/pdf/2305.18290#page=2" target="_blank" rel="noopener">论文第 2 页</a>
+  </p>
+  <p class="paper-difference">左侧上弧表示奖励标注，下弧表示采样回答。沿两条弧线读完一圈，再看右侧保留下来的单向训练路径。</p>
+  <ol class="tips">
+    <li>把同一条爵士乐提示、奖杯和回答对放在两栏起点，读者可以在相同输入下比较后续步骤。</li>
+    <li>左侧给两个模型和反馈回路留出更宽的空间。右侧更短的路径呈现训练环节的差别，图中没有训练耗时数据。</li>
+  </ol>
+</section>
+<section id="switch">
+  <h2>P9 · Switch Transformer（JMLR 2022） · 逐词元路由</h2>
+  <p class="why">左侧标出 Switching FFN Layer 在编码器中的位置。右侧沿 More 和 Parameters 两个词元向上读，观察它们怎样选择不同的专家。</p>
+  <div class="paper-compare" data-title="Switch Transformer · Figure 2">
+    <figure>
+      <figcaption>论文原图 <span>Figure 2 · PDF 第 4 页</span></figcaption>
+      <a href="switch.png" target="_blank" rel="noopener">
+        <img src="switch.png" alt="Switch Transformer 论文原图 Figure 2" width="1805" height="880" loading="lazy">
+      </a>
+    </figure>
+    <figure>
+      <figcaption>忠实重绘 <span>可编辑 SVG</span></figcaption>
+      <a href="switch-redraw.svg" target="_blank" rel="noopener">
+        <img src="switch-redraw.svg" alt="Switch Transformer 忠实重绘 · 逐词元路由" width="1805" height="880" loading="lazy">
+      </a>
+    </figure>
+  </div>
+  <p class="paper-provenance">
+    <a class="redraw-download" href="switch-redraw.svg" download="switch-redraw.svg">下载重绘 SVG</a>
+    <a href="switch.png" download>原图 PNG</a>
+    <a href="switch.pdf" download>裁剪 PDF</a>
+    <a href="https://www.jmlr.org/papers/volume23/21-0998/21-0998.pdf#page=4" target="_blank" rel="noopener">论文第 4 页</a>
+  </p>
+  <p class="paper-difference">More 走 FFN 2，门控权重为 0.65。Parameters 走 FFN 1，权重为 0.8。两条虚线分别把选中专家的权重送到乘法节点。</p>
+  <ol class="tips">
+    <li>每个词元旁边都画出四个候选专家。加粗的边框和标签指明选中的专家，蓝色柱高表示路由器给出的分布。</li>
+    <li>左侧的斜虚线指示放大区域，右侧的弯虚线传递门控权重。对照落点，可以区分这两种虚线。</li>
+  </ol>
+</section>
+<section id="cot">
+  <h2>P10 · Chain-of-Thought（NeurIPS 2022） · 示例与回答对照</h2>
+  <p class="why">两栏都先给出网球示例，再问食堂还剩多少苹果。右栏在示例答案中加入了计算步骤。</p>
+  <div class="paper-compare" data-title="Chain-of-Thought · Figure 1">
+    <figure>
+      <figcaption>论文原图 <span>Figure 1 · PDF 第 1 页</span></figcaption>
+      <a href="cot.png" target="_blank" rel="noopener">
+        <img src="cot.png" alt="Chain-of-Thought 论文原图 Figure 1" width="1609" height="800" loading="lazy">
+      </a>
+    </figure>
+    <figure>
+      <figcaption>忠实重绘 <span>可编辑 SVG</span></figcaption>
+      <a href="cot-redraw.svg" target="_blank" rel="noopener">
+        <img src="cot-redraw.svg" alt="Chain-of-Thought 忠实重绘 · 示例与回答对照" width="1609" height="800" loading="lazy">
+      </a>
+    </figure>
+  </div>
+  <p class="paper-provenance">
+    <a class="redraw-download" href="cot-redraw.svg" download="cot-redraw.svg">下载重绘 SVG</a>
+    <a href="cot.png" download>原图 PNG</a>
+    <a href="cot.pdf" download>裁剪 PDF</a>
+    <a href="https://arxiv.org/pdf/2201.11903#page=1" target="_blank" rel="noopener">论文第 1 页</a>
+  </p>
+  <p class="paper-difference">左栏模型输出 27，原图用红叉标错。右栏先算 23 − 20 = 3，再算 3 + 6 = 9，最后用绿勾标出正确答案。</p>
+  <ol class="tips">
+    <li>蓝色底纹标记提示示例里的中间步骤，绿色底纹标记模型输出中的中间步骤。网球题的答案 11 在两栏保持一致。</li>
+    <li>把相同问题和不同回答放在对应位置，读者能逐行复核这道题。整体效果仍需查看论文中的评测结果。</li>
+  </ol>
+</section>
+</main>
+<footer>原图与衍生图保留论文出处，版权归相关权利人。<a href="manifest.json">查看来源与裁剪记录</a></footer>
+</body>
+</html>
