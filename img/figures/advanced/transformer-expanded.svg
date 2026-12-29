@@ -1,44 +1,110 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="182mm" height="100mm" viewBox="0 0 1200 660" role="img">
-<title>Transformer: encoder memory meets causal decoding</title>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#526174"/></marker></defs><rect width="1200" height="660" fill="white"/>
-<text x="36" y="42" font-family="Liberation Sans,Arial,sans-serif" font-size="27" font-weight="700" fill="#203044">Transformer: encoder memory meets causal decoding</text>
-<text x="36" y="73" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#203044">Classic post-norm architecture (Vaswani et al., 2017); arrows run bottom → top.</text>
-<text x="45" y="115" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="700" fill="#203044">ENCODER</text>
-<g><rect x="45" y="500" width="500" height="66" rx="10" fill="#0072B2" fill-opacity=".07" stroke="#0072B2" stroke-width="1.5"/>
-<text x="61" y="530" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700" fill="#203044">Input embeddings + position</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 724" width="182mm" height="109.807mm" role="img">
+<title>Transformer · post-norm architecture</title><desc>Each attention and feed-forward operation has a residual connection. Decoder queries attend to keys and values from encoder memory.</desc>
+<defs>
+<marker id="end-183349" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="11.4" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 L2 6 Z" fill="#183349"/></marker>
+<marker id="end-466176" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="11.4" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 L2 6 Z" fill="#466176"/></marker>
+<marker id="end-216598" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="11.4" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 L2 6 Z" fill="#216598"/></marker>
+<marker id="end-08776b" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="11.4" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 L2 6 Z" fill="#08776b"/></marker>
+<marker id="end-b65220" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="11.4" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 L2 6 Z" fill="#b65220"/></marker>
+<marker id="end-714f86" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="11.4" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 L2 6 Z" fill="#714f86"/></marker>
+</defs>
+<rect x="0" y="0" width="1200" height="724" rx="0" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<text x="235" y="34" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700">Encoder</text>
+<rect x="31" y="110" width="408" height="467" rx="12" fill="#f7fafd" stroke="#cbd8e1" stroke-width="1.8" stroke-dasharray="8 5"/>
+<text x="52" y="148" text-anchor="start" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700">N×</text>
+<rect x="70.0" y="613" width="330" height="52" rx="7" fill="#e9f3fb" stroke="#216598" stroke-width="1.8"/>
+<text x="235.0" y="646.14" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">Embedding + position</text>
+<path d="M235 613 V547" stroke="#183349" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-183349)"/>
+<path d="M235 682 V667" stroke="#183349" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-183349)"/>
+<text x="963" y="34" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700">Decoder</text>
+<rect x="759" y="110" width="408" height="467" rx="12" fill="#f7fafd" stroke="#cbd8e1" stroke-width="1.8" stroke-dasharray="8 5"/>
+<text x="780" y="148" text-anchor="start" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700">N×</text>
+<rect x="798.0" y="613" width="330" height="52" rx="7" fill="#e9f3fb" stroke="#216598" stroke-width="1.8"/>
+<text x="963.0" y="646.14" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">Embedding + position</text>
+<path d="M963 613 V547" stroke="#183349" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-183349)"/>
+<path d="M963 682 V667" stroke="#183349" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-183349)"/>
+<text x="235" y="706" text-anchor="middle" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400">Source tokens</text>
+<text x="963" y="706" text-anchor="middle" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400">Shifted output tokens</text>
+<text x="235" y="83" text-anchor="middle" fill="#216598" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700">Encoder memory</text>
+<text x="963" y="83" text-anchor="middle" fill="#08776b" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700">Linear → softmax</text>
+<path d="M235 143 V94" stroke="#216598" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-216598)"/>
+<path d="M963 143 V94" stroke="#08776b" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-08776b)"/>
+<g id="encoder-attention">
+<rect x="95.0" y="499" width="280" height="46" rx="7" fill="#e9f3fb" stroke="#216598" stroke-width="1.8"/>
+<text x="235.0" y="529.14" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">Self-attention</text>
+<rect x="126.0" y="385" width="218" height="39" rx="7" fill="#ffffff" stroke="#466176" stroke-width="1.8"/>
+<text x="235.0" y="411.3" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700">Add &amp; Norm</text>
+<path d="M235 499 V426" stroke="#183349" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-183349)"/>
+<circle cx="235" cy="560" r="4" fill="#183349"/>
+<path d="M235 560 H408 V404 H346" stroke="#466176" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-466176)"/>
 </g>
-<g><rect x="45" y="407" width="500" height="66" rx="10" fill="#009E73" fill-opacity=".07" stroke="#009E73" stroke-width="1.5"/>
-<text x="61" y="437" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700" fill="#203044">Self-attention → Add &amp; Norm</text>
+<path d="M235 385 V306" stroke="#183349" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-183349)"/>
+<g id="encoder-feed-forward">
+<rect x="95.0" y="258" width="280" height="46" rx="7" fill="#fff1e5" stroke="#b65220" stroke-width="1.8"/>
+<text x="235.0" y="288.14" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">Feed-forward</text>
+<rect x="126.0" y="143" width="218" height="39" rx="7" fill="#ffffff" stroke="#466176" stroke-width="1.8"/>
+<text x="235.0" y="169.3" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700">Add &amp; Norm</text>
+<path d="M235 258 V184" stroke="#183349" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-183349)"/>
+<circle cx="235" cy="319" r="4" fill="#183349"/>
+<path d="M235 319 H408 V162 H346" stroke="#466176" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-466176)"/>
 </g>
-<path d="M295 500 L295 473" fill="none" stroke="#526174" stroke-width="2"  marker-end="url(#arrow)"/>
-<g><rect x="45" y="314" width="500" height="66" rx="10" fill="#D55E00" fill-opacity=".07" stroke="#D55E00" stroke-width="1.5"/>
-<text x="61" y="344" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700" fill="#203044">Feed-forward → Add &amp; Norm</text>
+<g id="decoder-attention">
+<rect x="823.0" y="499" width="280" height="46" rx="7" fill="#e9f3fb" stroke="#216598" stroke-width="1.8"/>
+<text x="963.0" y="529.14" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">Masked self-attention</text>
+<rect x="854.0" y="435" width="218" height="39" rx="7" fill="#ffffff" stroke="#466176" stroke-width="1.8"/>
+<text x="963.0" y="461.3" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700">Add &amp; Norm</text>
+<path d="M963 499 V476" stroke="#183349" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-183349)"/>
+<circle cx="963" cy="560" r="4" fill="#183349"/>
+<path d="M963 560 H1136 V454 H1074" stroke="#466176" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-466176)"/>
 </g>
-<path d="M295 407 L295 380" fill="none" stroke="#526174" stroke-width="2"  marker-end="url(#arrow)"/>
-<text x="650" y="115" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="700" fill="#203044">DECODER</text>
-<g><rect x="650" y="500" width="500" height="66" rx="10" fill="#0072B2" fill-opacity=".07" stroke="#0072B2" stroke-width="1.5"/>
-<text x="666" y="530" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700" fill="#203044">Shifted targets + position</text>
+<path d="M963 435 V401" stroke="#183349" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-183349)"/>
+<g id="decoder-cross">
+<rect x="823.0" y="353" width="280" height="46" rx="7" fill="#e3f5ef" stroke="#08776b" stroke-width="1.8"/>
+<text x="963.0" y="383.14" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">Cross-attention</text>
+<rect x="854.0" y="289" width="218" height="39" rx="7" fill="#ffffff" stroke="#466176" stroke-width="1.8"/>
+<text x="963.0" y="315.3" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700">Add &amp; Norm</text>
+<path d="M963 353 V330" stroke="#183349" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-183349)"/>
+<circle cx="963" cy="414" r="4" fill="#183349"/>
+<path d="M963 414 H1136 V308 H1074" stroke="#466176" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-466176)"/>
 </g>
-<g><rect x="650" y="407" width="500" height="66" rx="10" fill="#009E73" fill-opacity=".07" stroke="#009E73" stroke-width="1.5"/>
-<text x="666" y="437" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700" fill="#203044">Masked self-attention → Add &amp; Norm</text>
+<path d="M963 289 V255" stroke="#183349" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-183349)"/>
+<g id="decoder-feed-forward">
+<rect x="823.0" y="207" width="280" height="46" rx="7" fill="#fff1e5" stroke="#b65220" stroke-width="1.8"/>
+<text x="963.0" y="237.14" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">Feed-forward</text>
+<rect x="854.0" y="143" width="218" height="39" rx="7" fill="#ffffff" stroke="#466176" stroke-width="1.8"/>
+<text x="963.0" y="169.3" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700">Add &amp; Norm</text>
+<path d="M963 207 V184" stroke="#183349" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-183349)"/>
+<circle cx="963" cy="268" r="4" fill="#183349"/>
+<path d="M963 268 H1136 V162 H1074" stroke="#466176" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-466176)"/>
 </g>
-<path d="M900 500 L900 473" fill="none" stroke="#526174" stroke-width="2"  marker-end="url(#arrow)"/>
-<g><rect x="650" y="314" width="500" height="66" rx="10" fill="#D55E00" fill-opacity=".07" stroke="#D55E00" stroke-width="1.5"/>
-<text x="666" y="344" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700" fill="#203044">Cross-attention → Add &amp; Norm</text>
+<g id="query-key-value">
+<circle cx="235" cy="122" r="4.5" fill="#216598"/>
+<path d="M235 122 H598 V376 H821" stroke="#216598" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-216598)"/>
+<text x="616" y="212" text-anchor="start" fill="#216598" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">Memory</text>
+<text x="616" y="243" text-anchor="start" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="400">from last</text>
+<text x="616" y="269" text-anchor="start" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="400">layer</text>
+<text x="704" y="361" text-anchor="middle" fill="#216598" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700">K, V</text>
+<text x="936" y="425" text-anchor="middle" fill="#08776b" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">Q</text>
 </g>
-<path d="M900 407 L900 380" fill="none" stroke="#526174" stroke-width="2"  marker-end="url(#arrow)"/>
-<g><rect x="650" y="221" width="500" height="66" rx="10" fill="#8064A2" fill-opacity=".07" stroke="#8064A2" stroke-width="1.5"/>
-<text x="666" y="251" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700" fill="#203044">Feed-forward → Add &amp; Norm</text>
+<g id="causal-mask">
+<text x="598" y="447" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700">Causal mask</text>
+<rect x="534" y="467" width="29" height="29" rx="2" fill="#216598" stroke="none" stroke-width="1.8"/>
+<rect x="567" y="467" width="29" height="29" rx="2" fill="#edf1f5" stroke="none" stroke-width="1.8"/>
+<rect x="600" y="467" width="29" height="29" rx="2" fill="#edf1f5" stroke="none" stroke-width="1.8"/>
+<rect x="633" y="467" width="29" height="29" rx="2" fill="#edf1f5" stroke="none" stroke-width="1.8"/>
+<rect x="534" y="500" width="29" height="29" rx="2" fill="#216598" stroke="none" stroke-width="1.8"/>
+<rect x="567" y="500" width="29" height="29" rx="2" fill="#216598" stroke="none" stroke-width="1.8"/>
+<rect x="600" y="500" width="29" height="29" rx="2" fill="#edf1f5" stroke="none" stroke-width="1.8"/>
+<rect x="633" y="500" width="29" height="29" rx="2" fill="#edf1f5" stroke="none" stroke-width="1.8"/>
+<rect x="534" y="533" width="29" height="29" rx="2" fill="#216598" stroke="none" stroke-width="1.8"/>
+<rect x="567" y="533" width="29" height="29" rx="2" fill="#216598" stroke="none" stroke-width="1.8"/>
+<rect x="600" y="533" width="29" height="29" rx="2" fill="#216598" stroke="none" stroke-width="1.8"/>
+<rect x="633" y="533" width="29" height="29" rx="2" fill="#edf1f5" stroke="none" stroke-width="1.8"/>
+<rect x="534" y="566" width="29" height="29" rx="2" fill="#216598" stroke="none" stroke-width="1.8"/>
+<rect x="567" y="566" width="29" height="29" rx="2" fill="#216598" stroke="none" stroke-width="1.8"/>
+<rect x="600" y="566" width="29" height="29" rx="2" fill="#216598" stroke="none" stroke-width="1.8"/>
+<rect x="633" y="566" width="29" height="29" rx="2" fill="#216598" stroke="none" stroke-width="1.8"/>
+<text x="598" y="633" text-anchor="middle" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="400">Blue cells are</text>
+<text x="598" y="659" text-anchor="middle" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="400">visible to query</text>
 </g>
-<path d="M900 314 L900 287" fill="none" stroke="#526174" stroke-width="2"  marker-end="url(#arrow)"/>
-<text x="60" y="290" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#203044">Repeat encoder layer N times</text>
-<path d="M545 347 L650 347" fill="none" stroke="#526174" stroke-width="2"  marker-end="url(#arrow)"/>
-<text x="550" y="315" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="700" fill="#203044">K, V</text>
-<text x="100" y="210" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="700" fill="#203044">Encoder outputs = memory</text>
-<path d="M295 314 L295 230" fill="none" stroke="#526174" stroke-width="2"  marker-end="url(#arrow)"/>
-<text x="650" y="195" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#203044">Repeat decoder layer N times</text>
-<path d="M900 221 L900 155" fill="none" stroke="#526174" stroke-width="2"  marker-end="url(#arrow)"/>
-<text x="775" y="140" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="700" fill="#203044">Linear → softmax → next token</text>
-<text x="45" y="595" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Decoder Q attends to encoder K,V; causal masking prevents access to future target tokens.</text>
-<text x="36" y="636" font-family="Liberation Sans,Arial,sans-serif" font-size="15" font-weight="400" fill="#203044">Original educational redraw · schematic values only · SVG text and objects remain editable</text>
 </svg>

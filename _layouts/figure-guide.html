@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }} | {{ site.title }}</title>
+<meta name="description" content="按用途选择色板，核对图表证据、论文数据来源与 SVG 导出设置。">
+<link rel="stylesheet" href="/css/figure-library.css?v={{ site.github.build_revision | default: 'gallery-1' }}">
+{% include nav-assets.html %}
+</head>
+<body class="figure-page">
+{% include nav.html %}
+<main class="page guide-index" id="科研数据图与配色规范">
+  {% include figure-header.html kind="manual" heading=page.title %}
+  <div class="guide-layout">
+    <nav class="guide-toc" aria-label="配色指南目录">
+      <a href="#工作台操作">工作台操作</a>
+      <a href="#原刊图里可以复用的做法">原刊构图</a>
+      <a href="#原刊取色记录">取色记录</a>
+      <a href="#怎样判断一张图画得好">读图与审校</a>
+      <a href="#工作台验收规则">导出检查</a>
+      <a href="#工作台的真实数据示例">真实数据示例</a>
+      <a href="#llm-figures">大模型论文</a>
+      <a href="#用自己的-csv-作图">用自己的 CSV</a>
+    </nav>
+    <article class="guide">{{ content }}</article>
+  </div>
+  <footer><a href="/palettes/#bench">返回配色工作台</a><a href="#科研数据图与配色规范">回到页首 ↑</a></footer>
+</main>
+</body>
+</html>

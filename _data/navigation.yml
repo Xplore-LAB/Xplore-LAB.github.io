@@ -39,20 +39,20 @@
           url: /figures/
           description: 图例、模板与可编辑素材
           description_en: Examples, templates, and editable assets
-        - title: 科研配色专题
-          title_en: Scientific Color Palettes
+        - title: 配色工作台
+          title_en: Color Workbench
           url: /palettes/
-          description: 顶刊级 SCI 色卡库 · 点击复制 HEX
-          description_en: Journal-inspired palettes with copyable HEX values
+          description: 试配色、检查色觉差异、导出 SVG
+          description_en: Preview charts, check color vision and export SVG
         - title: 绘图方法与工具
           title_en: Figure Methods and Tools
           url: /figures/#methods
           description: 排版、配色与制作方法
           description_en: Layout, color, and production techniques
-        - title: 论文原图案例
-          title_en: Figures from Published Papers
+        - title: 论文构图案例
+          title_en: Paper Figure Gallery
           url: /pipeline/
-          description: 从真实论文学习构图
+          description: 从 14 张论文原图学习构图
           description_en: Learn composition from published research
     - title: 示例与对照
       title_en: Examples and Comparisons
@@ -62,6 +62,11 @@
           url: /figures/#fig-method
           description: 架构图和技术流程
           description_en: Architecture and workflow diagrams
+        - title: 实验对比与趋势
+          title_en: Results and Trends
+          url: /figures/#fig-results
+          description: 训练曲线、指标比较与拟合
+          description_en: Learning curves, scores, and fits
         - title: 工业智能体方法图
           title_en: Industrial Agent Diagrams
           url: /figures/#fig-paper-grade

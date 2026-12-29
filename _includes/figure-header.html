@@ -1,0 +1,9 @@
+<header class="figure-head">
+  <h1>{{ include.heading }}</h1>
+  <nav aria-label="科研绘图栏目">
+    {% unless include.kind == "figures" %}<a href="/figures/">图例与模板</a>{% endunless %}
+    {% unless include.kind == "pipeline" %}<a href="/pipeline/">论文构图案例</a>{% endunless %}
+    {% unless include.kind == "palettes" %}<a href="/palettes/">配色工作台</a>{% endunless %}
+    {% if include.guide %}<a href="{{ include.guide }}">{{ include.guide_title | default: "绘图指南" }}</a>{% endif %}
+  </nav>
+</header>

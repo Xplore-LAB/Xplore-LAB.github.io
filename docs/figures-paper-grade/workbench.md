@@ -1,11 +1,16 @@
 ---
+layout: figure-guide
 title: 科研数据图与配色规范
 permalink: /palettes/guide/
 ---
 
-# 科研数据图与配色规范
-
 适用于 Xplore-LAB 绘图工作台里的数据图、可换色案例和 SVG 导出。期刊尺寸与字体约束以具体刊物的官方指南为准。下面的配色和排版规则用于设计、审校及验收工作台。
+
+## 工作台操作
+
+1. 在「换图」里挑一个[论文案例](/palettes/?case=WHO#bench)，或从 [79 类图表](/palettes/#gallery)选一种画法。案例会标明数据来源，图谱用模拟数据展示配色。
+2. 在「配色」里选色卡。在「系列」里调整每种角色的颜色和可用的标记形状。对于按数值映射的热图，换色阶即可。
+3. 在「排版」里选栏宽和字体，点「放大」检查文字。下载 SVG 可保留当前图稿。要改数据，可使用[独立的 Matplotlib 示例](/figures/#fig-results)或导入自己的 CSV。
 
 ## 原刊图里可以复用的做法
 
@@ -28,7 +33,7 @@ permalink: /palettes/guide/
 | Cell · WNN Fig. 2A | 图例取样共 11 色。模拟重画用 `#FAB461`、`#7FB0D7`、`#F37D72`、`#BC7FB6`、`#FCED74`、`#B6D566` 作为前六色，颜色含义以模拟分组为准。 |
 | Nature · WHO Fig. 2 | 七个面板使用七种基础色，每个面板内部用同色线条与浅色区间。公开重画代码记录了色值，适合参考如何标出不确定性。 |
 
-在工作台选择「优秀案例配色」可查前三组。保持原刊图例的颜色角色有助于比较。普通画图默认用 Paul Tol bright，少量系列可选其 high-contrast 色板。Crameri `batlow` 和 `vik` 分别用作顺序与发散色阶。 [Paul Tol 原始色板](https://sronpersonalpages.nl/~pault/) · [Crameri 色阶](https://www.fabiocrameri.ch/colourmaps/)
+在工作台选择「优秀案例配色」可查前三组。保持原刊图例的颜色角色有助于比较。图谱默认用 Paul Tol muted，少量系列可选其 high-contrast 色板。Crameri `batlow` 和 `vik` 分别用作顺序与发散色阶。 [Paul Tol 原始色板](https://sronpersonalpages.nl/~pault/) · [Crameri 色阶](https://www.fabiocrameri.ch/colourmaps/)
 
 ## 怎样判断一张图画得好
 
@@ -36,10 +41,6 @@ permalink: /palettes/guide/
 2. **颜色有稳定含义。** 同一类别跨面板保持一致。同一线条和它的区间共用基色。已经用位置和标签识别的柱可以同色，也可以用中性灰加一个强调色。分类色板从经过设计的离散颜色中挑选。顺序色阶表示从低到高，发散色阶围绕明确基准，中心色与基准对齐。 [Crameri 等，Fig. 5–6](https://www.nature.com/articles/s41467-020-19160-7) · [Paul Tol 色板](https://sronpersonalpages.nl/~pault/) · [ColorBrewer](https://colorbrewer2.org/)
 3. **缩到论文宽度依然能读。** 坐标与刻度清楚，图例靠近数据，图例文字使用深色，颜色相近的折线辅以线型。共享图例和外沿轴标用于含义一致的面板。检查灰度、常见色觉模拟、文字重叠和裁切。 [Nature 图形规范](https://research-figure-guide.nature.com/figures/preparing-figures-our-specifications/)
 4. **导出保留编辑能力。** 预览与 SVG 的数据位置、文字、图例和颜色一致。按目标宽度查看导出，文字应可选中。Nature 主刊普通图文使用 5–7 pt，子图编号 8 pt 加粗，线宽 0.25–1 pt。Science 和 Cell 使用各自的期刊设置。 [Nature 最终投稿](https://www.nature.com/nature/for-authors/final-submission) · [Science 官方指南存档](https://web.archive.org/web/20250810105213/https://www.science.org/content/page/instructions-preparing-initial-manuscript) · [Cell Press 官方指南存档](https://web.archive.org/web/20250911134049/https://www.cell.com/information-for-authors/figure-guidelines)
-
-## 工作台操作
-
-在「换图」里选论文案例，或按名称、编号搜索图表。点击「配色」里的色卡，画布会立即更新。需要单独调色或为支持的图设置圆点、方块、三角形、菱形时，打开「系列」。「排版」用于切换期刊版式和图内字体。「下载 SVG」会保留当前图形设置。「更多」里的 Python 代码是独立绘图模板。
 
 ## 工作台验收规则
 
@@ -55,8 +56,8 @@ permalink: /palettes/guide/
 
 ## 工作台的真实数据示例
 
-- **WHO 月度趋势。** 从 Msemburi 等的 Fig. 2 源表读取 7 组 × 24 月，共 168 条估计。不改估计值及原刊 95% 不确定区间，作图时把比例乘以 100。 [原刊与源数据](https://www.nature.com/articles/s41586-022-05522-2/figures/2)
-- **企鹅体重。** 依据 Gorman 等研究公开的 Palmer Penguins 数据重画。344 条记录中排除 2 条缺失体重，图上保留 342 个观测点。柱为各物种样本均值，误差棒为 ±1 样本标准差，横轴点位的轻微抖动只用于减少重叠。 [原刊](https://doi.org/10.1371/journal.pone.0090081) · [数据集与 CC0 许可](https://allisonhorst.github.io/palmerpenguins/)
+- **[WHO 月度趋势](/palettes/?case=WHO#bench)。** 从 Msemburi 等的 Fig. 2 源表读取 7 组 × 24 月，共 168 条估计。不改估计值及原刊 95% 不确定区间，作图时把比例乘以 100。 [原刊与源数据](https://www.nature.com/articles/s41586-022-05522-2/figures/2)
+- **[企鹅体重](/palettes/?case=Penguins#bench)。** 依据 Gorman 等研究公开的 Palmer Penguins 数据重画。344 条记录中排除 2 条缺失体重，图上保留 342 个观测点。柱为各物种样本均值，误差棒为 ±1 样本标准差，横轴点位的轻微抖动只用于减少重叠。 [原刊](https://doi.org/10.1371/journal.pone.0090081) · [数据集与 CC0 许可](https://allisonhorst.github.io/palmerpenguins/)
 
 两张图均可独立换色，下载的 CSV 保留源单位。企鹅 CSV 中的两条缺失体重保留为空白，便于复核排除规则。
 
@@ -64,7 +65,7 @@ permalink: /palettes/guide/
 
 ## 大模型论文原图索引 {#llm-figures}
 
-左侧「大模型与智能体」选择下列案例。「打开本例原图」用于对照作者的图。用案例原色或挑其他色卡，右侧「系列」可单独调整各曲线、点或色块。绘图数据和 SVG 均可下载。
+点表中案例名，或在「换图」中选择「大模型与智能体」下的论文。「打开本例原图」用于对照作者的图。用案例原色或挑其他色卡，在「系列」里可单独调整各曲线、点或色块。绘图数据和 SVG 均可下载。
 
 | 案例 | 原图 | 重绘数据 |
 | --- | --- | --- |
@@ -81,7 +82,7 @@ permalink: /palettes/guide/
 
 ### 用自己的 CSV 作图
 
-展开左侧「用自己的 CSV 作图」。第一行是表头，第一列是类别，后续列是 1–8 个数值系列。支持 1–40 行，缺失值留空。比如：
+在「换图」中展开「用自己的 CSV 作图」。第一行是表头，第一列是类别，后续列是 1–8 个数值系列。支持 1–40 行，缺失值留空。下面三行数据可以直接试画。
 
 ```csv
 Dataset,Model A,Model B

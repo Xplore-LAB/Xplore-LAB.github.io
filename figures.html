@@ -1,1698 +1,559 @@
 ---
 title: 科研绘图
-description: 论文级图表示例、可直接复制的 matplotlib 模板与配色素材
+description: 浏览论文原图与可编辑重绘，按用途选择方法图和数据图，下载图稿或复制 Python 代码。
 ---
 <!doctype html>
-<html lang="zh-CN" data-page-node-id="iGaJsuxOxYE0tmgK6ppG51">
-<head data-page-node-id="MIiRtO8SGsbHgzB1GifBx3">
-<meta charset="utf-8" data-page-node-id="XE9otJLpTbEK0okvTeD93O">
-<meta name="viewport" content="width=device-width, initial-scale=1" data-page-node-id="9Cv3Ee8qFJ7wbamExep9GU">
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>科研绘图 | Xplore-LAB</title>
-<meta name="description" content="论文级图表示例、可直接复制的 matplotlib 模板与配色素材" data-page-node-id="tmdQ9AhkFoDTxJxNo59uw6">
-<script>document.documentElement.classList.add('js');</script>
-<style>
-:root {
-  --accent: #0ea5e9;
-  --accent-deep: #6366f1;
-  --ink: #24292f;
-  --ink-soft: #57606a;
-  --ink-faint: #8b949e;
-  --line: #e5e9ee;
-  --wash: #f6f8fa;
-  --ease-natural: cubic-bezier(0.22, 1, 0.36, 1);
-  --serif: Georgia, "Times New Roman", "Songti SC", serif;
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  --mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: var(--sans);
-  font-size: 17px;
-  line-height: 1.75;
-  color: var(--ink);
-  background: #fff;
-  -webkit-font-smoothing: antialiased;
-}
-::selection { background: rgba(14,165,233,.18); }
-#progress {
-  position: fixed; top: 0; left: 0; z-index: 20;
-  height: 2px; width: 0%;
-  background: linear-gradient(90deg, var(--accent), var(--accent-deep));
-}
-.page { max-width: 1120px; margin: 0 auto; padding: 0 32px 80px; }
-nav {
-  display: flex; justify-content: space-between; align-items: baseline;
-  padding: 28px 0 0;
-}
-.wordmark {
-  font-family: var(--serif); font-size: 20px; font-weight: 700;
-  color: var(--ink); text-decoration: none;
-}
-.nav-links { display: flex; gap: 22px; }
-.nav-links a {
-  color: var(--ink-soft); text-decoration: none; font-size: 15px;
-  background-image: linear-gradient(var(--accent), var(--accent));
-  background-size: 0% 1.5px; background-repeat: no-repeat; background-position: left 96%;
-  transition: background-size .3s var(--ease-natural), color .2s ease;
-  padding-bottom: 2px;
-}
-.nav-links a:hover { color: var(--ink); background-size: 100% 1.5px; }
-
-header.archive-head { padding: 64px 0 24px; }
-header.archive-head h1 {
-  font-family: var(--serif); font-size: clamp(32px, 6vw, 42px);
-  margin: 0 0 8px;
-}
-header.archive-head p { margin: 0; color: var(--ink-faint); font-size: 15px; }
-
-section { padding: 30px 0 4px; }
-h2.section-title {
-  font-family: var(--serif); font-size: 22px; font-weight: 700;
-  margin: 0 0 18px; padding-bottom: 10px;
-  border-bottom: 1px solid var(--line);
-}
-h3.sub-title { font-size: 16px; margin: 26px 0 10px; }
-h3.group-title {
-  font-family: var(--serif); font-size: 17px; font-weight: 700;
-  margin: 30px 0 4px;
-}
-h3.group-title .gletter {
-  color: var(--accent); margin-right: 8px;
-}
-p.group-note { font-size: 13.5px; color: var(--ink-faint); margin: 0 0 14px; }
-p.note { font-size: 14px; color: var(--ink-soft); margin: 0 0 12px; }
-p.toc { font-size: 13.5px; margin: -4px 0 10px; color: var(--ink-faint); }
-p.toc a { color: var(--accent); text-decoration: none; margin-right: 16px; }
-p.toc a:hover { text-decoration: underline; text-underline-offset: 3px; }
-
-/* 图例卡片（默认折叠，点标题展开） */
-details.fig-card {
-  border: 1px solid var(--line); border-radius: 10px;
-  padding: 0; margin-bottom: 14px; background: #fff;
-  transition: box-shadow .3s var(--ease-natural);
-}
-details.fig-card:hover { box-shadow: 0 10px 28px rgba(36,41,47,.08); }
-details.fig-card > summary {
-  list-style: none; cursor: pointer; user-select: none;
-  display: flex; align-items: baseline; gap: 8px;
-  padding: 12px 18px 10px;
-}
-details.fig-card > summary::-webkit-details-marker { display: none; }
-details.fig-card > summary h3 { margin: 0; font-size: 16px; flex: 1; min-width: 0; }
-details.fig-card > summary .fnum { color: var(--accent); font-family: var(--serif); margin-right: 8px; }
-details.fig-card > summary .chev {
-  color: var(--ink-faint); font-size: 16px; flex: none;
-  transition: transform .3s var(--ease-natural), color .2s ease;
-}
-details.fig-card[open] > summary { border-bottom: 1px dashed var(--line); }
-details.fig-card[open] > summary .chev { transform: rotate(90deg); color: var(--accent); }
-details.fig-card .card-body { padding: 12px 18px; }
-.fig-card .why { font-size: 14px; color: var(--ink-soft); margin: 0 0 12px; }
-.fig-card svg { display: block; width: 100%; height: auto; margin: 4px 0 8px; }
-
-/* 案例索引墙 */
-.case-index {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 8px 12px;
-  margin: 18px 0 30px;
-  padding: 16px 16px 14px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--wash);
-}
-.case-index-head {
-  grid-column: 1 / -1;
-  font-family: var(--sans);
-  font-size: 12.5px; font-weight: 600;
-  color: var(--ink-faint); letter-spacing: .08em;
-  margin: -4px 0 6px;
-  display: flex; align-items: baseline; gap: 8px;
-}
-.case-index-head .count {
-  font-family: var(--serif); font-weight: 400;
-  font-size: 14px; color: var(--ink); letter-spacing: 0;
-}
-.case-card {
-  display: flex; gap: 8px; align-items: baseline;
-  padding: 6px 9px;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  background: #fff;
-  text-decoration: none;
-  color: var(--ink);
-  transition: transform .25s var(--ease-natural), border-color .25s ease, box-shadow .25s var(--ease-natural);
-}
-.case-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(14,165,233,.5);
-  box-shadow: 0 6px 18px rgba(36,41,47,.06);
-}
-.case-card .fnum {
-  font-family: var(--serif);
-  font-size: 12.5px; font-weight: 700;
-  color: var(--accent); flex-shrink: 0;
-  min-width: 24px;
-}
-.case-card .title {
-  font-size: 13px; color: var(--ink);
-  line-height: 1.4;
-  flex: 1; min-width: 0;
-}
-.ci-label {
-  grid-column: 1 / -1;
-  display: flex; align-items: baseline; gap: 8px;
-  font-size: 12px; font-weight: 600; color: var(--ink-soft);
-  letter-spacing: .05em; margin: 10px 0 -2px;
-}
-.ci-label.sep { border-top: 1px dashed var(--line); padding-top: 10px; margin-top: 12px; }
-.ci-label b { font-family: var(--serif); font-size: 13.5px; color: var(--accent); letter-spacing: 0; }
-.ci-label .cnt { font-weight: 400; color: var(--ink-faint); font-size: 11px; margin-left: auto; letter-spacing: 0; }
-.expand-ctrl { display: flex; gap: 10px; margin: -4px 0 18px; }
-.expand-ctrl button {
-  font-family: var(--sans); font-size: 12.5px;
-  color: var(--ink-soft); background: #fff;
-  border: 1px solid var(--line); border-radius: 99px;
-  padding: 4px 16px; cursor: pointer;
-  transition: color .2s ease, border-color .2s ease, box-shadow .25s var(--ease-natural);
-}
-.expand-ctrl button:hover { color: var(--accent); border-color: rgba(14,165,233,.5); box-shadow: 0 4px 12px rgba(36,41,47,.05); }
-
-/* 代码块 */
-details.code { margin-top: 4px; }
-details.code summary {
-  list-style: none; cursor: pointer; user-select: none;
-  display: flex; align-items: center; gap: 6px;
-  font-size: 13px; color: var(--ink-faint);
-  padding: 6px 0;
-  transition: color .2s ease;
-}
-details.code summary::-webkit-details-marker { display: none; }
-details.code summary::before {
-  content: "›"; font-size: 13px;
-  transition: transform .3s var(--ease-natural), color .2s ease;
-}
-details.code[open] summary::before { transform: rotate(90deg); color: var(--accent); }
-details.code summary:hover { color: var(--accent); }
-.code-wrap { position: relative; }
-.code-wrap pre {
-  margin: 0 0 8px; padding: 14px 16px;
-  background: var(--wash); border: 1px solid var(--line); border-radius: 8px;
-  overflow-x: auto;
-  font-family: var(--mono); font-size: 12.5px; line-height: 1.65;
-  color: var(--ink);
-}
-.copy-btn {
-  position: absolute; top: 8px; right: 8px;
-  font-family: var(--sans); font-size: 11.5px;
-  color: var(--ink-faint); background: #fff;
-  border: 1px solid var(--line); border-radius: 6px;
-  padding: 3px 10px; cursor: pointer;
-  transition: color .2s ease, border-color .2s ease;
-}
-.copy-btn:hover { color: var(--accent); border-color: rgba(14,165,233,.5); }
-.copy-btn.copied { color: #009e73; border-color: rgba(0,158,115,.5); }
-
-/* 规范表格 */
-table.spec { width: 100%; border-collapse: collapse; font-size: 14px; margin: 0 0 8px; }
-table.spec th, table.spec td {
-  text-align: left; padding: 8px 10px;
-  border-bottom: 1px solid var(--line); vertical-align: top;
-}
-table.spec th {
-  font-size: 12px; letter-spacing: .08em; color: var(--ink-faint);
-  text-transform: uppercase; font-weight: 600;
-}
-table.spec td:first-child { white-space: nowrap; color: var(--ink); font-weight: 500; }
-table.spec td { color: var(--ink-soft); }
-table.spec td code { font-family: var(--mono); font-size: 12.5px; color: var(--ink); }
-
-/* 技巧列表 */
-ol.tips { margin: 0 0 8px; padding-left: 22px; font-size: 15px; color: var(--ink-soft); }
-ol.tips li { margin-bottom: 8px; }
-ol.tips li b { color: var(--ink); font-weight: 600; }
-ol.tips code { font-family: var(--mono); font-size: 12.5px; color: var(--ink); background: var(--wash); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
-
-/* 自查清单 */
-ul.check { list-style: none; margin: 0 0 10px; padding: 0; font-size: 15px; color: var(--ink-soft); }
-ul.check li { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
-ul.check input { accent-color: var(--accent); flex: none; width: 15px; height: 15px; transform: translateY(2px); }
-ul.check li:has(input:checked) { color: var(--ink-faint); text-decoration: line-through; }
-
-/* 来源列表 */
-ul.src { margin: 0 0 8px; padding-left: 20px; font-size: 14px; color: var(--ink-soft); }
-ul.src li { margin-bottom: 8px; }
-ul.src a { color: var(--accent); text-decoration: none; }
-ul.src a:hover { text-decoration: underline; text-underline-offset: 3px; }
-
-/* 调色板 */
-.palette { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; }
-.swatch {
-  width: 56px; cursor: pointer; text-align: center;
-  border: none; background: none; padding: 0;
-  transition: transform .25s var(--ease-natural);
-}
-.swatch:hover { transform: translateY(-3px); }
-.swatch .chip {
-  display: block; height: 34px; border-radius: 7px;
-  border: 1px solid rgba(36,41,47,.08);
-}
-.swatch .hex {
-  display: block; font-family: var(--mono); font-size: 10px;
-  color: var(--ink-faint); margin-top: 4px;
-}
-.palette-meta { font-size: 12.5px; color: var(--ink-faint); margin: 0 0 16px; }
-
-/* 复制反馈 */
-#toast {
-  position: fixed; left: 50%; bottom: 32px; z-index: 30;
-  transform: translate(-50%, 12px); opacity: 0;
-  background: var(--ink); color: #fff;
-  font-size: 13px; padding: 7px 16px; border-radius: 99px;
-  pointer-events: none;
-  transition: opacity .3s var(--ease-natural), transform .3s var(--ease-natural);
-}
-#toast.show { opacity: 1; transform: translate(-50%, 0); }
-
-footer {
-  margin-top: 60px; padding-top: 22px;
-  border-top: 1px solid var(--line);
-  font-size: 13px; color: var(--ink-faint);
-  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
-}
-footer a { color: var(--ink-soft); text-decoration: none; }
-footer a:hover { color: var(--accent); }
-
-.js .reveal { opacity: 0; transform: translateY(10px); transition: opacity .6s var(--ease-natural), transform .6s var(--ease-natural); }
-.js .reveal.visible { opacity: 1; transform: none; }
-@media (max-width: 640px) {
-  body { font-size: 16px; }
-  .nav-links { gap: 16px; }
-  table.spec { font-size: 13px; }
-  table.spec th, table.spec td { padding: 7px 6px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .js .reveal { opacity: 1; transform: none; transition: none; }
-  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
-}
-.advanced-preview{display:block;width:100%;height:auto;background:#fff;margin:16px 0}.advanced-links{font-size:14px;line-height:1.9}#fig-advanced{scroll-margin-top:24px} @media(max-width:640px){#fig-advanced .card-body,#fig-paper-grade .card-body{padding:12px} .advanced-preview{min-width:660px}#fig-advanced .card-body,#fig-paper-grade .card-body{overflow-x:auto}}
-.previous-version{margin-top:18px;border-top:1px solid #e0e6ea;padding-top:12px}.previous-version>summary{font-size:14px;color:#62727e;cursor:pointer}
-
-</style>
+<meta name="description" content="浏览论文原图与可编辑重绘，按用途选择方法图和数据图，下载图稿或复制 Python 代码。">
 <link rel="stylesheet" href="/img/figures/originals/comparison.css">
 <script defer src="/img/figures/originals/comparison.js"></script>
+<link rel="stylesheet" href="/css/figure-library.css?v={{ site.github.build_revision | default: 'gallery-1' }}">
+<script defer src="/js/figure-zoom.js?v={{ site.github.build_revision | default: 'gallery-1' }}"></script>
 {% include nav-assets.html %}
 </head>
-<body data-page-node-id="Oi5ZWb3jv24drQvmok1FCC">
+<body class="figure-page">
 {% include nav.html %}
-<div id="progress" aria-hidden="true" data-page-node-id="CaRvGBuSOgrJiwbTkCjONR"></div>
-<div class="page" data-page-node-id="tF38aq1iT5r2M0VTDB5QD4">
+<main class="page">
+  {% include figure-header.html kind="figures" heading="科研绘图" guide="#howto" guide_title="绘图指南" %}
+  <div id="gallery" class="atlas" data-start="c-p2" data-label="图例" data-hint="搜索图名、方法或用途">
+    <nav class="fallback-index" aria-label="按用途浏览">
+      <a href="#fig-original-comparison">论文重绘</a><a href="#fig-method">方法结构</a>
+      <a href="#fig-results">实验对比</a><a href="#fig-analysis">分析诊断</a>
+      <a href="#fig-advanced">机制详解</a><a href="#fig-paper-grade">工业案例</a>
+    </nav>
+    <div class="atlas-items">
+    <section id="fig-original-comparison" data-collection="论文重绘">
+      <h2 class="collection-title">论文原图与忠实重绘</h2>
+      <div class="fallback-index" id="fig-pipeline-cases">
+        <!-- BEGIN paper index -->
+        <a class="case-card" href="#c-p1"><span class="fnum">P1</span><span class="title">InstructGPT 三阶段训练</span></a>
+        <a class="case-card" href="#c-p2"><span class="fnum">P2</span><span class="title">BERT 预训练与微调</span></a>
+        <a class="case-card" href="#c-p3"><span class="fnum">P3</span><span class="title">Transformer 编码器与解码器</span></a>
+        <a class="case-card" href="#c-p4"><span class="fnum">P4</span><span class="title">CLIP 对比训练与零样本预测</span></a>
+        <a class="case-card" href="#c-p5"><span class="fnum">P5</span><span class="title">DDPM 生成与加噪的方向</span></a>
+        <a class="case-card" href="#c-p6"><span class="fnum">P6</span><span class="title">Vision Transformer 图像分块与编码器</span></a>
+        <a class="case-card" href="#c-p7"><span class="fnum">P7</span><span class="title">GPT-3 SuperGLUE 双面板</span></a>
+        <a class="case-card" href="#c-p8"><span class="fnum">P8</span><span class="title">DPO 两条偏好学习路径</span></a>
+        <a class="case-card" href="#c-p9"><span class="fnum">P9</span><span class="title">Switch Transformer 逐词元路由</span></a>
+        <a class="case-card" href="#c-p10"><span class="fnum">P10</span><span class="title">Chain-of-Thought 示例与回答对照</span></a>
+        <!-- END paper index -->
+      </div>
+      <p class="group-resources paper-collection">
+        <a href="/downloads/figures-originals/paper-originals-comparison.zip" download>下载十组对照</a>
+        <a href="/img/figures/originals/comparison.html">十篇并排阅读</a>
+        <a href="/img/figures/originals/manifest.json">来源与裁剪记录</a>
+      </p>
+      <!-- BEGIN paper comparisons -->
+      <details id="c-p1" class="fig-card" data-name="InstructGPT" data-topic="三阶段训练" data-tags="P1 InstructGPT（NeurIPS 2022）" open>
+        <summary><h3><span class="fnum">P1</span>InstructGPT（NeurIPS 2022） · 三阶段训练</h3><span class="chev" aria-hidden="true">›</span></summary>
+        <div class="card-body">
+          <p class="why">跟着同一条月球登陆提示，先看人怎样写示范，再看人怎样给四个回答排序。第三栏换成新提示，展示奖励如何反馈给策略。</p>
+          <div class="paper-compare" data-title="InstructGPT · Figure 2">
+            <figure>
+              <figcaption>论文原图 <span>Figure 2 · PDF 第 3 页</span></figcaption>
+              <a href="/img/figures/originals/instructgpt.png" target="_blank" rel="noopener">
+                <img src="/img/figures/originals/instructgpt.png" alt="InstructGPT 论文原图 Figure 2" width="1668" height="988" loading="lazy">
+              </a>
+            </figure>
+            <figure>
+              <figcaption>忠实重绘 <span>可编辑 SVG</span></figcaption>
+              <a href="/img/figures/originals/instructgpt-redraw.svg?v=1f48df1e27" target="_blank" rel="noopener">
+                <img src="/img/figures/originals/instructgpt-redraw.svg?v=1f48df1e27" alt="InstructGPT 忠实重绘 · 三阶段训练" width="1668" height="988" loading="lazy">
+              </a>
+            </figure>
+          </div>
+          <p class="paper-provenance">
+            <a class="redraw-download" href="/img/figures/originals/instructgpt-redraw.svg?v=1f48df1e27" download="instructgpt-redraw.svg">下载重绘 SVG</a>
+            <a href="/img/figures/originals/instructgpt.png" download>原图 PNG</a>
+            <a href="/img/figures/originals/instructgpt.pdf" download>裁剪 PDF</a>
+            <a href="https://arxiv.org/pdf/2203.02155#page=3" target="_blank" rel="noopener">论文第 3 页</a>
+          </p>
+          <p class="footnote">NeurIPS 2022 · Figure 2 · PDF 第 3 页</p>
+          <p class="paper-difference">第二栏的两行排序都是 D &gt; C &gt; A = B。沿蓝色箭头看，第一栏的示范用于微调 GPT-3，第二栏的排序用于训练奖励模型，第三栏的奖励回到 PPO 策略。</p>
+          <ol class="tips">
+            <li>按训练阶段分栏，每栏左边写动作，右边画参与者和产物。同一条提示在前两栏重复出现，读者可以直接比较两种标注任务。</li>
+            <li>把回答编号保留到排序结果里，A 与 B 并列的信息就不会在合并箭头时消失。</li>
+          </ol>
+        </div>
+      </details>
 
-  <header class="archive-head" data-page-node-id="ZoLoD82QwyBBuaJG5BtLo9">
-    <h1 data-page-node-id="0JzHPfIQ2RGJyC4Kho2ixA">科研绘图</h1>
-    <p data-page-node-id="jDxaxKQ26el5Hu2uT0qtPQ">论文级图表示例 · 可直接复制的 matplotlib 模板 · 配色与工具素材</p>
-  </header>
+      <details id="c-p2" class="fig-card" data-name="BERT" data-topic="预训练与微调" data-tags="P2 BERT（NAACL 2019）" open>
+        <summary><h3><span class="fnum">P2</span>BERT（NAACL 2019） · 预训练与微调</h3><span class="chev" aria-hidden="true">›</span></summary>
+        <div class="card-body">
+          <p class="why">左边展示预训练任务，右边叠放 MNLI、NER 和 SQuAD 三个微调任务。最前面的问答示例标出了答案的起点和终点。</p>
+          <div class="paper-compare" data-title="BERT · Figure 1">
+            <figure>
+              <figcaption>论文原图 <span>Figure 1 · PDF 第 3 页</span></figcaption>
+              <a href="/img/figures/originals/bert.png" target="_blank" rel="noopener">
+                <img src="/img/figures/originals/bert.png" alt="BERT 论文原图 Figure 1" width="1892" height="767" loading="lazy">
+              </a>
+            </figure>
+            <figure>
+              <figcaption>忠实重绘 <span>可编辑 SVG</span></figcaption>
+              <a href="/img/figures/originals/bert-redraw.svg?v=581762e411" target="_blank" rel="noopener">
+                <img src="/img/figures/originals/bert-redraw.svg?v=581762e411" alt="BERT 忠实重绘 · 预训练与微调" width="1892" height="767" loading="lazy">
+              </a>
+            </figure>
+          </div>
+          <p class="paper-provenance">
+            <a class="redraw-download" href="/img/figures/originals/bert-redraw.svg?v=581762e411" download="bert-redraw.svg">下载重绘 SVG</a>
+            <a href="/img/figures/originals/bert.png" download>原图 PNG</a>
+            <a href="/img/figures/originals/bert.pdf" download>裁剪 PDF</a>
+            <a href="https://aclanthology.org/N19-1423.pdf#page=3" target="_blank" rel="noopener">论文第 3 页</a>
+          </p>
+          <p class="footnote">NAACL 2019 · Figure 1 · PDF 第 3 页</p>
+          <p class="paper-difference">三条灰色虚线分别指向三个下游模型。每个模型都从同一组预训练参数开始，微调时各自更新参数。</p>
+          <ol class="tips">
+            <li>从底部往上读，粉色词元、黄色嵌入和绿色输出保持逐列对应。两边的 [CLS] 与 [SEP] 是定位输入结构的锚点。</li>
+            <li>把左侧的 NSP、Mask LM 和右侧的 Start/End Span 放在模型外沿，能同时看出编码器结构的复用和输出任务的变化。</li>
+          </ol>
+        </div>
+      </details>
 
-  <section id="gallery" data-page-node-id="ID59MS8rwYLYrVCjI2DBqw">
-    <h2 class="section-title" data-page-node-id="Xx3pQ9WV2fbAQ9VE4MN1Sb">图例速览</h2><p class="note">P1–P10 对照论文原图与忠实重绘。模板中的示例数据仅用于展示画法。尺寸与字体以目标会议当年度官方模板为准。D 组预览与下载文件由同一脚本生成。</p>
-    <p class="note" data-page-node-id="bGnMRe18fGqyCtXmzSD0KZ">按论文结构分组：A 组基础模板与论文原图对照、B 组主实验对比、C 组消融分析、D 组机制展开版与 E 组完整方法图。基础卡片点击展开；D 组附可编辑源文件和生成脚本。论文对照沿用原图配色，基础模板以 Okabe-Ito 配色为主。</p>
-    <p class="toc">分组直达：<a href="#fig-original-comparison">论文原图对照</a> · <a href="#fig-method">A · 方法与流程</a><a href="#fig-results">B · 实验结果</a><a href="#fig-analysis">C · 消融与分析</a><a href="#fig-advanced">D · 机制展开版</a><a href="#fig-paper-grade">E · 完整方法图</a><a href="#howto">绘制方法论</a></p>
+      <details id="c-p3" class="fig-card" data-name="Transformer" data-topic="编码器与解码器" data-tags="P3 Transformer（NeurIPS 2017）" open>
+        <summary><h3><span class="fnum">P3</span>Transformer（NeurIPS 2017） · 编码器与解码器</h3><span class="chev" aria-hidden="true">›</span></summary>
+        <div class="card-body">
+          <p class="why">从两列底部的嵌入和位置编码出发，沿残差线向上读。右侧解码器比左侧编码器多出一层交叉注意力。</p>
+          <div class="paper-compare" data-title="Transformer · Figure 1">
+            <figure>
+              <figcaption>论文原图 <span>Figure 1 · PDF 第 3 页</span></figcaption>
+              <a href="/img/figures/originals/transformer.png" target="_blank" rel="noopener">
+                <img src="/img/figures/originals/transformer.png" alt="Transformer 论文原图 Figure 1" width="972" height="1405" loading="lazy">
+              </a>
+            </figure>
+            <figure>
+              <figcaption>忠实重绘 <span>可编辑 SVG</span></figcaption>
+              <a href="/img/figures/originals/transformer-redraw.svg?v=a8a9a3bcb7" target="_blank" rel="noopener">
+                <img src="/img/figures/originals/transformer-redraw.svg?v=a8a9a3bcb7" alt="Transformer 忠实重绘 · 编码器与解码器" width="972" height="1405" loading="lazy">
+              </a>
+            </figure>
+          </div>
+          <p class="paper-provenance">
+            <a class="redraw-download" href="/img/figures/originals/transformer-redraw.svg?v=a8a9a3bcb7" download="transformer-redraw.svg">下载重绘 SVG</a>
+            <a href="/img/figures/originals/transformer.png" download>原图 PNG</a>
+            <a href="/img/figures/originals/transformer.pdf" download>裁剪 PDF</a>
+            <a href="https://arxiv.org/pdf/1706.03762#page=3" target="_blank" rel="noopener">论文第 3 页</a>
+            <a href="/img/figures/transformer-faithful/comparison.html">Transformer 专页</a>
+            <a href="/img/figures/transformer-faithful/transformer-faithful.pdf" download>重绘 PDF</a>
+            <a href="/img/figures/transformer-faithful/transformer-faithful.png" download>重绘 PNG</a>
+            <a href="/downloads/figures-originals/transformer-faithful.zip" download>完整源文件包</a>
+          </p>
+          <p class="footnote">NeurIPS 2017 · Figure 1 · PDF 第 3 页</p>
+          <p class="paper-difference">交叉注意力下方有三个输入箭头。两个来自编码器输出，另一个由解码器下层转入，三者保持分开。</p>
+          <ol class="tips">
+            <li>沿方框外侧逐条追踪残差路径。左侧两条、右侧三条，各自回到一个 Add &amp; Norm。</li>
+            <li>两侧的 N× 表示整块重复。只画一层内部结构，就能给跨列的连线留出走线空间。</li>
+          </ol>
+        </div>
+      </details>
 
-    <div class="expand-ctrl">
-      <button type="button" id="expand-all">展开全部 30 张</button>
-      <button type="button" id="collapse-all">收起全部</button>
+      <details id="c-p4" class="fig-card" data-name="CLIP" data-topic="对比训练与零样本预测" data-tags="P4 CLIP（ICML 2021）" open>
+        <summary><h3><span class="fnum">P4</span>CLIP（ICML 2021） · 对比训练与零样本预测</h3><span class="chev" aria-hidden="true">›</span></summary>
+        <div class="card-body">
+          <p class="why">左侧把一批图像和文本两两配对。右上把类别名写进提示模板，右下用一张新图寻找最匹配的类别。</p>
+          <div class="paper-compare" data-title="CLIP · Figure 1">
+            <figure>
+              <figcaption>论文原图 <span>Figure 1 · PDF 第 2 页</span></figcaption>
+              <a href="/img/figures/originals/clip.png" target="_blank" rel="noopener">
+                <img src="/img/figures/originals/clip.png" alt="CLIP 论文原图 Figure 1" width="2051" height="755" loading="lazy">
+              </a>
+            </figure>
+            <figure>
+              <figcaption>忠实重绘 <span>可编辑 SVG</span></figcaption>
+              <a href="/img/figures/originals/clip-redraw.svg?v=a9d818bba2" target="_blank" rel="noopener">
+                <img src="/img/figures/originals/clip-redraw.svg?v=a9d818bba2" alt="CLIP 忠实重绘 · 对比训练与零样本预测" width="2051" height="755" loading="lazy">
+              </a>
+            </figure>
+          </div>
+          <p class="paper-provenance">
+            <a class="redraw-download" href="/img/figures/originals/clip-redraw.svg?v=a9d818bba2" download="clip-redraw.svg">下载重绘 SVG</a>
+            <a href="/img/figures/originals/clip.png" download>原图 PNG</a>
+            <a href="/img/figures/originals/clip.pdf" download>裁剪 PDF</a>
+            <a href="https://proceedings.mlr.press/v139/radford21a/radford21a.pdf#page=2" target="_blank" rel="noopener">论文第 2 页</a>
+          </p>
+          <p class="footnote">ICML 2021 · Figure 1 · PDF 第 2 页</p>
+          <p class="paper-difference">训练矩阵沿对角线标出配对项。右侧的一行相似度只标出第三列，沿这一列向上找到文本向量，向下读到 “A photo of a dog.”。</p>
+          <ol class="tips">
+            <li>文本编码器和文本向量共用紫色，图像分支共用绿色。训练和预测区沿用相同的颜色与行列方向。</li>
+            <li>在左侧用省略号表示批次可扩展，右侧只保留一个测试样本。矩阵的高度随输入数量改变。</li>
+          </ol>
+        </div>
+      </details>
+
+      <details id="c-p5" class="fig-card" data-name="DDPM" data-topic="生成与加噪的方向" data-tags="P5 DDPM（NeurIPS 2020）" open>
+        <summary><h3><span class="fnum">P5</span>DDPM（NeurIPS 2020） · 生成与加噪的方向</h3><span class="chev" aria-hidden="true">›</span></summary>
+        <div class="card-body">
+          <p class="why">先定位两个端点。左端是噪声状态 x<sub>T</sub>，右端是图像 x₀。沿上方实线向右读生成过程，沿虚线向左读加噪过程。</p>
+          <div class="paper-compare" data-title="DDPM · Figure 2">
+            <figure>
+              <figcaption>论文原图 <span>Figure 2 · PDF 第 2 页</span></figcaption>
+              <a href="/img/figures/originals/ddpm.png" target="_blank" rel="noopener">
+                <img src="/img/figures/originals/ddpm.png" alt="DDPM 论文原图 Figure 2" width="1238" height="226" loading="lazy">
+              </a>
+            </figure>
+            <figure>
+              <figcaption>忠实重绘 <span>可编辑 SVG</span></figcaption>
+              <a href="/img/figures/originals/ddpm-redraw.svg?v=0680f456ed" target="_blank" rel="noopener">
+                <img src="/img/figures/originals/ddpm-redraw.svg?v=0680f456ed" alt="DDPM 忠实重绘 · 生成与加噪的方向" width="1238" height="226" loading="lazy">
+              </a>
+            </figure>
+          </div>
+          <p class="paper-provenance">
+            <a class="redraw-download" href="/img/figures/originals/ddpm-redraw.svg?v=0680f456ed" download="ddpm-redraw.svg">下载重绘 SVG</a>
+            <a href="/img/figures/originals/ddpm.png" download>原图 PNG</a>
+            <a href="/img/figures/originals/ddpm.pdf" download>裁剪 PDF</a>
+            <a href="https://arxiv.org/pdf/2006.11239#page=2" target="_blank" rel="noopener">论文第 2 页</a>
+          </p>
+          <p class="footnote">NeurIPS 2020 · Figure 2 · PDF 第 2 页</p>
+          <p class="paper-difference">中间的实线从 x<sub>t</sub> 指向 x<sub>t−1</sub>，对应 p<sub>θ</sub>。下方虚线从 x<sub>t−1</sub> 返回 x<sub>t</sub>，对应 q。两个条件分布的条件项正好交换。</p>
+          <ol class="tips">
+            <li>把条件分布写在对应的箭头旁边，读者可以用竖线右侧的条件项核对箭头起点。</li>
+            <li>只在中间展开一对相邻状态，用省略号压缩其余时间步。三个样例小图沿用原论文的画面。</li>
+          </ol>
+        </div>
+      </details>
+
+      <details id="c-p6" class="fig-card" data-name="Vision Transformer" data-topic="图像分块与编码器" data-tags="P6 ViT（ICLR 2021）" open>
+        <summary><h3><span class="fnum">P6</span>ViT（ICLR 2021） · 图像分块与编码器</h3><span class="chev" aria-hidden="true">›</span></summary>
+        <div class="card-body">
+          <p class="why">从左下角的 3 × 3 图块开始，沿九个图块的投影向上读。带星号的分类标记占据额外的位置 0，经过编码器后连接分类头。</p>
+          <div class="paper-compare" data-title="Vision Transformer · Figure 1">
+            <figure>
+              <figcaption>论文原图 <span>Figure 1 · PDF 第 3 页</span></figcaption>
+              <a href="/img/figures/originals/vit.png" target="_blank" rel="noopener">
+                <img src="/img/figures/originals/vit.png" alt="Vision Transformer 论文原图 Figure 1" width="1459" height="755" loading="lazy">
+              </a>
+            </figure>
+            <figure>
+              <figcaption>忠实重绘 <span>可编辑 SVG</span></figcaption>
+              <a href="/img/figures/originals/vit-redraw.svg?v=cafac3f57f" target="_blank" rel="noopener">
+                <img src="/img/figures/originals/vit-redraw.svg?v=cafac3f57f" alt="Vision Transformer 忠实重绘 · 图像分块与编码器" width="1459" height="755" loading="lazy">
+              </a>
+            </figure>
+          </div>
+          <p class="paper-provenance">
+            <a class="redraw-download" href="/img/figures/originals/vit-redraw.svg?v=cafac3f57f" download="vit-redraw.svg">下载重绘 SVG</a>
+            <a href="/img/figures/originals/vit.png" download>原图 PNG</a>
+            <a href="/img/figures/originals/vit.pdf" download>裁剪 PDF</a>
+            <a href="https://arxiv.org/pdf/2010.11929#page=3" target="_blank" rel="noopener">论文第 3 页</a>
+          </p>
+          <p class="footnote">ICLR 2021 · Figure 1 · PDF 第 3 页</p>
+          <p class="paper-difference">左侧九个图块对应位置 1 至 9。右侧虚线外展开了一个编码器层，注意力和 MLP 前面各有一次归一化，旁边各有一条残差路径。</p>
+          <ol class="tips">
+            <li>保留二维网格和一维序列里的同一批图块，屋顶、天空和庭院的位置就能帮助读者追踪展开顺序。</li>
+            <li>先用一个长框概括编码器，再在右侧画出重复 L 次的结构。分类头留在总览中，层内运算集中在展开图里。</li>
+          </ol>
+        </div>
+      </details>
+
+      <details id="c-p7" class="fig-card" data-name="GPT-3" data-topic="SuperGLUE 双面板" data-tags="P7 GPT-3（NeurIPS 2020）" open>
+        <summary><h3><span class="fnum">P7</span>GPT-3（NeurIPS 2020） · SuperGLUE 双面板</h3><span class="chev" aria-hidden="true">›</span></summary>
+        <div class="card-body">
+          <p class="why">左图比较不同参数量下的零样本、单样本和少样本表现。右图固定 175B 模型，只改变上下文中的示例数 K。</p>
+          <div class="paper-compare" data-title="GPT-3 · Figure 3.8">
+            <figure>
+              <figcaption>论文原图 <span>Figure 3.8 · PDF 第 20 页</span></figcaption>
+              <a href="/img/figures/originals/gpt3.png" target="_blank" rel="noopener">
+                <img src="/img/figures/originals/gpt3.png" alt="GPT-3 论文原图 Figure 3.8" width="1968" height="939" loading="lazy">
+              </a>
+            </figure>
+            <figure>
+              <figcaption>忠实重绘 <span>可编辑 SVG</span></figcaption>
+              <a href="/img/figures/originals/gpt3-redraw.svg?v=d5db91e7dd" target="_blank" rel="noopener">
+                <img src="/img/figures/originals/gpt3-redraw.svg?v=d5db91e7dd" alt="GPT-3 忠实重绘 · SuperGLUE 双面板" width="1968" height="939" loading="lazy">
+              </a>
+            </figure>
+          </div>
+          <p class="paper-provenance">
+            <a class="redraw-download" href="/img/figures/originals/gpt3-redraw.svg?v=d5db91e7dd" download="gpt3-redraw.svg">下载重绘 SVG</a>
+            <a href="/img/figures/originals/gpt3.png" download>原图 PNG</a>
+            <a href="/img/figures/originals/gpt3.pdf" download>裁剪 PDF</a>
+            <a href="https://arxiv.org/pdf/2005.14165#page=20" target="_blank" rel="noopener">论文第 20 页</a>
+          </p>
+          <p class="footnote">NeurIPS 2020 · Figure 3.8 · PDF 第 20 页</p>
+          <p class="paper-difference">两图共用 SuperGLUE 分数刻度。折线和圆点按原图位置描绘，有读图误差。论文图注还提醒，GPT-3 使用开发集，不能据此与虚线基准直接排名。</p>
+          <ol class="tips">
+            <li>左图的横轴是以十亿计的参数量，右图的横轴是 K。对照左图橙线的最后一点和右图 K = 32 的点，可以定位两幅图共有的条件。</li>
+            <li>保留左图橙线在 2.6B 到 6.7B 之间的小幅回落，也保留右图靠近原点的密集刻度。引用精确数值需回查论文数据。</li>
+          </ol>
+        </div>
+      </details>
+
+      <details id="c-p8" class="fig-card" data-name="DPO" data-topic="两条偏好学习路径" data-tags="P8 DPO（NeurIPS 2023）" open>
+        <summary><h3><span class="fnum">P8</span>DPO（NeurIPS 2023） · 两条偏好学习路径</h3><span class="chev" aria-hidden="true">›</span></summary>
+        <div class="card-body">
+          <p class="why">左右两栏都从同一对偏好回答出发。左侧 RLHF 在奖励模型与语言模型策略之间往返，右侧 DPO 从偏好数据直接训练最终模型。</p>
+          <div class="paper-compare" data-title="DPO · Figure 1">
+            <figure>
+              <figcaption>论文原图 <span>Figure 1 · PDF 第 2 页</span></figcaption>
+              <a href="/img/figures/originals/dpo.png" target="_blank" rel="noopener">
+                <img src="/img/figures/originals/dpo.png" alt="DPO 论文原图 Figure 1" width="1672" height="355" loading="lazy">
+              </a>
+            </figure>
+            <figure>
+              <figcaption>忠实重绘 <span>可编辑 SVG</span></figcaption>
+              <a href="/img/figures/originals/dpo-redraw.svg?v=3dd7d0a2c7" target="_blank" rel="noopener">
+                <img src="/img/figures/originals/dpo-redraw.svg?v=3dd7d0a2c7" alt="DPO 忠实重绘 · 两条偏好学习路径" width="1672" height="355" loading="lazy">
+              </a>
+            </figure>
+          </div>
+          <p class="paper-provenance">
+            <a class="redraw-download" href="/img/figures/originals/dpo-redraw.svg?v=3dd7d0a2c7" download="dpo-redraw.svg">下载重绘 SVG</a>
+            <a href="/img/figures/originals/dpo.png" download>原图 PNG</a>
+            <a href="/img/figures/originals/dpo.pdf" download>裁剪 PDF</a>
+            <a href="https://arxiv.org/pdf/2305.18290#page=2" target="_blank" rel="noopener">论文第 2 页</a>
+          </p>
+          <p class="footnote">NeurIPS 2023 · Figure 1 · PDF 第 2 页</p>
+          <p class="paper-difference">左侧上弧表示奖励标注，下弧表示采样回答。沿两条弧线读完一圈，再看右侧保留下来的单向训练路径。</p>
+          <ol class="tips">
+            <li>把同一条爵士乐提示、奖杯和回答对放在两栏起点，读者可以在相同输入下比较后续步骤。</li>
+            <li>左侧给两个模型和反馈回路留出更宽的空间。右侧更短的路径呈现训练环节的差别，图中没有训练耗时数据。</li>
+          </ol>
+        </div>
+      </details>
+
+      <details id="c-p9" class="fig-card" data-name="Switch Transformer" data-topic="逐词元路由" data-tags="P9 Switch Transformer（JMLR 2022）" open>
+        <summary><h3><span class="fnum">P9</span>Switch Transformer（JMLR 2022） · 逐词元路由</h3><span class="chev" aria-hidden="true">›</span></summary>
+        <div class="card-body">
+          <p class="why">左侧标出 Switching FFN Layer 在编码器中的位置。右侧沿 More 和 Parameters 两个词元向上读，观察它们怎样选择不同的专家。</p>
+          <div class="paper-compare" data-title="Switch Transformer · Figure 2">
+            <figure>
+              <figcaption>论文原图 <span>Figure 2 · PDF 第 4 页</span></figcaption>
+              <a href="/img/figures/originals/switch.png" target="_blank" rel="noopener">
+                <img src="/img/figures/originals/switch.png" alt="Switch Transformer 论文原图 Figure 2" width="1805" height="880" loading="lazy">
+              </a>
+            </figure>
+            <figure>
+              <figcaption>忠实重绘 <span>可编辑 SVG</span></figcaption>
+              <a href="/img/figures/originals/switch-redraw.svg?v=b69d7355c0" target="_blank" rel="noopener">
+                <img src="/img/figures/originals/switch-redraw.svg?v=b69d7355c0" alt="Switch Transformer 忠实重绘 · 逐词元路由" width="1805" height="880" loading="lazy">
+              </a>
+            </figure>
+          </div>
+          <p class="paper-provenance">
+            <a class="redraw-download" href="/img/figures/originals/switch-redraw.svg?v=b69d7355c0" download="switch-redraw.svg">下载重绘 SVG</a>
+            <a href="/img/figures/originals/switch.png" download>原图 PNG</a>
+            <a href="/img/figures/originals/switch.pdf" download>裁剪 PDF</a>
+            <a href="https://www.jmlr.org/papers/volume23/21-0998/21-0998.pdf#page=4" target="_blank" rel="noopener">论文第 4 页</a>
+          </p>
+          <p class="footnote">JMLR 2022 · Figure 2 · PDF 第 4 页</p>
+          <p class="paper-difference">More 走 FFN 2，门控权重为 0.65。Parameters 走 FFN 1，权重为 0.8。两条虚线分别把选中专家的权重送到乘法节点。</p>
+          <ol class="tips">
+            <li>每个词元旁边都画出四个候选专家。加粗的边框和标签指明选中的专家，蓝色柱高表示路由器给出的分布。</li>
+            <li>左侧的斜虚线指示放大区域，右侧的弯虚线传递门控权重。对照落点，可以区分这两种虚线。</li>
+          </ol>
+        </div>
+      </details>
+
+      <details id="c-p10" class="fig-card" data-name="Chain-of-Thought" data-topic="示例与回答对照" data-tags="P10 Chain-of-Thought（NeurIPS 2022）" open>
+        <summary><h3><span class="fnum">P10</span>Chain-of-Thought（NeurIPS 2022） · 示例与回答对照</h3><span class="chev" aria-hidden="true">›</span></summary>
+        <div class="card-body">
+          <p class="why">两栏都先给出网球示例，再问食堂还剩多少苹果。右栏在示例答案中加入了计算步骤。</p>
+          <div class="paper-compare" data-title="Chain-of-Thought · Figure 1">
+            <figure>
+              <figcaption>论文原图 <span>Figure 1 · PDF 第 1 页</span></figcaption>
+              <a href="/img/figures/originals/cot.png" target="_blank" rel="noopener">
+                <img src="/img/figures/originals/cot.png" alt="Chain-of-Thought 论文原图 Figure 1" width="1609" height="800" loading="lazy">
+              </a>
+            </figure>
+            <figure>
+              <figcaption>忠实重绘 <span>可编辑 SVG</span></figcaption>
+              <a href="/img/figures/originals/cot-redraw.svg?v=3a078c96fb" target="_blank" rel="noopener">
+                <img src="/img/figures/originals/cot-redraw.svg?v=3a078c96fb" alt="Chain-of-Thought 忠实重绘 · 示例与回答对照" width="1609" height="800" loading="lazy">
+              </a>
+            </figure>
+          </div>
+          <p class="paper-provenance">
+            <a class="redraw-download" href="/img/figures/originals/cot-redraw.svg?v=3a078c96fb" download="cot-redraw.svg">下载重绘 SVG</a>
+            <a href="/img/figures/originals/cot.png" download>原图 PNG</a>
+            <a href="/img/figures/originals/cot.pdf" download>裁剪 PDF</a>
+            <a href="https://arxiv.org/pdf/2201.11903#page=1" target="_blank" rel="noopener">论文第 1 页</a>
+          </p>
+          <p class="footnote">NeurIPS 2022 · Figure 1 · PDF 第 1 页</p>
+          <p class="paper-difference">左栏模型输出 27，原图用红叉标错。右栏先算 23 − 20 = 3，再算 3 + 6 = 9，最后用绿勾标出正确答案。</p>
+          <ol class="tips">
+            <li>蓝色底纹标记提示示例里的中间步骤，绿色底纹标记模型输出中的中间步骤。网球题的答案 11 在两栏保持一致。</li>
+            <li>把相同问题和不同回答放在对应位置，读者能逐行复核这道题。整体效果仍需查看论文中的评测结果。</li>
+          </ol>
+        </div>
+      </details>
+      <!-- END paper comparisons -->
+    </section>
+    <section id="fig-method" data-collection="方法结构">
+      <h2 class="collection-title">流程与模型结构</h2>
+      <p class="group-resources"><a href="/downloads/figures-templates/matplotlib-examples.zip" download>下载全部 11 个 Matplotlib 模板</a><a href="#methods">统一字体与导出设置</a></p>
+      {% include figure-template.html id="c-01" slug="qa-pipeline" title="横向流程图"
+         topic="问答对的筛选与对齐" tags="架构 pipeline 过滤 数据清洗 QA"
+         caption="浅蓝色标出规则筛选和本体对齐两步。首尾的 858 和 611 是示例数量，用来交代处理前后的数据规模。" %}
+      {% include figure-template.html id="c-02" slug="token-stack" title="Transformer 层堆叠"
+         topic="从输入词元到下一词预测" tags="模型 结构 架构 注意力 decoder"
+         caption="从下向上读，虚线框中的因果注意力和前馈层重复 N 次。左侧标出张量形状，B、L、d、|V| 分别表示批量、序列长度、隐藏维度和词表大小。此处省略残差与归一化。" %}
+    </section>
+    <section id="fig-results" data-collection="实验对比">
+      <h2 class="collection-title">实验对比与趋势</h2>
+      <p class="group-resources"><a href="/downloads/figures-templates/matplotlib-examples.zip" download>下载全部 11 个 Matplotlib 模板</a><a href="#methods">统一字体与导出设置</a></p>
+      {% include figure-template.html id="c-03" slug="training-curves" title="训练曲线"
+         topic="三种方法随训练轮次的变化" tags="折线 曲线 训练 band loss line 幻觉"
+         caption="三条曲线从相同的起点出发，末轮数值直接写在曲线旁。蓝色带固定为 ±1.2 个百分点，只演示范围标注，不能用来判断统计显著性。" %}
+      {% include figure-template.html id="c-04" slug="grouped-scores" title="分组柱状图"
+         topic="多种方法的指标比较" tags="柱状 柱形 bar 对比 条形"
+         caption="四项指标按同一顺序排列三种方法。纵轴从零开始，柱顶标出百分数，避免从柱高猜测接近的分值。" %}
+      {% include figure-template.html id="c-05" slug="model-radar" title="雷达图"
+         topic="五维能力对比" tags="radar 多维 能力"
+         caption="五个维度统一为 0 至 1，越靠外表示取值越高。沿同一根轴比较实线与虚线上的点，避免用多边形面积代替总分。" %}
+      {% include figure-template.html id="c-06" slug="scaling-fit" title="半对数拟合"
+         topic="参数量与验证损失" tags="散点 scaling 对数轴 拟合 模型规模"
+         caption="横轴按参数量的十进制对数排列，纵轴为线性刻度。两条线分别拟合 y = k log₁₀(x) + b，不能据此推出幂律。" %}
+      {% include figure-template.html id="c-11" slug="rl-scaling-grid" title="多任务训练趋势"
+         topic="双轴与分行两种排法" tags="小倍数 多任务 RL Scaling 复合图 双 Y 轴"
+         caption="八个任务都用蓝实线标得分、橙虚线标平均步数。两组示意值均在 0 至 1 之间。横轴只表示计算量递增的次序，不能读出实际 FLOPs。分行版使用同一组数据。" alternate=true %}
+    </section>
+    <section id="fig-analysis" data-collection="分析诊断">
+      <h2 class="collection-title">模型诊断与敏感性分析</h2>
+      <p class="group-resources"><a href="/downloads/figures-templates/matplotlib-examples.zip" download>下载全部 11 个 Matplotlib 模板</a><a href="#methods">统一字体与导出设置</a></p>
+      {% include figure-template.html id="c-07" slug="confusion-matrix" title="混淆矩阵"
+         topic="定位易混淆的类别" tags="热力图 heatmap confusion matrix 分类"
+         caption="每行对应一个真实类别，行和为 1。对角线表示分对的比例，沿行向右或向左看，可以找到误分的去向。" %}
+      {% include figure-template.html id="c-08" slug="seed-stability" title="多次运行稳定性"
+         topic="箱线图与单次观测" tags="随机种子 箱型图 稳健性 boxplot 分布 散点"
+         caption="每种方法有 30 次模拟观测。箱体表示中间 50% 的数据，横线标中位数，须线延伸到 1.5 倍四分位距内的最远观测。右侧点列保留全部样本，包括须线外的点。" %}
+      {% include figure-template.html id="c-09" slug="learning-rate" title="学习率敏感性"
+         topic="不同网络深度下的峰值" tags="超参 消融 折线 小倍数 多面板 learning rate"
+         caption="四个面板共用纵轴，横轴按学习率的对数间距排列。橙色空心圈标出各深度已尝试的学习率中准确率最高的点。" %}
+      {% include figure-template.html id="c-10" slug="latency-frontier" title="精度与延迟权衡"
+         topic="帕累托前沿" tags="Pareto 成本 效率 预算 消融"
+         caption="蓝点是帕累托最优方案。给定延迟预算，沿阶梯线读取可达到的最高准确率。灰叉代表被其他候选方案支配的点。" %}
+    </section>
+    <section id="fig-advanced" data-collection="机制详解">
+      <h2 class="collection-title">机制图与实验图组</h2>
+      <details class="fig-card" id="advanced-industrial-agent" data-name="工业智能体闭环" data-topic="规划、约束与反馈" data-tags="D1 工业 智能体 Agent 闭环 执行 反馈">
+        <summary><h3><span class="fnum">D1</span>工业智能体闭环 · 规划、约束与反馈</h3></summary>
+        <div class="card-body">
+          <a class="artwork" data-enlarge href="/img/figures/advanced/industrial-agent.svg" target="_blank" rel="noopener"><img src="/img/figures/advanced/industrial-agent.svg" alt="工业智能体闭环，规划、约束与反馈" loading="lazy"></a>
+          <p class="file-row"><a href="/img/figures/advanced/industrial-agent.svg" download>下载 SVG</a> <a href="/img/figures/advanced/industrial-agent.pdf" download>PDF</a> <a href="/img/figures/advanced/industrial-agent.png" download>PNG</a></p>
+          <p class="footnote">闭环决策示意 · 候选响应为构造曲线</p>
+          <p class="why">先看检索阶段。R2 已过期，只有 R1 和 R3 送入仿真。候选方案越过限制就沿橙色虚线返回重规划，通过检查后还需人工审批。核验后的结果才写回经验库。</p>
+        </div>
+      </details>
+      <details class="fig-card" id="advanced-transformer-expanded" data-name="Transformer" data-topic="编码器记忆与因果解码" data-tags="D2 注意力 掩码 交叉注意力 编码器 解码器 结构">
+        <summary><h3><span class="fnum">D2</span>Transformer · 编码器记忆与因果解码</h3></summary>
+        <div class="card-body">
+          <a class="artwork" data-enlarge href="/img/figures/advanced/transformer-expanded.svg" target="_blank" rel="noopener"><img src="/img/figures/advanced/transformer-expanded.svg" alt="Transformer，编码器记忆与因果解码" loading="lazy"></a>
+          <p class="file-row"><a href="/img/figures/advanced/transformer-expanded.svg" download>下载 SVG</a> <a href="/img/figures/advanced/transformer-expanded.pdf" download>PDF</a> <a href="/img/figures/advanced/transformer-expanded.png" download>PNG</a> <a href="https://papers.nips.cc/paper/7181-attention-is-all-you-need.pdf" target="_blank" rel="noopener">论文来源</a> <a href="#c-p3">对照论文原图与重绘</a></p>
+          <p class="footnote">机制拆解 · 原论文的后归一化结构</p>
+          <p class="why">从下往上读。编码器输出提供键和值，解码器的掩码自注意力输出经残差与归一化后提供查询。两侧按原论文的后归一化顺序排列。</p>
+        </div>
+      </details>
+      <details class="fig-card" id="advanced-clip-expanded" data-name="CLIP" data-topic="图文对比学习" data-tags="D3 对比目标 图文编码器 跨模态">
+        <summary><h3><span class="fnum">D3</span>CLIP · 图文对比学习</h3></summary>
+        <div class="card-body">
+          <a class="artwork" data-enlarge href="/img/figures/advanced/clip-expanded.svg" target="_blank" rel="noopener"><img src="/img/figures/advanced/clip-expanded.svg" alt="CLIP，图文对比学习" loading="lazy"></a>
+          <p class="file-row"><a href="/img/figures/advanced/clip-expanded.svg" download>下载 SVG</a> <a href="/img/figures/advanced/clip-expanded.pdf" download>PDF</a> <a href="/img/figures/advanced/clip-expanded.png" download>PNG</a> <a href="https://proceedings.mlr.press/v139/radford21a.html">论文来源</a> <a href="#c-p4">对照论文原图与重绘</a></p>
+          <p class="footnote">机制拆解 · 以四对图文为例</p>
+          <p class="why">第二张图是树，对应第二条文本。沿蓝框横向读，图像 I2 与四段文本比较。沿绿框纵向读，文本 T2 与四张图比较。两个方向都以配对索引为目标，分别计算交叉熵后取平均。</p>
+        </div>
+      </details>
+      <details class="fig-card" id="advanced-switch-expanded" data-name="Switch Transformer" data-topic="词元的稀疏路由" data-tags="D4 路由 MoE 专家 门控">
+        <summary><h3><span class="fnum">D4</span>Switch Transformer · 词元的稀疏路由</h3></summary>
+        <div class="card-body">
+          <a class="artwork" data-enlarge href="/img/figures/advanced/switch-expanded.svg" target="_blank" rel="noopener"><img src="/img/figures/advanced/switch-expanded.svg" alt="Switch Transformer，词元的稀疏路由" loading="lazy"></a>
+          <p class="file-row"><a href="/img/figures/advanced/switch-expanded.svg" download>下载 SVG</a> <a href="/img/figures/advanced/switch-expanded.pdf" download>PDF</a> <a href="/img/figures/advanced/switch-expanded.png" download>PNG</a> <a href="https://www.jmlr.org/papers/v23/21-0998.html">论文来源</a> <a href="#c-p9">对照论文原图与重绘</a></p>
+          <p class="footnote">机制拆解 · 概率和容量均为示例</p>
+          <p class="why">以 x4 为例，第一位专家的概率 0.70 最高。它和 x1 一起交给专家 1，计算后乘以 0.70，再放回第四个位置。每位专家能处理两个词元，图中没有溢出。</p>
+        </div>
+      </details>
+      <details class="fig-card" id="advanced-alignment-expanded" data-name="RLHF 与 DPO" data-topic="在线采样和离线偏好优化" data-tags="D5 PPO 对齐 奖励模型 偏好训练">
+        <summary><h3><span class="fnum">D5</span>RLHF 与 DPO · 在线采样和离线偏好优化</h3></summary>
+        <div class="card-body">
+          <a class="artwork" data-enlarge href="/img/figures/advanced/alignment-expanded.svg" target="_blank" rel="noopener"><img src="/img/figures/advanced/alignment-expanded.svg" alt="RLHF 与 DPO，在线采样和离线偏好优化" loading="lazy"></a>
+          <p class="file-row"><a href="/img/figures/advanced/alignment-expanded.svg" download>下载 SVG</a> <a href="/img/figures/advanced/alignment-expanded.pdf" download>PDF</a> <a href="/img/figures/advanced/alignment-expanded.png" download>PNG</a> <a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/a85b405ed65c6477a4fe8302b5e06ce7-Abstract.html">论文来源</a> <a href="#c-p8">DPO 原图与重绘</a></p>
+          <p class="footnote">机制拆解 · 单个偏好对的训练目标</p>
+          <p class="why">上半图中，偏好对用来拟合奖励模型，PPO 再用在线采样结果更新策略。下半图中，DPO 分别计算两个回答在当前策略与冻结参考策略下的对数概率比，用两者之差构造损失。</p>
+        </div>
+      </details>
+      <details class="fig-card" id="advanced-industrial-evaluation" data-name="工业过程评估" data-topic="动态响应与跨工况表现" data-tags="D6 扰动响应 实验 模拟 图组 成本 热图 多面板">
+        <summary><h3><span class="fnum">D6</span>工业过程评估 · 动态响应与跨工况表现</h3></summary>
+        <div class="card-body">
+          <a class="artwork" data-enlarge href="/img/figures/advanced/industrial-evaluation.svg" target="_blank" rel="noopener"><img src="/img/figures/advanced/industrial-evaluation.svg" alt="工业过程评估，动态响应与跨工况表现" loading="lazy"></a>
+          <p class="file-row"><a href="/img/figures/advanced/industrial-evaluation.svg" download>下载 SVG</a> <a href="/img/figures/advanced/industrial-evaluation.pdf" download>PDF</a> <a href="/img/figures/advanced/industrial-evaluation.png" download>PNG</a> <a href="/img/figures/advanced/synthetic-runs.csv" download>模拟数据 CSV</a></p>
+          <p class="footnote">模拟数据 · 三种方法 × 三个工况 × 20 次重复</p>
+          <p class="why">每种方法在每个工况下有 20 次独立模拟。面板 b 展示均值与近似 95% 置信区间，d 用热图重排同一批观测。a 的响应曲线和 c 的成本点为单独构造的示例。</p>
+        </div>
+      </details>
+      <p class="group-resources">
+        <a href="/downloads/figures-advanced/editable-figures.zip" download>下载六图与源文件</a>
+        <a href="/scripts/build_advanced_figures.py" download>生成脚本</a>
+        <a href="/img/figures/advanced/README.md">复现说明</a>
+      </p>
+    </section>
+    <section id="fig-paper-grade" data-collection="工业案例">
+      <h2 class="collection-title">工业智能体方法图</h2>
+      <details class="fig-card" id="paper-industrial-agent-full" data-name="工业智能体总览" data-topic="先查经验，再做规划" data-tags="E1 工业 智能体 约束 门控 V3">
+        <summary><h3><span class="fnum">E1</span>工业智能体总览 · 先查经验，再做规划</h3></summary>
+        <div class="card-body">
+          <a class="artwork" data-enlarge href="/img/figures/paper-grade/v3/industrial-agent-v3.svg" target="_blank" rel="noopener"><img src="/img/figures/paper-grade/v3/industrial-agent-v3.svg" alt="工业智能体总览，先查经验，再做规划" loading="lazy"></a>
+          <p class="file-row"><a href="/img/figures/paper-grade/v3/industrial-agent-v3.svg" download>下载 SVG</a> <a href="/img/figures/paper-grade/v3/industrial-agent-v3.pdf" download>PDF</a> <a href="/img/figures/paper-grade/v3/industrial-agent-v3.png" download>PNG</a> <a href="/img/figures/paper-grade/v3/verification.json">验证记录</a></p>
+          <p class="why">先核对历史经验在当前工况下是否仍适用，只有通过检查的记录才进入排序和规划。虚线表示结果核验后的反馈。</p>
+          <details class="previous-version"><summary>旧版工程图（对照与源文件）</summary><img class="advanced-preview" src="/img/figures/paper-grade/industrial-agent-full.svg" alt="旧版 工业智能体：先判断适用性，再规划" loading="lazy"><p><a href="/img/figures/paper-grade/industrial-agent-full.svg">旧版 SVG</a> · <a href="/img/figures/paper-grade/industrial-agent-full.drawio">旧版 draw.io</a></p></details>
+        </div>
+      </details>
+      <details class="fig-card" id="paper-experience-validity-detail" data-name="经验适用性门控" data-topic="可复用、已失效和待核验" data-tags="E2 经验 约束 门控 V3">
+        <summary><h3><span class="fnum">E2</span>经验适用性门控 · 可复用、已失效和待核验</h3></summary>
+        <div class="card-body">
+          <a class="artwork" data-enlarge href="/img/figures/paper-grade/v3/experience-validity-v3.svg" target="_blank" rel="noopener"><img src="/img/figures/paper-grade/v3/experience-validity-v3.svg" alt="经验适用性门控，可复用、已失效和待核验" loading="lazy"></a>
+          <p class="file-row"><a href="/img/figures/paper-grade/v3/experience-validity-v3.svg" download>下载 SVG</a> <a href="/img/figures/paper-grade/v3/experience-validity-v3.pdf" download>PDF</a> <a href="/img/figures/paper-grade/v3/experience-validity-v3.png" download>PNG</a> <a href="/img/figures/paper-grade/v3/verification.json">验证记录</a></p>
+          <p class="why">逐行比较工况、时效和约束三项条件。缺失证据与已知不符都会阻止自动复用，但后续分别需要核验和排除。</p>
+          <details class="previous-version"><summary>旧版工程图（对照与源文件）</summary><img class="advanced-preview" src="/img/figures/paper-grade/experience-validity-detail.svg" alt="旧版 经验适用性门控：紧凑对照" loading="lazy"><p><a href="/img/figures/paper-grade/experience-validity-detail.svg">旧版 SVG</a> · <a href="/img/figures/paper-grade/experience-validity-detail.drawio">旧版 draw.io</a></p></details><p><a href="/img/figures/paper-grade/v2/experience-validity-v2.svg">V2 视觉试稿</a></p>
+        </div>
+      </details>
+      <details class="fig-card" id="paper-prompt-only" data-name="工业智能体插图" data-topic="设备与决策路径" data-tags="E3 提示词 生图 AI 生成 工业 设备">
+        <summary><h3><span class="fnum">E3</span>工业智能体插图 · 设备与决策路径</h3></summary>
+        <div class="card-body">
+          <a class="artwork" data-enlarge href="/img/figures/prompt-only/industrial-agent.png" target="_blank" rel="noopener"><img src="/img/figures/prompt-only/industrial-agent.png" alt="工业智能体插图，设备与决策路径" loading="lazy"></a>
+          <p class="file-row"><a href="/img/figures/prompt-only/industrial-agent.png" download>下载 PNG</a> <a href="/docs/figures-paper-grade/prompt-only/prompt.txt" download>完整生成提示词</a> <a href="/docs/figures-paper-grade/prompt-only/correction-prompt.txt" download>局部修正提示词</a> <a href="/docs/figures-paper-grade/prompt-only/README.md">经验来源与审查记录</a></p>
+          <p class="why">由提示词生成并局部修正条件符号，展示设备、经验卡片和决策路径。此图为 PNG，可下载生成和修正提示词。</p>
+        </div>
+      </details>
+      <p class="group-resources">
+        <a href="/downloads/figures-paper-grade/method-figures-v3.zip" download>下载两张矢量图与脚本</a>
+        <a href="/docs/figures-paper-grade/v3/README.md">设计说明</a>
+        <a href="/downloads/figures-paper-grade/editable-method-figures.zip" download>旧版源文件</a>
+        <a href="/docs/figures-paper-grade/README.md">旧版说明</a>
+      </p>
+    </section>
     </div>
-
-    <div class="case-index">
-      <div class="case-index-head">案例索引 <span class="count">30 张 · 点击直达</span></div>
-      <div class="ci-label"><b>A</b>方法与流程 · 基础模板<span class="cnt">2 张</span></div>
-      <a class="case-card" href="#c-01"><span class="fnum">01</span><span class="title">横向 Pipeline 流程图</span></a>
-      <a class="case-card" href="#c-02"><span class="fnum">02</span><span class="title">Transformer 堆叠架构图</span></a>
-      <div class="ci-label sep"><b>A</b>方法与流程 · 原图与忠实重绘<span class="cnt">10 张</span></div>
-      <!-- BEGIN paper index -->
-      <a class="case-card" href="#c-p1"><span class="fnum">P1</span><span class="title">InstructGPT 三阶段训练</span></a>
-      <a class="case-card" href="#c-p2"><span class="fnum">P2</span><span class="title">BERT 预训练与微调</span></a>
-      <a class="case-card" href="#c-p3"><span class="fnum">P3</span><span class="title">Transformer 编码器与解码器</span></a>
-      <a class="case-card" href="#c-p4"><span class="fnum">P4</span><span class="title">CLIP 对比训练与零样本预测</span></a>
-      <a class="case-card" href="#c-p5"><span class="fnum">P5</span><span class="title">DDPM 生成与加噪的方向</span></a>
-      <a class="case-card" href="#c-p6"><span class="fnum">P6</span><span class="title">Vision Transformer 图像分块与编码器</span></a>
-      <a class="case-card" href="#c-p7"><span class="fnum">P7</span><span class="title">GPT-3 SuperGLUE 双面板</span></a>
-      <a class="case-card" href="#c-p8"><span class="fnum">P8</span><span class="title">DPO 两条偏好学习路径</span></a>
-      <a class="case-card" href="#c-p9"><span class="fnum">P9</span><span class="title">Switch Transformer 逐词元路由</span></a>
-      <a class="case-card" href="#c-p10"><span class="fnum">P10</span><span class="title">Chain-of-Thought 示例与回答对照</span></a>
-      <!-- END paper index -->
-      <div class="ci-label sep"><b>B</b>实验结果 · 主对比<span class="cnt">5 张</span></div>
-      <a class="case-card" href="#c-03"><span class="fnum">03</span><span class="title">训练曲线对比（折线）</span></a>
-      <a class="case-card" href="#c-04"><span class="fnum">04</span><span class="title">分组柱状图</span></a>
-      <a class="case-card" href="#c-05"><span class="fnum">05</span><span class="title">雷达图（多维能力）</span></a>
-      <a class="case-card" href="#c-06"><span class="fnum">06</span><span class="title">Scaling 分析（散点）</span></a>
-      <a class="case-card" href="#c-11"><span class="fnum">11</span><span class="title">RL Scaling 双轴小倍数</span></a>
-      <div class="ci-label sep"><b>C</b>消融与分析 · 稳健性<span class="cnt">4 张</span></div>
-      <a class="case-card" href="#c-07"><span class="fnum">07</span><span class="title">混淆矩阵（热力图）</span></a>
-      <a class="case-card" href="#c-08"><span class="fnum">08</span><span class="title">多次运行稳定性（箱线）</span></a>
-      <a class="case-card" href="#c-09"><span class="fnum">09</span><span class="title">超参敏感性（小倍数）</span></a>
-      <a class="case-card" href="#c-10"><span class="fnum">10</span><span class="title">精度-延迟帕累托前沿</span></a>
-<div class="ci-label sep"><b>D</b>机制展开与工业评估<span class="cnt">6 张</span></div><a class="case-card" href="#advanced-industrial-agent"><span class="fnum">D1</span><span class="title">工业智能体：有约束的闭环决策</span></a><a class="case-card" href="#advanced-transformer-expanded"><span class="fnum">D2</span><span class="title">Transformer：编码器与因果解码器</span></a><a class="case-card" href="#advanced-clip-expanded"><span class="fnum">D3</span><span class="title">CLIP：从双编码器到对比目标</span></a><a class="case-card" href="#advanced-switch-expanded"><span class="fnum">D4</span><span class="title">Switch Transformer：稀疏路由</span></a><a class="case-card" href="#advanced-alignment-expanded"><span class="fnum">D5</span><span class="title">RLHF / DPO：对齐训练路径</span></a><a class="case-card" href="#advanced-industrial-evaluation"><span class="fnum">D6</span><span class="title">工业评估：从动态响应到跨工况证据</span></a><div class="ci-label sep"><b>E</b>完整方法图与机制细节<span class="cnt">3 张</span></div><a class="case-card" href="#paper-industrial-agent-full"><span class="fnum">E1</span><span class="title">工业智能体完整方法图</span></a><a class="case-card" href="#paper-experience-validity-detail"><span class="fnum">E2</span><span class="title">经验适用性机制展开</span></a><a class="case-card" href="#paper-prompt-only"><span class="fnum">E3</span><span class="title">纯提示词 AI 生图</span></a>    </div>
-
-    <h3 class="group-title" id="fig-method"><span class="gletter">A</span>方法与流程（Method）</h3>
-    <p class="group-note">论文 Method 章节的流程图与架构图，用 matplotlib 的 Patch 与箭头即可画，无需切换到其他工具。</p>
-
-    <details id="c-01" class="fig-card reveal">
-      <summary><h3><span class="fnum">01</span>横向 Pipeline 流程图（框图）</h3><span class="chev" aria-hidden="true">›</span></summary>
-      <div class="card-body">
-
-      <p class="why">方法章节的门面。横向四到六个模块最顺口，核心创新模块用主题色描边提亮，数据规模写进框内，读者十秒看懂全流程。</p>
-      <svg viewBox="0 0 632 190" role="img" aria-label="横向 Pipeline 流程图示例">
-        <g font-family="Georgia, serif" font-size="8.5" fill="#8b949e" letter-spacing="1.5" text-anchor="middle">
-          <text x="82" y="54">STAGE 1</text>
-          <text x="236" y="54">STAGE 2</text>
-          <text x="390" y="54">STAGE 3</text>
-          <text x="544" y="54">STAGE 4</text>
-        </g>
-        <!-- 模块框 -->
-        <rect x="24" y="64" width="116" height="56" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-        <rect x="178" y="64" width="116" height="56" rx="8" fill="#e9f3fa" stroke="#0072B2" stroke-width="1.5"/>
-        <rect x="332" y="64" width="116" height="56" rx="8" fill="#e9f3fa" stroke="#0072B2" stroke-width="1.5"/>
-        <rect x="486" y="64" width="116" height="56" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-        <!-- 框内文字 -->
-        <g font-family="Georgia, serif" text-anchor="middle">
-          <text x="82" y="88" font-size="10.5" fill="#24292f">Raw QA Pairs</text>
-          <text x="82" y="104" font-size="8.5" fill="#57606a">858 pairs</text>
-          <text x="236" y="88" font-size="10.5" fill="#24292f">Rule Filtering</text>
-          <text x="236" y="104" font-size="8.5" fill="#57606a">schema rules</text>
-          <text x="390" y="88" font-size="10.5" fill="#24292f">Ontology Align</text>
-          <text x="390" y="104" font-size="8.5" fill="#57606a">KG mapping</text>
-          <text x="544" y="88" font-size="10.5" fill="#24292f">SFT Dataset</text>
-          <text x="544" y="104" font-size="8.5" fill="#57606a">611 pairs</text>
-        </g>
-        <!-- 箭头 -->
-        <g stroke="#57606a" stroke-width="1.2">
-          <line x1="140" y1="92" x2="170" y2="92"/>
-          <line x1="294" y1="92" x2="324" y2="92"/>
-          <line x1="448" y1="92" x2="478" y2="92"/>
-        </g>
-        <g fill="#57606a">
-          <polygon points="178,92 169,87.5 169,96.5"/>
-          <polygon points="332,92 323,87.5 323,96.5"/>
-          <polygon points="486,92 477,87.5 477,96.5"/>
-        </g>
-        <!-- 核心标注 -->
-        <text x="313" y="150" text-anchor="middle" font-family="Georgia, serif" font-size="9" font-style="italic" fill="#0072B2">core contribution: ontology-guided construction</text>
-      </svg>
-      <details class="code">
-        <summary>查看 matplotlib 代码</summary>
-        <div class="code-wrap">
-          <button class="copy-btn" type="button">复制</button>
-          <pre><code>import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch
-
-stages = [
-    ("Raw QA Pairs", "858 pairs", False),
-    ("Rule Filtering", "schema rules", True),
-    ("Ontology Align", "KG mapping", True),
-    ("SFT Dataset", "611 pairs", False),
-]
-
-fig, ax = plt.subplots(figsize=(7.16, 1.9))
-ax.set_xlim(0, 10)
-ax.set_ylim(0, 3)
-ax.axis("off")
-
-for i, (title, sub, hot) in enumerate(stages):
-    x = 0.25 + i * 2.55
-    ax.add_patch(FancyBboxPatch(
-        (x, 1.0), 1.9, 1.0, boxstyle="round,pad=0.06",
-        facecolor="#e9f3fa" if hot else "#f6f8fa",
-        edgecolor="#0072B2" if hot else "#d0d7de",
-        linewidth=1.5 if hot else 1.0))
-    ax.text(x + 0.95, 1.66, title, ha="center", fontsize=9.5)
-    ax.text(x + 0.95, 1.30, sub, ha="center", fontsize=7.5,
-            color="#57606a")
-    if i &lt; 3:
-        ax.annotate("", xy=(x + 2.52, 1.5), xytext=(x + 2.02, 1.5),
-                    arrowprops=dict(arrowstyle="-|&gt;",
-                                    color="#57606a", lw=1.2))
-
-fig.savefig("fig_pipeline.pdf")</code></pre>
-        </div>
-      </details>
-      </div>
-    </details>
-
-    <details id="c-02" class="fig-card reveal">
-      <summary><h3><span class="fnum">02</span>Transformer 堆叠架构图（结构框图）</h3><span class="chev" aria-hidden="true">›</span></summary>
-      <div class="card-body">
-
-      <p class="why">模型结构用纵向堆叠最直观，数据流自下而上。重复层收进虚线框加 ×N，左侧标注张量形状，结构与维度变化一图说完。</p>
-      <svg viewBox="0 0 632 300" role="img" aria-label="Transformer 堆叠架构图示例">
-        <!-- 输出 -->
-        <text x="316" y="14" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#57606a">Next-token Probabilities</text>
-        <line x1="316" y1="28" x2="316" y2="24" stroke="#57606a" stroke-width="1.2"/>
-        <polygon points="316,19 311,26 321,26" fill="#57606a"/>
-        <!-- LM Head -->
-        <rect x="216" y="30" width="200" height="32" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
-        <text x="316" y="49" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="#24292f">LM Head + Softmax</text>
-        <!-- 箭头 container -> LM -->
-        <line x1="316" y1="74" x2="316" y2="68" stroke="#57606a" stroke-width="1.2"/>
-        <polygon points="316,61 311,69 321,69" fill="#57606a"/>
-        <!-- 重复容器 -->
-        <rect x="206" y="76" width="220" height="108" rx="6" fill="none" stroke="#8b949e" stroke-width="1" stroke-dasharray="5 4"/>
-        <rect x="226" y="88" width="180" height="40" rx="6" fill="#e9f3fa" stroke="#0072B2" stroke-width="1.4"/>
-        <text x="316" y="111" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="#24292f">Feed-Forward Network</text>
-        <rect x="226" y="140" width="180" height="40" rx="6" fill="#e9f3fa" stroke="#0072B2" stroke-width="1.4"/>
-        <text x="316" y="163" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="#24292f">Multi-Head Attention</text>
-        <text x="440" y="134" font-family="Georgia, serif" font-size="13" font-style="italic" fill="#57606a">× N</text>
-        <!-- 箭头 embedding -> container -->
-        <line x1="316" y1="198" x2="316" y2="192" stroke="#57606a" stroke-width="1.2"/>
-        <polygon points="316,183 311,191 321,191" fill="#57606a"/>
-        <!-- Embedding -->
-        <rect x="216" y="200" width="200" height="32" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
-        <text x="316" y="219" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="#24292f">Token + Position Embedding</text>
-        <!-- 箭头 input -> embedding -->
-        <line x1="316" y1="256" x2="316" y2="240" stroke="#57606a" stroke-width="1.2"/>
-        <polygon points="316,233 311,241 321,241" fill="#57606a"/>
-        <!-- Input -->
-        <rect x="216" y="258" width="200" height="30" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
-        <text x="316" y="277" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="#24292f">Input Tokens</text>
-        <!-- 张量形状标注 -->
-        <g font-family="Georgia, serif" font-size="8.5" fill="#8b949e" text-anchor="end">
-          <text x="198" y="276">B × L</text>
-          <text x="198" y="219">B × L × d</text>
-          <text x="198" y="111">B × L × d</text>
-          <text x="198" y="49">B × L × |V|</text>
-        </g>
-      </svg>
-      <details class="code">
-        <summary>查看 matplotlib 代码</summary>
-        <div class="code-wrap">
-          <button class="copy-btn" type="button">复制</button>
-          <pre><code>import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch, Rectangle
-
-def block(ax, x, y, w, h, text, fc="#f6f8fa", ec="#d0d7de"):
-    ax.add_patch(FancyBboxPatch((x, y), w, h,
-                                boxstyle="round,pad=0.05",
-                                facecolor=fc, edgecolor=ec))
-    ax.text(x + w / 2, y + h / 2, text,
-            ha="center", va="center", fontsize=9.5)
-
-fig, ax = plt.subplots(figsize=(3.5, 4.6))
-ax.set_xlim(0, 6)
-ax.set_ylim(0, 9)
-ax.axis("off")
-
-block(ax, 1.8, 0.3, 2.4, 0.62, "Input Tokens")
-block(ax, 1.8, 1.5, 2.4, 0.62, "Token + Position Embedding")
-ax.add_patch(Rectangle((1.55, 2.75), 2.9, 3.2, fill=False,
-                       edgecolor="#8b949e", linestyle="--"))
-block(ax, 1.8, 3.15, 2.4, 0.8, "Multi-Head Attention",
-      fc="#e9f3fa", ec="#0072B2")
-block(ax, 1.8, 4.9, 2.4, 0.8, "Feed-Forward Network",
-      fc="#e9f3fa", ec="#0072B2")
-ax.text(4.65, 4.35, "× N", fontsize=12, style="italic")
-block(ax, 1.8, 6.6, 2.4, 0.62, "LM Head + Softmax")
-ax.text(3.0, 8.35, "Next-token Probabilities",
-        ha="center", fontsize=9.5, color="#57606a")
-
-for y0, y1 in [(0.92, 1.5), (2.12, 2.75), (3.95, 4.9), (5.95, 6.6), (7.22, 8.1)]:
-    ax.annotate("", xy=(3.0, y1), xytext=(3.0, y0),
-                arrowprops=dict(arrowstyle="-|&gt;",
-                                color="#57606a", lw=1.2))
-
-for y, s in [(0.61, "B × L"), (1.81, "B × L × d"),
-             (5.3, "B × L × d"), (6.91, "B × L × V")]:
-    ax.text(1.5, y, s, ha="right", va="center",
-            fontsize=7.5, color="#8b949e")
-
-fig.savefig("fig_arch.pdf")</code></pre>
-        </div>
-      </details>
-      </div>
-    </details>
-
-    <h3 class="sub-title" id="fig-pipeline-cases">论文原图与忠实重绘</h3>
-    <p class="group-note" id="fig-original-comparison">左图裁自论文 PDF，右图按原版式重建为可编辑 SVG。点击任一张图放大，拖动滑块对照文字、色块和连线。字体、图标与曲线位置可能有细微差异。</p>
-    <p class="paper-collection">
-      <a href="/downloads/figures-originals/paper-originals-comparison.zip" download>下载十篇原图与重绘包</a>
-      <a href="/img/figures/originals/comparison.html">只看十篇对照</a>
-      <a href="/img/figures/originals/manifest.json">来源与裁剪记录</a>
-      <a href="/pipeline/">更多论文原图</a>
-    </p>
-
-    <!-- BEGIN paper comparisons -->
-    <details id="c-p1" class="fig-card reveal" open>
-      <summary><h3><span class="fnum">P1</span>InstructGPT（NeurIPS 2022） · 三阶段训练</h3><span class="chev" aria-hidden="true">›</span></summary>
-      <div class="card-body">
-        <p class="why">跟着同一条月球登陆提示，先看人怎样写示范，再看人怎样给四个回答排序。第三栏换成新提示，展示奖励如何反馈给策略。</p>
-        <div class="paper-compare" data-title="InstructGPT · Figure 2">
-          <figure>
-            <figcaption>论文原图 <span>Figure 2 · PDF 第 3 页</span></figcaption>
-            <a href="/img/figures/originals/instructgpt.png" target="_blank" rel="noopener">
-              <img src="/img/figures/originals/instructgpt.png" alt="InstructGPT 论文原图 Figure 2" width="1668" height="988" loading="lazy">
-            </a>
-          </figure>
-          <figure>
-            <figcaption>忠实重绘 <span>可编辑 SVG</span></figcaption>
-            <a href="/img/figures/originals/instructgpt-redraw.svg?v=1f48df1e27" target="_blank" rel="noopener">
-              <img src="/img/figures/originals/instructgpt-redraw.svg?v=1f48df1e27" alt="InstructGPT 忠实重绘 · 三阶段训练" width="1668" height="988" loading="lazy">
-            </a>
-          </figure>
-        </div>
-        <p class="paper-provenance">
-          <a class="redraw-download" href="/img/figures/originals/instructgpt-redraw.svg?v=1f48df1e27" download="instructgpt-redraw.svg">下载重绘 SVG</a>
-          <a href="/img/figures/originals/instructgpt.png" download>原图 PNG</a>
-          <a href="/img/figures/originals/instructgpt.pdf" download>裁剪 PDF</a>
-          <a href="https://arxiv.org/pdf/2203.02155#page=3" target="_blank" rel="noopener">论文第 3 页</a>
-        </p>
-        <p class="paper-difference">第二栏的两行排序都是 D &gt; C &gt; A = B。沿蓝色箭头看，第一栏的示范用于微调 GPT-3，第二栏的排序用于训练奖励模型，第三栏的奖励回到 PPO 策略。</p>
-        <ol class="tips">
-          <li>按训练阶段分栏，每栏左边写动作，右边画参与者和产物。同一条提示在前两栏重复出现，读者可以直接比较两种标注任务。</li>
-          <li>把回答编号保留到排序结果里，A 与 B 并列的信息就不会在合并箭头时消失。</li>
-        </ol>
-      </div>
-    </details>
-
-    <details id="c-p2" class="fig-card reveal" open>
-      <summary><h3><span class="fnum">P2</span>BERT（NAACL 2019） · 预训练与微调</h3><span class="chev" aria-hidden="true">›</span></summary>
-      <div class="card-body">
-        <p class="why">左边展示预训练任务，右边叠放 MNLI、NER 和 SQuAD 三个微调任务。最前面的问答示例标出了答案的起点和终点。</p>
-        <div class="paper-compare" data-title="BERT · Figure 1">
-          <figure>
-            <figcaption>论文原图 <span>Figure 1 · PDF 第 3 页</span></figcaption>
-            <a href="/img/figures/originals/bert.png" target="_blank" rel="noopener">
-              <img src="/img/figures/originals/bert.png" alt="BERT 论文原图 Figure 1" width="1892" height="767" loading="lazy">
-            </a>
-          </figure>
-          <figure>
-            <figcaption>忠实重绘 <span>可编辑 SVG</span></figcaption>
-            <a href="/img/figures/originals/bert-redraw.svg?v=581762e411" target="_blank" rel="noopener">
-              <img src="/img/figures/originals/bert-redraw.svg?v=581762e411" alt="BERT 忠实重绘 · 预训练与微调" width="1892" height="767" loading="lazy">
-            </a>
-          </figure>
-        </div>
-        <p class="paper-provenance">
-          <a class="redraw-download" href="/img/figures/originals/bert-redraw.svg?v=581762e411" download="bert-redraw.svg">下载重绘 SVG</a>
-          <a href="/img/figures/originals/bert.png" download>原图 PNG</a>
-          <a href="/img/figures/originals/bert.pdf" download>裁剪 PDF</a>
-          <a href="https://aclanthology.org/N19-1423.pdf#page=3" target="_blank" rel="noopener">论文第 3 页</a>
-        </p>
-        <p class="paper-difference">三条灰色虚线分别指向三个下游模型。每个模型都从同一组预训练参数开始，微调时各自更新参数。</p>
-        <ol class="tips">
-          <li>从底部往上读，粉色词元、黄色嵌入和绿色输出保持逐列对应。两边的 [CLS] 与 [SEP] 是定位输入结构的锚点。</li>
-          <li>把左侧的 NSP、Mask LM 和右侧的 Start/End Span 放在模型外沿，能同时看出编码器结构的复用和输出任务的变化。</li>
-        </ol>
-      </div>
-    </details>
-
-    <details id="c-p3" class="fig-card reveal" open>
-      <summary><h3><span class="fnum">P3</span>Transformer（NeurIPS 2017） · 编码器与解码器</h3><span class="chev" aria-hidden="true">›</span></summary>
-      <div class="card-body">
-        <p class="why">从两列底部的嵌入和位置编码出发，沿残差线向上读。右侧解码器比左侧编码器多出一层交叉注意力。</p>
-        <div class="paper-compare" data-title="Transformer · Figure 1">
-          <figure>
-            <figcaption>论文原图 <span>Figure 1 · PDF 第 3 页</span></figcaption>
-            <a href="/img/figures/originals/transformer.png" target="_blank" rel="noopener">
-              <img src="/img/figures/originals/transformer.png" alt="Transformer 论文原图 Figure 1" width="972" height="1405" loading="lazy">
-            </a>
-          </figure>
-          <figure>
-            <figcaption>忠实重绘 <span>可编辑 SVG</span></figcaption>
-            <a href="/img/figures/originals/transformer-redraw.svg?v=a8a9a3bcb7" target="_blank" rel="noopener">
-              <img src="/img/figures/originals/transformer-redraw.svg?v=a8a9a3bcb7" alt="Transformer 忠实重绘 · 编码器与解码器" width="972" height="1405" loading="lazy">
-            </a>
-          </figure>
-        </div>
-        <p class="paper-provenance">
-          <a class="redraw-download" href="/img/figures/originals/transformer-redraw.svg?v=a8a9a3bcb7" download="transformer-redraw.svg">下载重绘 SVG</a>
-          <a href="/img/figures/originals/transformer.png" download>原图 PNG</a>
-          <a href="/img/figures/originals/transformer.pdf" download>裁剪 PDF</a>
-          <a href="https://arxiv.org/pdf/1706.03762#page=3" target="_blank" rel="noopener">论文第 3 页</a>
-          <a href="/img/figures/transformer-faithful/comparison.html">Transformer 专页</a>
-          <a href="/img/figures/transformer-faithful/transformer-faithful.pdf" download>重绘 PDF</a>
-          <a href="/img/figures/transformer-faithful/transformer-faithful.png" download>重绘 PNG</a>
-          <a href="/downloads/figures-originals/transformer-faithful.zip" download>完整源文件包</a>
-        </p>
-        <p class="paper-difference">交叉注意力下方有三个输入箭头。两个来自编码器输出，另一个由解码器下层转入，三者保持分开。</p>
-        <ol class="tips">
-          <li>沿方框外侧逐条追踪残差路径。左侧两条、右侧三条，各自回到一个 Add &amp; Norm。</li>
-          <li>两侧的 N× 表示整块重复。只画一层内部结构，就能给跨列的连线留出走线空间。</li>
-        </ol>
-      </div>
-    </details>
-
-    <details id="c-p4" class="fig-card reveal" open>
-      <summary><h3><span class="fnum">P4</span>CLIP（ICML 2021） · 对比训练与零样本预测</h3><span class="chev" aria-hidden="true">›</span></summary>
-      <div class="card-body">
-        <p class="why">左侧把一批图像和文本两两配对。右上把类别名写进提示模板，右下用一张新图寻找最匹配的类别。</p>
-        <div class="paper-compare" data-title="CLIP · Figure 1">
-          <figure>
-            <figcaption>论文原图 <span>Figure 1 · PDF 第 2 页</span></figcaption>
-            <a href="/img/figures/originals/clip.png" target="_blank" rel="noopener">
-              <img src="/img/figures/originals/clip.png" alt="CLIP 论文原图 Figure 1" width="2051" height="755" loading="lazy">
-            </a>
-          </figure>
-          <figure>
-            <figcaption>忠实重绘 <span>可编辑 SVG</span></figcaption>
-            <a href="/img/figures/originals/clip-redraw.svg?v=a9d818bba2" target="_blank" rel="noopener">
-              <img src="/img/figures/originals/clip-redraw.svg?v=a9d818bba2" alt="CLIP 忠实重绘 · 对比训练与零样本预测" width="2051" height="755" loading="lazy">
-            </a>
-          </figure>
-        </div>
-        <p class="paper-provenance">
-          <a class="redraw-download" href="/img/figures/originals/clip-redraw.svg?v=a9d818bba2" download="clip-redraw.svg">下载重绘 SVG</a>
-          <a href="/img/figures/originals/clip.png" download>原图 PNG</a>
-          <a href="/img/figures/originals/clip.pdf" download>裁剪 PDF</a>
-          <a href="https://proceedings.mlr.press/v139/radford21a/radford21a.pdf#page=2" target="_blank" rel="noopener">论文第 2 页</a>
-        </p>
-        <p class="paper-difference">训练矩阵沿对角线标出配对项。右侧的一行相似度只标出第三列，沿这一列向上找到文本向量，向下读到 “A photo of a dog.”。</p>
-        <ol class="tips">
-          <li>文本编码器和文本向量共用紫色，图像分支共用绿色。训练和预测区沿用相同的颜色与行列方向。</li>
-          <li>在左侧用省略号表示批次可扩展，右侧只保留一个测试样本。矩阵的高度随输入数量改变。</li>
-        </ol>
-      </div>
-    </details>
-
-    <details id="c-p5" class="fig-card reveal" open>
-      <summary><h3><span class="fnum">P5</span>DDPM（NeurIPS 2020） · 生成与加噪的方向</h3><span class="chev" aria-hidden="true">›</span></summary>
-      <div class="card-body">
-        <p class="why">先定位两个端点。左端是噪声状态 x<sub>T</sub>，右端是图像 x₀。沿上方实线向右读生成过程，沿虚线向左读加噪过程。</p>
-        <div class="paper-compare" data-title="DDPM · Figure 2">
-          <figure>
-            <figcaption>论文原图 <span>Figure 2 · PDF 第 2 页</span></figcaption>
-            <a href="/img/figures/originals/ddpm.png" target="_blank" rel="noopener">
-              <img src="/img/figures/originals/ddpm.png" alt="DDPM 论文原图 Figure 2" width="1238" height="226" loading="lazy">
-            </a>
-          </figure>
-          <figure>
-            <figcaption>忠实重绘 <span>可编辑 SVG</span></figcaption>
-            <a href="/img/figures/originals/ddpm-redraw.svg?v=0680f456ed" target="_blank" rel="noopener">
-              <img src="/img/figures/originals/ddpm-redraw.svg?v=0680f456ed" alt="DDPM 忠实重绘 · 生成与加噪的方向" width="1238" height="226" loading="lazy">
-            </a>
-          </figure>
-        </div>
-        <p class="paper-provenance">
-          <a class="redraw-download" href="/img/figures/originals/ddpm-redraw.svg?v=0680f456ed" download="ddpm-redraw.svg">下载重绘 SVG</a>
-          <a href="/img/figures/originals/ddpm.png" download>原图 PNG</a>
-          <a href="/img/figures/originals/ddpm.pdf" download>裁剪 PDF</a>
-          <a href="https://arxiv.org/pdf/2006.11239#page=2" target="_blank" rel="noopener">论文第 2 页</a>
-        </p>
-        <p class="paper-difference">中间的实线从 x<sub>t</sub> 指向 x<sub>t−1</sub>，对应 p<sub>θ</sub>。下方虚线从 x<sub>t−1</sub> 返回 x<sub>t</sub>，对应 q。两个条件分布的条件项正好交换。</p>
-        <ol class="tips">
-          <li>把条件分布写在对应的箭头旁边，读者可以用竖线右侧的条件项核对箭头起点。</li>
-          <li>只在中间展开一对相邻状态，用省略号压缩其余时间步。三个样例小图沿用原论文的画面。</li>
-        </ol>
-      </div>
-    </details>
-
-    <details id="c-p6" class="fig-card reveal" open>
-      <summary><h3><span class="fnum">P6</span>ViT（ICLR 2021） · 图像分块与编码器</h3><span class="chev" aria-hidden="true">›</span></summary>
-      <div class="card-body">
-        <p class="why">从左下角的 3 × 3 图块开始，沿九个图块的投影向上读。带星号的分类标记占据额外的位置 0，经过编码器后连接分类头。</p>
-        <div class="paper-compare" data-title="Vision Transformer · Figure 1">
-          <figure>
-            <figcaption>论文原图 <span>Figure 1 · PDF 第 3 页</span></figcaption>
-            <a href="/img/figures/originals/vit.png" target="_blank" rel="noopener">
-              <img src="/img/figures/originals/vit.png" alt="Vision Transformer 论文原图 Figure 1" width="1459" height="755" loading="lazy">
-            </a>
-          </figure>
-          <figure>
-            <figcaption>忠实重绘 <span>可编辑 SVG</span></figcaption>
-            <a href="/img/figures/originals/vit-redraw.svg?v=cafac3f57f" target="_blank" rel="noopener">
-              <img src="/img/figures/originals/vit-redraw.svg?v=cafac3f57f" alt="Vision Transformer 忠实重绘 · 图像分块与编码器" width="1459" height="755" loading="lazy">
-            </a>
-          </figure>
-        </div>
-        <p class="paper-provenance">
-          <a class="redraw-download" href="/img/figures/originals/vit-redraw.svg?v=cafac3f57f" download="vit-redraw.svg">下载重绘 SVG</a>
-          <a href="/img/figures/originals/vit.png" download>原图 PNG</a>
-          <a href="/img/figures/originals/vit.pdf" download>裁剪 PDF</a>
-          <a href="https://arxiv.org/pdf/2010.11929#page=3" target="_blank" rel="noopener">论文第 3 页</a>
-        </p>
-        <p class="paper-difference">左侧九个图块对应位置 1 至 9。右侧虚线外展开了一个编码器层，注意力和 MLP 前面各有一次归一化，旁边各有一条残差路径。</p>
-        <ol class="tips">
-          <li>保留二维网格和一维序列里的同一批图块，屋顶、天空和庭院的位置就能帮助读者追踪展开顺序。</li>
-          <li>先用一个长框概括编码器，再在右侧画出重复 L 次的结构。分类头留在总览中，层内运算集中在展开图里。</li>
-        </ol>
-      </div>
-    </details>
-
-    <details id="c-p7" class="fig-card reveal" open>
-      <summary><h3><span class="fnum">P7</span>GPT-3（NeurIPS 2020） · SuperGLUE 双面板</h3><span class="chev" aria-hidden="true">›</span></summary>
-      <div class="card-body">
-        <p class="why">左图比较不同参数量下的零样本、单样本和少样本表现。右图固定 175B 模型，只改变上下文中的示例数 K。</p>
-        <div class="paper-compare" data-title="GPT-3 · Figure 3.8">
-          <figure>
-            <figcaption>论文原图 <span>Figure 3.8 · PDF 第 20 页</span></figcaption>
-            <a href="/img/figures/originals/gpt3.png" target="_blank" rel="noopener">
-              <img src="/img/figures/originals/gpt3.png" alt="GPT-3 论文原图 Figure 3.8" width="1968" height="939" loading="lazy">
-            </a>
-          </figure>
-          <figure>
-            <figcaption>忠实重绘 <span>可编辑 SVG</span></figcaption>
-            <a href="/img/figures/originals/gpt3-redraw.svg?v=d5db91e7dd" target="_blank" rel="noopener">
-              <img src="/img/figures/originals/gpt3-redraw.svg?v=d5db91e7dd" alt="GPT-3 忠实重绘 · SuperGLUE 双面板" width="1968" height="939" loading="lazy">
-            </a>
-          </figure>
-        </div>
-        <p class="paper-provenance">
-          <a class="redraw-download" href="/img/figures/originals/gpt3-redraw.svg?v=d5db91e7dd" download="gpt3-redraw.svg">下载重绘 SVG</a>
-          <a href="/img/figures/originals/gpt3.png" download>原图 PNG</a>
-          <a href="/img/figures/originals/gpt3.pdf" download>裁剪 PDF</a>
-          <a href="https://arxiv.org/pdf/2005.14165#page=20" target="_blank" rel="noopener">论文第 20 页</a>
-        </p>
-        <p class="paper-difference">两图共用 SuperGLUE 分数刻度。折线和圆点按原图位置描绘，有读图误差。论文图注还提醒，GPT-3 使用开发集，不能据此与虚线基准直接排名。</p>
-        <ol class="tips">
-          <li>左图的横轴是以十亿计的参数量，右图的横轴是 K。对照左图橙线的最后一点和右图 K = 32 的点，可以定位两幅图共有的条件。</li>
-          <li>保留左图橙线在 2.6B 到 6.7B 之间的小幅回落，也保留右图靠近原点的密集刻度。引用精确数值需回查论文数据。</li>
-        </ol>
-      </div>
-    </details>
-
-    <details id="c-p8" class="fig-card reveal" open>
-      <summary><h3><span class="fnum">P8</span>DPO（NeurIPS 2023） · 两条偏好学习路径</h3><span class="chev" aria-hidden="true">›</span></summary>
-      <div class="card-body">
-        <p class="why">左右两栏都从同一对偏好回答出发。左侧 RLHF 在奖励模型与语言模型策略之间往返，右侧 DPO 从偏好数据直接训练最终模型。</p>
-        <div class="paper-compare" data-title="DPO · Figure 1">
-          <figure>
-            <figcaption>论文原图 <span>Figure 1 · PDF 第 2 页</span></figcaption>
-            <a href="/img/figures/originals/dpo.png" target="_blank" rel="noopener">
-              <img src="/img/figures/originals/dpo.png" alt="DPO 论文原图 Figure 1" width="1672" height="355" loading="lazy">
-            </a>
-          </figure>
-          <figure>
-            <figcaption>忠实重绘 <span>可编辑 SVG</span></figcaption>
-            <a href="/img/figures/originals/dpo-redraw.svg?v=3dd7d0a2c7" target="_blank" rel="noopener">
-              <img src="/img/figures/originals/dpo-redraw.svg?v=3dd7d0a2c7" alt="DPO 忠实重绘 · 两条偏好学习路径" width="1672" height="355" loading="lazy">
-            </a>
-          </figure>
-        </div>
-        <p class="paper-provenance">
-          <a class="redraw-download" href="/img/figures/originals/dpo-redraw.svg?v=3dd7d0a2c7" download="dpo-redraw.svg">下载重绘 SVG</a>
-          <a href="/img/figures/originals/dpo.png" download>原图 PNG</a>
-          <a href="/img/figures/originals/dpo.pdf" download>裁剪 PDF</a>
-          <a href="https://arxiv.org/pdf/2305.18290#page=2" target="_blank" rel="noopener">论文第 2 页</a>
-        </p>
-        <p class="paper-difference">左侧上弧表示奖励标注，下弧表示采样回答。沿两条弧线读完一圈，再看右侧保留下来的单向训练路径。</p>
-        <ol class="tips">
-          <li>把同一条爵士乐提示、奖杯和回答对放在两栏起点，读者可以在相同输入下比较后续步骤。</li>
-          <li>左侧给两个模型和反馈回路留出更宽的空间。右侧更短的路径呈现训练环节的差别，图中没有训练耗时数据。</li>
-        </ol>
-      </div>
-    </details>
-
-    <details id="c-p9" class="fig-card reveal" open>
-      <summary><h3><span class="fnum">P9</span>Switch Transformer（JMLR 2022） · 逐词元路由</h3><span class="chev" aria-hidden="true">›</span></summary>
-      <div class="card-body">
-        <p class="why">左侧标出 Switching FFN Layer 在编码器中的位置。右侧沿 More 和 Parameters 两个词元向上读，观察它们怎样选择不同的专家。</p>
-        <div class="paper-compare" data-title="Switch Transformer · Figure 2">
-          <figure>
-            <figcaption>论文原图 <span>Figure 2 · PDF 第 4 页</span></figcaption>
-            <a href="/img/figures/originals/switch.png" target="_blank" rel="noopener">
-              <img src="/img/figures/originals/switch.png" alt="Switch Transformer 论文原图 Figure 2" width="1805" height="880" loading="lazy">
-            </a>
-          </figure>
-          <figure>
-            <figcaption>忠实重绘 <span>可编辑 SVG</span></figcaption>
-            <a href="/img/figures/originals/switch-redraw.svg?v=b69d7355c0" target="_blank" rel="noopener">
-              <img src="/img/figures/originals/switch-redraw.svg?v=b69d7355c0" alt="Switch Transformer 忠实重绘 · 逐词元路由" width="1805" height="880" loading="lazy">
-            </a>
-          </figure>
-        </div>
-        <p class="paper-provenance">
-          <a class="redraw-download" href="/img/figures/originals/switch-redraw.svg?v=b69d7355c0" download="switch-redraw.svg">下载重绘 SVG</a>
-          <a href="/img/figures/originals/switch.png" download>原图 PNG</a>
-          <a href="/img/figures/originals/switch.pdf" download>裁剪 PDF</a>
-          <a href="https://www.jmlr.org/papers/volume23/21-0998/21-0998.pdf#page=4" target="_blank" rel="noopener">论文第 4 页</a>
-        </p>
-        <p class="paper-difference">More 走 FFN 2，门控权重为 0.65。Parameters 走 FFN 1，权重为 0.8。两条虚线分别把选中专家的权重送到乘法节点。</p>
-        <ol class="tips">
-          <li>每个词元旁边都画出四个候选专家。加粗的边框和标签指明选中的专家，蓝色柱高表示路由器给出的分布。</li>
-          <li>左侧的斜虚线指示放大区域，右侧的弯虚线传递门控权重。对照落点，可以区分这两种虚线。</li>
-        </ol>
-      </div>
-    </details>
-
-    <details id="c-p10" class="fig-card reveal" open>
-      <summary><h3><span class="fnum">P10</span>Chain-of-Thought（NeurIPS 2022） · 示例与回答对照</h3><span class="chev" aria-hidden="true">›</span></summary>
-      <div class="card-body">
-        <p class="why">两栏都先给出网球示例，再问食堂还剩多少苹果。右栏在示例答案中加入了计算步骤。</p>
-        <div class="paper-compare" data-title="Chain-of-Thought · Figure 1">
-          <figure>
-            <figcaption>论文原图 <span>Figure 1 · PDF 第 1 页</span></figcaption>
-            <a href="/img/figures/originals/cot.png" target="_blank" rel="noopener">
-              <img src="/img/figures/originals/cot.png" alt="Chain-of-Thought 论文原图 Figure 1" width="1609" height="800" loading="lazy">
-            </a>
-          </figure>
-          <figure>
-            <figcaption>忠实重绘 <span>可编辑 SVG</span></figcaption>
-            <a href="/img/figures/originals/cot-redraw.svg?v=3a078c96fb" target="_blank" rel="noopener">
-              <img src="/img/figures/originals/cot-redraw.svg?v=3a078c96fb" alt="Chain-of-Thought 忠实重绘 · 示例与回答对照" width="1609" height="800" loading="lazy">
-            </a>
-          </figure>
-        </div>
-        <p class="paper-provenance">
-          <a class="redraw-download" href="/img/figures/originals/cot-redraw.svg?v=3a078c96fb" download="cot-redraw.svg">下载重绘 SVG</a>
-          <a href="/img/figures/originals/cot.png" download>原图 PNG</a>
-          <a href="/img/figures/originals/cot.pdf" download>裁剪 PDF</a>
-          <a href="https://arxiv.org/pdf/2201.11903#page=1" target="_blank" rel="noopener">论文第 1 页</a>
-        </p>
-        <p class="paper-difference">左栏模型输出 27，原图用红叉标错。右栏先算 23 − 20 = 3，再算 3 + 6 = 9，最后用绿勾标出正确答案。</p>
-        <ol class="tips">
-          <li>蓝色底纹标记提示示例里的中间步骤，绿色底纹标记模型输出中的中间步骤。网球题的答案 11 在两栏保持一致。</li>
-          <li>把相同问题和不同回答放在对应位置，读者能逐行复核这道题。整体效果仍需查看论文中的评测结果。</li>
-        </ol>
-      </div>
-    </details>
-    <!-- END paper comparisons -->
-
-    <h3 class="group-title" id="fig-results"><span class="gletter">B</span>实验结果（Experiments）</h3>
-    <p class="group-note">主实验章节的对比图，回答「我的方法比基线好多少」。</p>
-
-    <details id="c-03" class="fig-card reveal" data-page-node-id="yoGgMPgsde6yPvQblQp12E">
-      <summary><h3 data-page-node-id="sDBW0YBMnK7AEO4chl3L31"><span class="fnum" data-page-node-id="vON68TQVjzt6d4voOF65pu">03</span>训练曲线对比（折线图）</h3><span class="chev" aria-hidden="true">›</span></summary>
-      <div class="card-body">
-
-      <p class="why">示意数据。三条曲线从同一起点出发，右端直接标出方法和末轮数值。蓝色带固定为 ±1.2 个百分点，仅示意范围，不能用来判断统计显著性。</p>
-      <a href="/img/figures/training-curves.png" target="_blank" rel="noopener"><img class="advanced-preview" src="/img/figures/training-curves.svg" alt="训练曲线" loading="lazy"></a>
-      <p class="paper-provenance">下载训练曲线 · <a href="/img/figures/training-curves.png" download>PNG（300 DPI）</a> · <a href="/img/figures/training-curves.svg" download>SVG</a> · <a href="/img/figures/training-curves.pdf" download>PDF</a></p>
-      <details class="code" data-page-node-id="oBSMhNQKw8JzXJggDZcz13">
-        <summary data-page-node-id="fbdjAmy0ZpZqeUrEByxtYc">查看 matplotlib 代码</summary>
-        <div class="code-wrap" data-page-node-id="S1GBCBnGiDishh5igGVWRR">
-          <button class="copy-btn" type="button" data-page-node-id="xt4NGd8QeAtrHyBPlYnB9g">复制</button>
-          <pre data-page-node-id="bd6XUeLT7D5EXH9uZBlGXy"><code data-page-node-id="eCxqB7GgPx1FRGhtCMTMCX">import numpy as np
-import matplotlib.pyplot as plt
-
-epochs = np.arange(0, 51)
-okc = 34.4 - (34.4 - 15.6) * (1 - np.exp(-epochs / 8))
-qa = 34.4 - 6.4 * (1 - np.exp(-epochs / 20))
-base = np.full_like(epochs, 34.4, dtype=float)
-
-plt.rcParams.update({
-    "font.family": ["Lato", "DejaVu Sans"], "font.size": 12,
-    "text.color": "#182D42", "axes.labelcolor": "#182D42",
-    "xtick.color": "#455D70", "ytick.color": "#455D70",
-    "axes.spines.top": False, "axes.spines.right": False,
-    "axes.spines.left": False, "axes.spines.bottom": False,
-    "xtick.major.size": 0, "ytick.major.size": 0,
-    "axes.axisbelow": True, "pdf.fonttype": 42,
-})
-blue, orange, slate = "#115B9F", "#C55319", "#53687B"
-
-fig, ax = plt.subplots(figsize=(8, 4), layout="constrained")
-ax.fill_between(epochs, okc-1.2, okc+1.2, color=blue, alpha=.13, lw=0)
-for name, values, color, line in [
-    ("Base", base, slate, ":"),
-    ("QA-SFT", qa, orange, "--"),
-    ("OKC-SFT", okc, blue, "-"),
-]:
-    ax.plot(epochs, values, color=color, ls=line, lw=2.2)
-    ax.plot(epochs[-1], values[-1], "o", color=color, ms=6)
-    ax.annotate(f"{name}   {values[-1]:.1f}%", (epochs[-1], values[-1]),
-                xytext=(9, 0), textcoords="offset points",
-                va="center", color=color, weight="bold")
-ax.set(xlim=(0, 69), ylim=(10, 37), xlabel="Training epoch",
-       ylabel="Hallucination rate (%)", xticks=range(0, 51, 10))
-ax.grid(axis="y", color="#DFE7ED")
-
-for ext in ("png", "svg", "pdf"):
-    fig.savefig(f"training-curves.{ext}", dpi=300)
-plt.close(fig)</code></pre>
-        </div>
-      </details>
-      </div>
-    </details>
-
-    <details id="c-04" class="fig-card reveal" data-page-node-id="uZXX9HqjQPyDFJGXTw4yCr">
-      <summary><h3 data-page-node-id="YcAmpTZcbbndVhMfvOvusu"><span class="fnum" data-page-node-id="RwU7JQoHncvslaX2Uad2AN">04</span>分组柱状图（柱状图）</h3><span class="chev" aria-hidden="true">›</span></summary>
-      <div class="card-body">
-
-      <p class="why" data-page-node-id="xL0wG5K8QX2YqQMYrpfrlF">离散指标对比的首选。柱顶直接标数值，读者不用回头对着 y 轴估读；组内顺序在全篇论文中保持一致。</p>
-      <svg viewBox="0 0 632 252" role="img" aria-label="分组柱状图示例" data-page-node-id="3vVv25NGcuHuK5MFJGn35E">
-        <g stroke="#e5e9ee" stroke-width="1" data-page-node-id="0MpaCydaD4qDFCKoot4Wzk">
-          <line x1="58" y1="161" x2="606" y2="161" data-page-node-id="UMxXSfU3hnyof0bXucTECY"/>
-          <line x1="58" y1="116" x2="606" y2="116" data-page-node-id="5WOpV1vNMBAuPp7rtSxy1X"/>
-          <line x1="58" y1="71" x2="606" y2="71" data-page-node-id="d8E3E8b5GV2MZTlwNAZz0o"/>
-          <line x1="58" y1="26" x2="606" y2="26" data-page-node-id="XBcxTiNmujkO9ZotFOF9H2"/>
-        </g>
-        <!-- 组 1: 准确率 -->
-        <rect x="83.5" y="40.4" width="26" height="165.6" fill="#0072B2" data-page-node-id="5RmCeiHw1Sm2kJ0hX4GNCI"/>
-        <rect x="113.5" y="53" width="26" height="153" fill="#E69F00" data-page-node-id="x2dFMvH0kANyzV3hLLGIGz"/>
-        <rect x="143.5" y="78.2" width="26" height="127.8" fill="#BBBBBB" data-page-node-id="ilbOi1P8Azz48HdVc30Y1R"/>
-        <!-- 组 2: 覆盖率 -->
-        <rect x="220.5" y="72.8" width="26" height="133.2" fill="#0072B2" data-page-node-id="4zmA3u0AOI0iOQt5i0klec"/>
-        <rect x="250.5" y="83.6" width="26" height="122.4" fill="#E69F00" data-page-node-id="5bAnCOL05e8P9gAtvmjPQ7"/>
-        <rect x="280.5" y="112.4" width="26" height="93.6" fill="#BBBBBB" data-page-node-id="0jxrwBWBM6LlnM3HZSv79c"/>
-        <!-- 组 3: 完整率 -->
-        <rect x="357.5" y="26.4" width="26" height="179.6" fill="#0072B2" data-page-node-id="KQs0XMZtKG9FUS24DGX0zG"/>
-        <rect x="387.5" y="31.4" width="26" height="174.6" fill="#E69F00" data-page-node-id="3rYHqwzHkUr13TJqDfAnkN"/>
-        <rect x="417.5" y="44" width="26" height="162" fill="#BBBBBB" data-page-node-id="Q4iZZkHvwAx6OjEuulD2up"/>
-        <!-- 组 4: 可执行率 -->
-        <rect x="494.5" y="29.6" width="26" height="176.4" fill="#0072B2" data-page-node-id="lDIwAtIiNOFToSNSaSzbfY"/>
-        <rect x="524.5" y="44" width="26" height="162" fill="#E69F00" data-page-node-id="7Ybs6Svk45mtjuMYPGoZbm"/>
-        <rect x="554.5" y="90.8" width="26" height="115.2" fill="#BBBBBB" data-page-node-id="9tYCrTVp9WXJM30VX7FN54"/>
-        <!-- 数值标注 -->
-        <g font-family="Georgia, serif" font-size="8.5" fill="#24292f" text-anchor="middle" data-page-node-id="tdrdlyWslOI5nYyMgd7DdU">
-          <text x="96.5" y="36" data-page-node-id="DIqZj76y8Y4DRSu8CMtUuR">92</text><text x="126.5" y="48.6" data-page-node-id="SVA8Vs6QV9zymGYpcxQ5LC">85</text><text x="156.5" y="73.8" data-page-node-id="ZAPjEfXOKLU87Cq4bFURFW">71</text>
-          <text x="233.5" y="68.4" data-page-node-id="td4HGMXlaQjC9y0rlKVIS6">74</text><text x="263.5" y="79.2" data-page-node-id="bOc8ip7lO1cVDt9PP9WW9Y">68</text><text x="293.5" y="108" data-page-node-id="4PEb837KG9AvGnmsHU7Sh9">52</text>
-          <text x="370.5" y="22" data-page-node-id="ZwZroDBZZjCPmSx1KIR6RJ">99.8</text><text x="400.5" y="27" data-page-node-id="EpSKqfUeIHupY5QcodZK9q">97</text><text x="430.5" y="39.6" data-page-node-id="CzW9wsSdyl7lak17eEILvY">90</text>
-          <text x="507.5" y="25.2" data-page-node-id="AFgSeygxEAYNrfAa47rdmf">98</text><text x="537.5" y="39.6" data-page-node-id="ZUkI3FCBrf86qILRAPnw0d">90</text><text x="567.5" y="86.4" data-page-node-id="L0hmF6PW8yXHc8tpol6tCo">64</text>
-        </g>
-        <g stroke="#24292f" stroke-width="1.1" data-page-node-id="7NLdoE2w92mBTnHnNHuCMz">
-          <line x1="58" y1="206" x2="606" y2="206" data-page-node-id="x65xtG3O74EM7Pylj4HJmc"/>
-        </g>
-        <g font-family="Georgia, serif" font-size="10" fill="#57606a" text-anchor="middle" data-page-node-id="nFl5xLCwUoofykceIAlhXF">
-          <text x="126.5" y="222" data-page-node-id="ojxuvNGMISeGGEECkINDJ2">Accuracy</text>
-          <text x="263.5" y="222" data-page-node-id="MamqrxJzblCS2x6gltASCc">Coverage</text>
-          <text x="400.5" y="222" data-page-node-id="zJI29PS5m0kXC7JpkeZCiJ">Integrity</text>
-          <text x="537.5" y="222" data-page-node-id="D4O90NUsqZkfIEnPa4NNuQ">Executability</text>
-          <text x="50" y="165" text-anchor="end" data-page-node-id="XmpYPSVKrsEWZ4iCoHFOWz">25</text>
-          <text x="50" y="120" text-anchor="end" data-page-node-id="HgfpfA3bbfyFNVXQ0aCPF5">50</text>
-          <text x="50" y="75" text-anchor="end" data-page-node-id="E9UAtEYG8q7oqHwRE0B6gy">75</text>
-          <text x="50" y="30" text-anchor="end" data-page-node-id="qtbBFmiEQKMEi3JE8z8TZz">100</text>
-        </g>
-        <text x="16" y="116" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#24292f" transform="rotate(-90 16 116)" data-page-node-id="rJt1zvpWQJtvE3WHj3Wpmz">Score (%)</text>
-        <g font-family="Georgia, serif" font-size="10.5" fill="#24292f" data-page-node-id="4W125UlOu3BbXDdw3ulg38">
-          <rect x="70" y="8" width="10" height="10" fill="#0072B2" data-page-node-id="kDwlfkqpR9FFhW707eHZxT"/>
-          <text x="85" y="17" data-page-node-id="Kd7Q06JEPT7UkgrtKMBXS8">OKC-SFT</text>
-          <rect x="150" y="8" width="10" height="10" fill="#E69F00" data-page-node-id="YMrOwYZbf8DG8zVi2QnYdS"/>
-          <text x="165" y="17" data-page-node-id="CLvzLLH3M78qoD2hJmVfKl">QA-SFT</text>
-          <rect x="224" y="8" width="10" height="10" fill="#BBBBBB" data-page-node-id="0kH3uFec2CFonEbOGwKOHq"/>
-          <text x="239" y="17" data-page-node-id="cVJnBSGiniWvF3IlbP3AMr">Base</text>
-        </g>
-      </svg>
-      <details class="code" data-page-node-id="KqAUOEdDma1PoaqMaRp3CH">
-        <summary data-page-node-id="8DBscwEKGNpuzwDHfzsaUQ">查看 matplotlib 代码</summary>
-        <div class="code-wrap" data-page-node-id="rVlmekwCuMqfpIdUzxgz4b">
-          <button class="copy-btn" type="button" data-page-node-id="6wsAPrzf4R7AP8rbcuXe6u">复制</button>
-          <pre data-page-node-id="QZyL7mmLAiFtefpAoeb801"><code data-page-node-id="p7dS8ASEAqMl1dKqD28CcE">import numpy as np
-import matplotlib.pyplot as plt
-
-metrics = ["Accuracy", "Coverage", "Integrity", "Executability"]
-scores = {
-    "OKC-SFT": [92, 74, 99.8, 98],
-    "QA-SFT":  [85, 68, 97, 90],
-    "Base":    [71, 52, 90, 64],
-}
-colors = ["#0072B2", "#E69F00", "#BBBBBB"]
-
-x = np.arange(len(metrics))
-width = 0.26
-fig, ax = plt.subplots(figsize=(3.5, 2.6))
-for i, (name, vals) in enumerate(scores.items()):
-    bars = ax.bar(x + (i - 1) * width, vals, width,
-                  label=name, color=colors[i])
-    ax.bar_label(bars, fmt="%.4g", padding=2, fontsize=7)
-
-ax.set_ylabel("Score (%)")
-ax.set_xticks(x, metrics)
-ax.set_ylim(0, 112)
-ax.spines[["top", "right"]].set_visible(False)
-ax.grid(axis="y", lw=0.6, color="#e5e9ee")
-ax.set_axisbelow(True)
-ax.legend(loc="upper right", ncols=3, columnspacing=0.9)
-fig.savefig("fig2_bar.pdf")</code></pre>
-        </div>
-      </details>
-      </div>
-    </details>
-
-    <details id="c-05" class="fig-card reveal" data-page-node-id="7OxFuAluJq6wTCU0oelTXL">
-      <summary><h3 data-page-node-id="5qKHdksAbO6baNCz04djgE"><span class="fnum" data-page-node-id="CUvTmcJq4r6CW88uEnvzBq">05</span>雷达图（多维能力对比）</h3><span class="chev" aria-hidden="true">›</span></summary>
-      <div class="card-body">
-
-      <p class="why" data-page-node-id="u2CCRPUqIgmhKY9NHUfmkf">两个对象五维以内时清晰好用。维度超过六个或对象超过三个就该换柱状图，面积重叠会失去可读性。</p>
-      <svg viewBox="0 0 632 300" role="img" aria-label="雷达图示例" data-page-node-id="ZCT70OKdj5SUK4wcef5NXn">
-        <!-- 网格环 -->
-        <g fill="none" stroke="#e5e9ee" stroke-width="1" data-page-node-id="L4njm4Fxl8jicBzgNAvu4J">
-          <polygon points="316,125 339.8,142.3 330.7,170.2 301.3,170.2 292.2,142.3" data-page-node-id="Gt6tnOPuulP2RxFIjb4Brs"/>
-          <polygon points="316,100 363.6,134.5 345.4,190.5 286.6,190.5 268.4,134.5" data-page-node-id="R76AvXQH7pE6uN9rLxLs1K"/>
-          <polygon points="316,75 387.3,126.8 360.1,210.7 271.9,210.7 244.7,126.8" data-page-node-id="WKoYuW0uK5VAHM5Lci1WHE"/>
-          <polygon points="316,50 411.1,119.1 374.8,230.9 257.2,230.9 220.9,119.1" data-page-node-id="hoKkQwBD9DPqGmJi2PYybV"/>
-        </g>
-        <!-- 轴线 -->
-        <g stroke="#e5e9ee" stroke-width="1" data-page-node-id="ZaagZSjMSJPoCCEHlOEvAG">
-          <line x1="316" y1="150" x2="316" y2="50" data-page-node-id="kgDFpfdD7lBgyjItTR7ZBV"/>
-          <line x1="316" y1="150" x2="411.1" y2="119.1" data-page-node-id="qWBpATuv7zaQVZ2Qo3FS67"/>
-          <line x1="316" y1="150" x2="374.8" y2="230.9" data-page-node-id="SfCzbuutg3J4SxOHNgdODA"/>
-          <line x1="316" y1="150" x2="257.2" y2="230.9" data-page-node-id="lSHvcUXrdWtKy46wmbkYVj"/>
-          <line x1="316" y1="150" x2="220.9" y2="119.1" data-page-node-id="Q6GZDtxNPXfW1wXflq9bGw"/>
-        </g>
-        <!-- 模型 B -->
-        <polygon points="316,80 396.8,123.7 351.3,198.5 269,214.7 263.7,133"
-                 fill="#E69F00" fill-opacity="0.15" stroke="#E69F00" stroke-width="1.8" data-page-node-id="N2mpE8C2nf8mNBLzN6Huiv"/>
-        <!-- 模型 A -->
-        <polygon points="316,60 373.1,131.5 366,218.8 286.6,190.5 249.4,128.4"
-                 fill="#0072B2" fill-opacity="0.18" stroke="#0072B2" stroke-width="2" data-page-node-id="ZMyPf0n0mxthEAzHPHvGVR"/>
-        <!-- 轴标签 -->
-        <g font-family="Georgia, serif" font-size="10.5" fill="#24292f" data-page-node-id="KVTwT1dEmEbmx02APNHEtY">
-          <text x="316" y="40" text-anchor="middle" data-page-node-id="APtMrtPs7nHBznwLOnVwfx">Capability</text>
-          <text x="420" y="116" text-anchor="start" data-page-node-id="IFUYxb6dBwgxGzN9Yw1S3X">Preference</text>
-          <text x="382" y="248" text-anchor="middle" data-page-node-id="odSsFjrg5sHDZnJqarOzBe">Context</text>
-          <text x="250" y="248" text-anchor="middle" data-page-node-id="TmbHypAkvJZLFevmXR0CvQ">Cost Eff.</text>
-          <text x="212" y="116" text-anchor="end" data-page-node-id="sDF3ZfkRh0hGP8GBkb2cxn">Speed</text>
-        </g>
-        <!-- 图例 -->
-        <g font-family="Georgia, serif" font-size="10.5" fill="#24292f" data-page-node-id="oZz1gjU7LZkHE7uFnZr8Et">
-          <rect x="532" y="36" width="10" height="10" fill="#0072B2" fill-opacity="0.5" stroke="#0072B2" data-page-node-id="FEoxsqmxicTwoFA7IkyWao"/>
-          <text x="548" y="45" data-page-node-id="GbS5uAqQO0pgTbuY1BI0hJ">Model A</text>
-          <rect x="532" y="54" width="10" height="10" fill="#E69F00" fill-opacity="0.5" stroke="#E69F00" data-page-node-id="hbRF6x3WwTG4AxTaqOWCMq"/>
-          <text x="548" y="63" data-page-node-id="WMuFwA3wZgH5oYJ7s3NijE">Model B</text>
-        </g>
-      </svg>
-      <details class="code" data-page-node-id="6ytrUlfQRMd3naoGu1CYXK">
-        <summary data-page-node-id="ru6pAemBuYTCirpcukA4T2">查看 matplotlib 代码</summary>
-        <div class="code-wrap" data-page-node-id="lk9DTueBtASjI1V8qMApWZ">
-          <button class="copy-btn" type="button" data-page-node-id="k5xqPzUj7NJnt3ex4pM8Bn">复制</button>
-          <pre data-page-node-id="9mnUODcPmGDR9SNLF52QvO"><code data-page-node-id="8fjA0CG5TvMQsZsDZ9USdD">import numpy as np
-import matplotlib.pyplot as plt
-
-dims = ["Capability", "Preference", "Context", "Cost Eff.", "Speed"]
-model_a = [0.90, 0.60, 0.85, 0.50, 0.70]
-model_b = [0.70, 0.85, 0.60, 0.80, 0.55]
-
-angles = np.linspace(0, 2 * np.pi, len(dims), endpoint=False)
-angles = np.concatenate([angles, angles[:1]])
-
-fig, ax = plt.subplots(figsize=(3.2, 3.0),
-                       subplot_kw=dict(polar=True))
-ax.set_theta_offset(np.pi / 2)
-ax.set_theta_direction(-1)
-for vals, color, name in [(model_a, "#0072B2", "Model A"),
-                          (model_b, "#E69F00", "Model B")]:
-    v = np.concatenate([vals, vals[:1]])
-    ax.plot(angles, v, color=color, lw=1.6, label=name)
-    ax.fill(angles, v, color=color, alpha=0.15)
-ax.set_xticks(angles[:-1], dims)
-ax.set_ylim(0, 1)
-ax.set_yticks([0.25, 0.5, 0.75, 1.0])
-ax.set_yticklabels([])
-ax.grid(lw=0.6, color="#e5e9ee")
-ax.spines["polar"].set_color("#e5e9ee")
-ax.legend(loc="upper right", bbox_to_anchor=(1.35, 1.1))
-fig.savefig("fig4_radar.pdf")</code></pre>
-        </div>
-      </details>
-      </div>
-    </details>
-
-    <details id="c-06" class="fig-card reveal">
-      <summary><h3><span class="fnum">06</span>Scaling 分析（对数轴散点 + 拟合线）</h3><span class="chev" aria-hidden="true">›</span></summary>
-      <div class="card-body">
-
-      <p class="why">半对数趋势演示：横轴使用对数刻度，纵轴保持线性；拟合形式为 y = k log₁₀(x) + b。这不是 log-log 幂律拟合，不能据此宣称发现 scaling law。</p>
-      <svg viewBox="0 0 632 252" role="img" aria-label="Scaling 对数散点图示例">
-        <!-- 网格 -->
-        <g stroke="#e5e9ee" stroke-width="1">
-          <line x1="58" y1="38" x2="606" y2="38"/>
-          <line x1="58" y1="80" x2="606" y2="80"/>
-          <line x1="58" y1="122" x2="606" y2="122"/>
-          <line x1="58" y1="164" x2="606" y2="164"/>
-        </g>
-        <!-- 拟合线 -->
-        <line x1="145" y1="44" x2="598" y2="150" stroke="#E69F00" stroke-width="1.5"/>
-        <line x1="145" y1="66" x2="598" y2="183" stroke="#0072B2" stroke-width="1.6"/>
-        <!-- 系列 B 方点 -->
-        <g fill="#E69F00">
-          <rect x="141.5" y="42.9" width="7" height="7"/>
-          <rect x="236.9" y="68.1" width="7" height="7"/>
-          <rect x="324.2" y="93.3" width="7" height="7"/>
-          <rect x="419.8" y="114.3" width="7" height="7"/>
-          <rect x="507.1" y="131.1" width="7" height="7"/>
-          <rect x="594.3" y="143.7" width="7" height="7"/>
-        </g>
-        <!-- 系列 A 圆点 -->
-        <g fill="#0072B2">
-          <circle cx="145" cy="71.6" r="3.5"/>
-          <circle cx="240.4" cy="105.2" r="3.5"/>
-          <circle cx="327.7" cy="130.4" r="3.5"/>
-          <circle cx="423.3" cy="151.4" r="3.5"/>
-          <circle cx="510.6" cy="168.2" r="3.5"/>
-          <circle cx="597.8" cy="180.8" r="3.5"/>
-        </g>
-        <!-- 坐标轴 -->
-        <g stroke="#24292f" stroke-width="1.1">
-          <line x1="58" y1="18" x2="58" y2="206"/>
-          <line x1="58" y1="206" x2="606" y2="206"/>
-        </g>
-        <g font-family="Georgia, serif" font-size="10" fill="#57606a">
-          <text x="50" y="42" text-anchor="end">4.0</text>
-          <text x="50" y="84" text-anchor="end">3.5</text>
-          <text x="50" y="126" text-anchor="end">3.0</text>
-          <text x="50" y="168" text-anchor="end">2.5</text>
-          <text x="50" y="210" text-anchor="end">2.0</text>
-          <text x="58" y="220" text-anchor="middle">0.1</text>
-          <text x="240.7" y="220" text-anchor="middle">1</text>
-          <text x="423.3" y="220" text-anchor="middle">10</text>
-          <text x="606" y="220" text-anchor="middle">100</text>
-        </g>
-        <text x="332" y="240" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#24292f">Parameters (B, log scale)</text>
-        <text x="16" y="112" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#24292f" transform="rotate(-90 16 112)">Validation Loss</text>
-        <!-- 图例（左下） -->
-        <g font-family="Georgia, serif" font-size="10.5" fill="#24292f">
-          <circle cx="76" cy="168" r="3.5" fill="#0072B2"/>
-          <text x="86" y="172">Compute-optimal</text>
-          <rect x="72.5" y="180.5" width="7" height="7" fill="#E69F00"/>
-          <text x="86" y="188">Under-trained</text>
-        </g>
-      </svg>
-      <details class="code">
-        <summary>查看 matplotlib 代码</summary>
-        <div class="code-wrap">
-          <button class="copy-btn" type="button">复制</button>
-          <pre><code>import numpy as np
-import matplotlib.pyplot as plt
-
-params = np.array([0.3, 1, 3, 10, 30, 90])
-loss_a = np.array([3.60, 3.20, 2.90, 2.65, 2.45, 2.30])
-loss_b = np.array([3.90, 3.60, 3.30, 3.05, 2.85, 2.70])
-
-def fit_line(p, l):
-    k, b = np.polyfit(np.log10(p), l, 1)
-    xs = np.logspace(np.log10(p.min()), np.log10(p.max()), 50)
-    return xs, k * np.log10(xs) + b
-
-fig, ax = plt.subplots(figsize=(3.5, 2.6))
-ax.scatter(params, loss_a, s=16, color="#0072B2", zorder=3,
-           label="Compute-optimal")
-ax.scatter(params, loss_b, s=16, marker="s", color="#E69F00",
-           zorder=3, label="Under-trained")
-ax.plot(*fit_line(params, loss_a), color="#0072B2", lw=1.4)
-ax.plot(*fit_line(params, loss_b), color="#E69F00", lw=1.4)
-
-ax.set_xscale("log")
-ax.set_xlabel("Parameters (B)")
-ax.set_ylabel("Validation Loss")
-ax.set_ylim(2.0, 4.1)
-ax.spines[["top", "right"]].set_visible(False)
-ax.grid(axis="y", lw=0.6, color="#e5e9ee")
-ax.set_axisbelow(True)
-ax.legend(loc="lower left")
-fig.savefig("fig_scaling.pdf")</code></pre>
-        </div>
-      </details>
-      </div>
-    </details>
-
-    <details id="c-11" class="fig-card reveal">
-      <summary><h3><span class="fnum">11</span>RL Scaling 多任务双 Y 轴折线图（2×4 小倍数）</h3><span class="chev" aria-hidden="true">›</span></summary>
-      <div class="card-body">
-
-      <p class="why">八项任务共用一套图例。蓝色实线表示得分，橙色虚线表示平均步数。两组示意值均在 0–1 范围内，横坐标仅表示计算量递增的顺序，无法据此读出实际 FLOPs 或步数。</p>
-      <h4>A · 双轴叠线</h4>
-      <p>看两条曲线何时同向、何时分开。左轴读得分，右轴读步数，交点不代表两个指标的实际数值相等。</p>
-      <a href="/img/figures/rl-scaling-grid.png" target="_blank" rel="noopener"><img class="advanced-preview" src="/img/figures/rl-scaling-grid.svg" alt="双轴叠线图" loading="lazy"></a>
-      <p class="paper-provenance">下载双轴叠线图 · <a href="/img/figures/rl-scaling-grid.png" download>PNG（300 DPI）</a> · <a href="/img/figures/rl-scaling-grid.svg" download>SVG</a> · <a href="/img/figures/rl-scaling-grid.pdf" download>PDF</a></p>
-      <h4>B · 上下分轨</h4>
-      <p>两条线重叠时，保留横向位置，把得分放在上方、步数放在下方。例如面板 f 的两条线在中段几乎重合，分开后可以逐条追踪。</p>
-      <a href="/img/figures/rl-scaling-split.png" target="_blank" rel="noopener"><img class="advanced-preview" src="/img/figures/rl-scaling-split.svg" alt="上下分轨图" loading="lazy"></a>
-      <p class="paper-provenance">下载上下分轨图 · <a href="/img/figures/rl-scaling-split.png" download>PNG（300 DPI）</a> · <a href="/img/figures/rl-scaling-split.svg" download>SVG</a> · <a href="/img/figures/rl-scaling-split.pdf" download>PDF</a></p>
-      <details class="code">
-        <summary>查看 matplotlib 代码</summary>
-        <div class="code-wrap">
-          <button class="copy-btn" type="button">复制</button>
-          <pre><code>from pathlib import Path
-import numpy as np
-import matplotlib.pyplot as plt
-from matplotlib.lines import Line2D
-PANELS = [
-    ("Coding Experience",
-     [0.12, 0.25, 0.37, 0.40, 0.50, 0.47, 0.49, 0.65, 0.60, 0.59, 0.54, 0.64, 0.62, 0.64, 0.72, 0.85, 0.60, 0.90, 0.81, 0.78, 0.89, 0.88],
-     [0.15, 0.12, 0.10, 0.14, 0.13, 0.14, 0.27, 0.34, 0.48, 0.60, 0.70, 0.80, 0.88, 0.80, 0.77, 0.73, 0.68, 0.60, 0.55, 0.50, 0.52, 0.53]),
-    ("General Tool Use",
-     [0.05, 0.12, 0.15, 0.23, 0.31, 0.38, 0.40, 0.58, 0.60, 0.66, 0.73, 0.74, 0.81, 0.80, 0.89, 0.90, 0.92],
-     [0.15, 0.18, 0.19, 0.22, 0.27, 0.34, 0.28, 0.24, 0.42, 0.39, 0.41, 0.56, 0.65, 0.79, 0.58, 0.82, 0.77]),
-    ("Web Development",
-     [0.16, 0.28, 0.31, 0.34, 0.28, 0.15, 0.31, 0.28, 0.60, 0.51, 0.66, 0.78, 0.82, 0.69, 0.64, 0.88],
-     [0.57, 0.55, 0.26, 0.55, 0.61, 0.11, 0.60, 0.16, 0.38, 0.85, 0.86, 0.88, 0.81, 0.88, 0.90, 0.86]),
-    ("Agentic Search",
-     [0.18, 0.16, 0.38, 0.35, 0.76, 0.53, 0.61, 0.67, 0.73, 0.58, 0.51, 0.84],
-     [0.31, 0.35, 0.36, 0.73, 0.52, 0.62, 0.55, 0.60, 0.67, 0.74, 0.83, 0.66]),
-    ("Professional Workflows",
-     [0.34, 0.48, 0.11, 0.18, 0.25, 0.28, 0.80, 0.76],
-     [0.25, 0.20, 0.22, 0.28, 0.35, 0.48, 0.70, 0.87]),
-    ("Office Deliverables",
-     [0.18, 0.45, 0.51, 0.20, 0.26, 0.35, 0.50, 0.77, 0.84],
-     [0.14, 0.09, 0.11, 0.22, 0.26, 0.36, 0.49, 0.62, 0.91]),
-    ("Agentic Chart Understanding",
-     [0.10, 0.24, 0.43, 0.26, 0.42, 0.42, 0.54, 0.72, 0.68, 0.79, 0.90, 0.87, 0.88, 0.83, 0.91],
-     [0.22, 0.28, 0.32, 0.37, 0.48, 0.58, 0.66, 0.71, 0.74, 0.79, 0.82, 0.81, 0.80, 0.80, 0.81]),
-    ("Agentic Visual Puzzles",
-     [0.17, 0.34, 0.09, 0.35, 0.43, 0.48, 0.46, 0.58, 0.72, 0.82, 0.80, 0.89, 0.92, 0.86, 0.94],
-     [0.09, 0.18, 0.17, 0.29, 0.46, 0.65, 0.76, 0.71, 0.78, 0.85, 0.81, 0.80, 0.81, 0.78, 0.80]),
-]
-
-# Run python draw.py with NumPy and matplotlib. Lato is optional.
-# Source: Xplore-LAB blog, scripts/build_rl_scaling_grid.py (2b3ab6d).
-# Illustrative coordinates only. No calibration to actual steps or FLOPs.
-plt.rcParams.update({'font.family':['Lato','DejaVu Sans'], 'pdf.fonttype':42,
-                     'svg.fonttype':'path','text.color':'#182D42'})
-blue, orange = '#115B9F', '#C55319'
-styles = [dict(color=blue, lw=2.1), dict(color=orange, lw=1.85, ls=(0,(3,1.6)))]
-output = Path.cwd()
-if "__file__" in globals() and Path(__file__).name == "build_rl_scaling_grid.py":
-    output = Path(__file__).resolve().parents[1] / "img" / "figures"
-output.mkdir(parents=True, exist_ok=True)
-
-def draw(split):
-    fig=plt.figure(figsize=(13.2,5.9), facecolor='white')
-    fig.text(.042,.935,'RL scaling across tasks',size=18,weight='bold',va='center')
-    handles=[Line2D([],[],**s) for s in styles]
-    labels=['Score','Average steps'] if split else ['Score  (left)','Average steps  (right)']
-    fig.legend(handles,labels,loc='center right',bbox_to_anchor=(.97,.934),
-               ncol=2, frameon=False, fontsize=12, handlelength=2.6)
-    fig.add_artist(Line2D([.042,.958],[.895,.895],transform=fig.transFigure,color='#BCCAD4',lw=.8))
-    for i,(name,score,steps) in enumerate(PANELS):
-        assert len(score)==len(steps) and np.isfinite([score,steps]).all()
-        row,col=divmod(i,4)
-        left=.043+.235*col
-        y=.526-.392*row
-        w=.211
-        fig.text(left,y+.309,chr(97+i),size=14,weight='bold',color='#587184')
-        fig.text(left+.018,y+.309,name,size=11.25,weight='bold')
-        x=np.linspace(.03,.97,len(score))
-        for k,vals in enumerate([score,steps]):
-            if split:
-                ax=fig.add_axes([left,y+.156*(1-k),w,.133])
-            elif k==0:
-                ax=fig.add_axes([left,y,w,.284])
-                first=ax
-            else:
-                ax=first.twinx()
-            ax.set(xlim=(0,1),ylim=(0,1.02),xticks=[])
-            ticks=[0,1] if split else [0,.25,.5,.75,1]
-            ax.set_yticks(ticks)
-            ax.set_yticklabels([f'{v:g}' if v in [0,.5,1] else '' for v in ticks])
-            ax.tick_params(length=0,pad=5,labelsize=10,colors=styles[k]['color'],
-                           labelleft=col==0 and (split or k==0),labelright=col==3 and k==1 and not split)
-            for spine in ax.spines.values():
-                spine.set_visible(False)
-            if split or not k:
-                ax.grid(axis='y',lw=.75,color='#DAE2E9')
-                ax.set_axisbelow(True)
-                if split:
-                    ax.axhline(.5,color='#E6EDF1',lw=.7,ls=':')
-            ax.plot(x,vals,**styles[k])
-            ax.plot(x[-1],vals[-1],marker='s' if k else 'o',ms=5.2,
-                    mec='white',mew=.75,color=styles[k]['color'])
-    fig.text(.5,.044,'Increasing RL FLOPs  →     ·     Illustrative data, both metrics on a 0–1 scale',
-             size=11.5,ha='center',color='#455D70')
-    for fmt in ('png','svg','pdf'):
-        fig.savefig(output / (("rl-scaling-split" if split else "rl-scaling-grid")+"."+fmt),dpi=300)
-    plt.close(fig)
-if __name__=='__main__':
-    for split in (False,True):
-        draw(split)</code></pre>
-        </div>
-      </details>
-      </div>
-    </details>
-
-    <h3 class="group-title" id="fig-analysis"><span class="gletter">C</span>消融与分析（Ablation &amp; Analysis）</h3>
-    <p class="group-note">消融、稳定性与敏感性分析章节的配图，回答「每个部件是否有用、结果是否稳健」。</p>
-
-    <details id="c-07" class="fig-card reveal" data-page-node-id="K0wwcgMAfsUa6JUURmH5y2">
-      <summary><h3 data-page-node-id="FZhSVDXCK7ZqP6qB8PWLjR"><span class="fnum" data-page-node-id="QB4wYrYgY2iM7jWFWLieb1">07</span>混淆矩阵（热力图）</h3><span class="chev" aria-hidden="true">›</span></summary>
-      <div class="card-body">
-
-      <p class="why" data-page-node-id="l1A2ztpgjeWIGJ6IaUsVAv">矩阵类数据的标配。单色渐变比彩虹色更专业，数值直接写进格子，色条只作辅助参照。</p>
-      <svg viewBox="0 0 632 268" role="img" aria-label="混淆矩阵热力图示例" data-page-node-id="Wrh6hBrjgNonVZVBJGFWYx">
-        <g font-family="Georgia, serif" font-size="10.5" fill="#57606a" data-page-node-id="YyIT0sBil6HKABqZFH08t1">
-          <text x="140" y="18" text-anchor="middle" data-page-node-id="0eeY65g9mjcBeD6I4Ghb5L">A</text>
-          <text x="180" y="18" text-anchor="middle" data-page-node-id="AB1kJWSgpYUObadbW1Zvci">B</text>
-          <text x="220" y="18" text-anchor="middle" data-page-node-id="Pd0A60gbEIJV7qakFcOXrM">C</text>
-          <text x="260" y="18" text-anchor="middle" data-page-node-id="096bJxd2bZHqhlOG8uJpdA">D</text>
-          <text x="300" y="18" text-anchor="middle" data-page-node-id="vAKC4ZHw9rzrv97yan8vbo">E</text>
-          <text x="116" y="42" text-anchor="end" data-page-node-id="MXMC45OabAg2JUp0navXgt">A</text>
-          <text x="116" y="82" text-anchor="end" data-page-node-id="nBlAr5Pk4LpMjBAtI7H3U3">B</text>
-          <text x="116" y="122" text-anchor="end" data-page-node-id="VdhTOoXHNToxIGvpGXoBaW">C</text>
-          <text x="116" y="162" text-anchor="end" data-page-node-id="byT4es2e4oxkrvYGSe292I">D</text>
-          <text x="116" y="202" text-anchor="end" data-page-node-id="91XJii99W5t9bdwGdHYEu9">E</text>
-        </g>
-        <g stroke="#ffffff" stroke-width="1.5" data-page-node-id="h5dlkJCBtt3nRRBPSfw4Ao">
-          <rect x="120" y="24" width="40" height="40" fill="#0072B2" opacity="0.92" data-page-node-id="FimagUALMDjkxtdDOmPTa2"/>
-          <rect x="160" y="24" width="40" height="40" fill="#0072B2" opacity="0.06" data-page-node-id="B7jtclZIic6t1oe5xW3uvR"/>
-          <rect x="200" y="24" width="40" height="40" fill="#0072B2" opacity="0.04" data-page-node-id="LhUWjed6YRI41M9xQIhFa9"/>
-          <rect x="240" y="24" width="40" height="40" fill="#0072B2" opacity="0.03" data-page-node-id="vilYwxVBBi9ppDSRAQ1y4r"/>
-          <rect x="280" y="24" width="40" height="40" fill="#0072B2" opacity="0.03" data-page-node-id="UMCE026g1prItLHVDnl7OC"/>
-          <rect x="120" y="64" width="40" height="40" fill="#0072B2" opacity="0.07" data-page-node-id="DNUuC2BGc2CnOg6c3q0YLl"/>
-          <rect x="160" y="64" width="40" height="40" fill="#0072B2" opacity="0.85" data-page-node-id="1rme00NNGYDWJIUJT0xJ4b"/>
-          <rect x="200" y="64" width="40" height="40" fill="#0072B2" opacity="0.06" data-page-node-id="eeFBwn9oEaSBHy3RID9ytL"/>
-          <rect x="240" y="64" width="40" height="40" fill="#0072B2" opacity="0.04" data-page-node-id="M6tkWVzkA3XvGvOZcDD3xo"/>
-          <rect x="280" y="64" width="40" height="40" fill="#0072B2" opacity="0.03" data-page-node-id="BcOGiqsfvL91Y05aRZmnHW"/>
-          <rect x="120" y="104" width="40" height="40" fill="#0072B2" opacity="0.04" data-page-node-id="P9Y5KX94ZRSGBy5VGm0fvI"/>
-          <rect x="160" y="104" width="40" height="40" fill="#0072B2" opacity="0.08" data-page-node-id="CNAbgOEYJPNOJed2EwbKQc"/>
-          <rect x="200" y="104" width="40" height="40" fill="#0072B2" opacity="0.88" data-page-node-id="GPYrPRutwvsvyW5R9QMCG4"/>
-          <rect x="240" y="104" width="40" height="40" fill="#0072B2" opacity="0.03" data-page-node-id="kZ9HwGK1icYeqbrDXcWGOv"/>
-          <rect x="280" y="104" width="40" height="40" fill="#0072B2" opacity="0.02" data-page-node-id="w9MwSJqy3srAMJcY4G2xMI"/>
-          <rect x="120" y="144" width="40" height="40" fill="#0072B2" opacity="0.03" data-page-node-id="y6vDSC0AS5QHEp8VoNEXh8"/>
-          <rect x="160" y="144" width="40" height="40" fill="#0072B2" opacity="0.04" data-page-node-id="kfZuYt43y0ximeqi6ClbER"/>
-          <rect x="200" y="144" width="40" height="40" fill="#0072B2" opacity="0.05" data-page-node-id="uFUGtGHLSTVLwjNmg69IGk"/>
-          <rect x="240" y="144" width="40" height="40" fill="#0072B2" opacity="0.90" data-page-node-id="Bh3mpNEfDW8fekJfuBaDlE"/>
-          <rect x="280" y="144" width="40" height="40" fill="#0072B2" opacity="0.03" data-page-node-id="rCjZad5B7Gnzua32cuhD3U"/>
-          <rect x="120" y="184" width="40" height="40" fill="#0072B2" opacity="0.03" data-page-node-id="ZOTyksN50XXZJI5LvLzfjW"/>
-          <rect x="160" y="184" width="40" height="40" fill="#0072B2" opacity="0.03" data-page-node-id="ZSCtcz86SBq09A1dGE6FrW"/>
-          <rect x="200" y="184" width="40" height="40" fill="#0072B2" opacity="0.04" data-page-node-id="G5melFIC7tabEcijLlaOj2"/>
-          <rect x="240" y="184" width="40" height="40" fill="#0072B2" opacity="0.06" data-page-node-id="u58gzhBaWBrLxdhwnqOygE"/>
-          <rect x="280" y="184" width="40" height="40" fill="#0072B2" opacity="0.91" data-page-node-id="1NndeE9WklOVu5aR8Yof8A"/>
-        </g>
-        <g font-family="Georgia, serif" font-size="10" text-anchor="middle" data-page-node-id="hkJqyPzQoUh8zB5SJBBHts">
-          <text x="140" y="48" fill="#ffffff" data-page-node-id="AsGeIpkIRPHzEBT1JIURKs">0.92</text>
-          <text x="180" y="48" fill="#57606a" data-page-node-id="9piOh1EoxvBIm4CehfcLtX">.04</text>
-          <text x="220" y="48" fill="#57606a" data-page-node-id="QrdQeaRKU7me95aoGz2EHR">.02</text>
-          <text x="260" y="48" fill="#57606a" data-page-node-id="uYVnxSFTcBBR5QqzFwwzfd">.01</text>
-          <text x="300" y="48" fill="#57606a" data-page-node-id="5LYNtDwr8WSfSPF773CPie">.01</text>
-          <text x="140" y="88" fill="#57606a" data-page-node-id="msDKoHggCZhhxDQic9XQGA">.06</text>
-          <text x="180" y="88" fill="#ffffff" data-page-node-id="dFpZ0yXRM2oNl7N3ICXap8">0.85</text>
-          <text x="220" y="88" fill="#57606a" data-page-node-id="3yjDHo8DRIODNfGSgNeIlc">.05</text>
-          <text x="260" y="88" fill="#57606a" data-page-node-id="4bSRFbfbwFJjswElYX6D2L">.03</text>
-          <text x="300" y="88" fill="#57606a" data-page-node-id="tlt53SLrZ1PSujy9Tu7t4v">.01</text>
-          <text x="140" y="128" fill="#57606a" data-page-node-id="6DxpFxRdud25Nbu4DixqTc">.03</text>
-          <text x="180" y="128" fill="#57606a" data-page-node-id="DDDtrX5OOCyeLGfzLHdXgg">.07</text>
-          <text x="220" y="128" fill="#ffffff" data-page-node-id="CvSwve5uuJlqhlR6bUsL03">0.88</text>
-          <text x="260" y="128" fill="#57606a" data-page-node-id="McUNqSPWkHTOuPoAOwJDat">.02</text>
-          <text x="300" y="128" fill="#57606a" data-page-node-id="UTBp6OmW3UqPATk4lZOV4Q">.00</text>
-          <text x="140" y="168" fill="#57606a" data-page-node-id="clGrAzsatCxkfuau82eC9o">.01</text>
-          <text x="180" y="168" fill="#57606a" data-page-node-id="AEgfwR6pX8GH3XVLsYPqDY">.03</text>
-          <text x="220" y="168" fill="#57606a" data-page-node-id="QBrZhWLCvfpQabawSwpczt">.04</text>
-          <text x="260" y="168" fill="#ffffff" data-page-node-id="GkZtwHW75MU2B3CgcGrFAx">0.90</text>
-          <text x="300" y="168" fill="#57606a" data-page-node-id="EOYpHgAK9cSo6IQo8Zuige">.02</text>
-          <text x="140" y="208" fill="#57606a" data-page-node-id="k40aVml5DV031sZfoB1D1h">.01</text>
-          <text x="180" y="208" fill="#57606a" data-page-node-id="DHe2H4tovFex3DWlTBpbC5">.01</text>
-          <text x="220" y="208" fill="#57606a" data-page-node-id="UQAeoBoKnidhWbczaIcgkh">.02</text>
-          <text x="260" y="208" fill="#57606a" data-page-node-id="LCIYzO42oc8fT6SeK2CIGD">.05</text>
-          <text x="300" y="208" fill="#ffffff" data-page-node-id="NIHofZi6QVqCqHTXILhgi2">0.91</text>
-        </g>
-        <text x="220" y="246" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#24292f" data-page-node-id="lLkSCIabicJSM4c8jok9rC">Predicted Class</text>
-        <text x="66" y="124" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#24292f" transform="rotate(-90 66 124)" data-page-node-id="loAtcTeviweLXxq4T2DO6n">True Class</text>
-        <!-- 色条 -->
-        <defs data-page-node-id="nxrAu8mJHIWXMHQdDbAJoR">
-          <linearGradient id="cb" x1="0" y1="1" x2="0" y2="0" data-page-node-id="r8aCdW2Qte9AKpVKb3GebP">
-            <stop offset="0" stop-color="#0072B2" stop-opacity="0.03" data-page-node-id="jlfrLXKnKADWN7wK2Rqmkw"/>
-            <stop offset="1" stop-color="#0072B2" stop-opacity="1" data-page-node-id="VQcEJ45hjR5LcyXLm9pun4"/>
-          </linearGradient>
-        </defs>
-        <rect x="352" y="24" width="12" height="200" fill="url(#cb)" stroke="#e5e9ee" data-page-node-id="H20CZa2WQHqru8Rmjz32xE"/>
-        <g font-family="Georgia, serif" font-size="9.5" fill="#57606a" data-page-node-id="HSrGN8JZ1NevppFPLn5Luv">
-          <text x="372" y="228" data-page-node-id="geeZzzjA7ooaLA9AfmESkB">0.0</text>
-          <text x="372" y="128" data-page-node-id="AzqiiZtkNEKJtBQ5Ao1Jv7">0.5</text>
-          <text x="372" y="30" data-page-node-id="QgibiTKS43BXD3An1OjzlO">1.0</text>
-        </g>
-      </svg>
-      <details class="code" data-page-node-id="6CzhBOFrXJQg5hWHV3LnHD">
-        <summary data-page-node-id="ZBDcU45OMllYlLCgCOpqUb">查看 matplotlib 代码</summary>
-        <div class="code-wrap" data-page-node-id="vRsdDCSFGj8wHOi1r2RnNt">
-          <button class="copy-btn" type="button" data-page-node-id="jh3UkEJlBXeVuTbNPHFZxZ">复制</button>
-          <pre data-page-node-id="kG0pNBXHfup2aGZhWdzP1n"><code data-page-node-id="B0IJ9Qakqvashq8EKZroTn">import numpy as np
-import matplotlib.pyplot as plt
-from matplotlib.colors import LinearSegmentedColormap
-
-cm = np.array([
-    [0.92, 0.04, 0.02, 0.01, 0.01],
-    [0.06, 0.85, 0.05, 0.03, 0.01],
-    [0.03, 0.07, 0.88, 0.02, 0.00],
-    [0.01, 0.03, 0.04, 0.90, 0.02],
-    [0.01, 0.01, 0.02, 0.05, 0.91],
-])
-cmap = LinearSegmentedColormap.from_list(
-    "paper", ["#f6f8fa", "#0072B2"])
-
-fig, ax = plt.subplots(figsize=(3.2, 2.8))
-im = ax.imshow(cm, cmap=cmap, vmin=0, vmax=1)
-for i in range(5):
-    for j in range(5):
-        ax.text(j, i, f"{cm[i, j]:.2f}", ha="center", va="center",
-                fontsize=7,
-                color="white" if cm[i, j] &gt; 0.5 else "#57606a")
-ax.set_xticks(range(5), list("ABCDE"))
-ax.set_yticks(range(5), list("ABCDE"))
-ax.set_xlabel("Predicted Class")
-ax.set_ylabel("True Class")
-fig.colorbar(im, ax=ax, shrink=0.85)
-fig.savefig("fig3_heatmap.pdf")</code></pre>
-        </div>
-      </details>
-      </div>
-    </details>
-    <details id="c-08" class="fig-card reveal">
-      <summary><h3><span class="fnum">08</span>多次运行稳定性（箱线图）</h3><span class="chev" aria-hidden="true">›</span></summary>
-      <div class="card-body">
-
-      <p class="why">只报一个数没有说服力。跑 5 到 30 个种子画箱线图，中位数、离散程度与离群点一图讲清，比文字罗列均值方差直观得多。</p>
-      <svg viewBox="0 0 632 300" role="img" aria-label="多次运行稳定性箱线图示例">
-        <!-- 网格线 -->
-        <g stroke="#e5e9ee" stroke-width="1">
-          <line x1="120" y1="226" x2="580" y2="226"/>
-          <line x1="120" y1="177" x2="580" y2="177"/>
-          <line x1="120" y1="128" x2="580" y2="128"/>
-          <line x1="120" y1="79" x2="580" y2="79"/>
-          <line x1="120" y1="30" x2="580" y2="30"/>
-        </g>
-        <!-- 坐标轴 -->
-        <line x1="120" y1="30" x2="120" y2="250" stroke="#8b949e" stroke-width="1"/>
-        <line x1="120" y1="250" x2="580" y2="250" stroke="#8b949e" stroke-width="1"/>
-        <g font-family="Georgia, serif" font-size="10" fill="#57606a" text-anchor="end">
-          <text x="112" y="230">80</text>
-          <text x="112" y="181">84</text>
-          <text x="112" y="132">88</text>
-          <text x="112" y="83">92</text>
-          <text x="112" y="34">96</text>
-        </g>
-        <g font-family="Georgia, serif" font-size="10.5" fill="#24292f" text-anchor="middle">
-          <text x="160" y="270">Base</text>
-          <text x="270" y="270">+Aug</text>
-          <text x="380" y="270">+OKC</text>
-          <text x="490" y="270">Full</text>
-        </g>
-        <!-- Base -->
-        <g>
-          <line x1="160" y1="79" x2="160" y2="189" stroke="#8b949e" stroke-width="1.2"/>
-          <line x1="149" y1="79" x2="171" y2="79" stroke="#8b949e" stroke-width="1.2"/>
-          <line x1="149" y1="189" x2="171" y2="189" stroke="#8b949e" stroke-width="1.2"/>
-          <rect x="137" y="103" width="46" height="49" fill="#BBBBBB" opacity="0.85"/>
-          <line x1="137" y1="128" x2="183" y2="128" stroke="#ffffff" stroke-width="2"/>
-          <circle cx="160" cy="213" r="2.5" fill="#ffffff" stroke="#8b949e" stroke-width="1.2"/>
-        </g>
-        <!-- +Aug -->
-        <g>
-          <line x1="270" y1="91" x2="270" y2="213" stroke="#8b949e" stroke-width="1.2"/>
-          <line x1="259" y1="91" x2="281" y2="91" stroke="#8b949e" stroke-width="1.2"/>
-          <line x1="259" y1="213" x2="281" y2="213" stroke="#8b949e" stroke-width="1.2"/>
-          <rect x="247" y="122" width="46" height="55" fill="#E69F00" opacity="0.85"/>
-          <line x1="247" y1="152" x2="293" y2="152" stroke="#ffffff" stroke-width="2"/>
-          <circle cx="270" cy="232" r="2.5" fill="#ffffff" stroke="#8b949e" stroke-width="1.2"/>
-          <circle cx="270" cy="67" r="2.5" fill="#ffffff" stroke="#8b949e" stroke-width="1.2"/>
-        </g>
-        <!-- +OKC -->
-        <g>
-          <line x1="380" y1="61" x2="380" y2="146" stroke="#8b949e" stroke-width="1.2"/>
-          <line x1="369" y1="61" x2="391" y2="61" stroke="#8b949e" stroke-width="1.2"/>
-          <line x1="369" y1="146" x2="391" y2="146" stroke="#8b949e" stroke-width="1.2"/>
-          <rect x="357" y="79" width="46" height="37" fill="#0072B2" opacity="0.85"/>
-          <line x1="357" y1="97" x2="403" y2="97" stroke="#ffffff" stroke-width="2"/>
-        </g>
-        <!-- Full -->
-        <g>
-          <line x1="490" y1="52" x2="490" y2="103" stroke="#8b949e" stroke-width="1.2"/>
-          <line x1="479" y1="52" x2="501" y2="52" stroke="#8b949e" stroke-width="1.2"/>
-          <line x1="479" y1="103" x2="501" y2="103" stroke="#8b949e" stroke-width="1.2"/>
-          <rect x="467" y="61" width="46" height="30" fill="#009E73" opacity="0.85"/>
-          <line x1="467" y1="69" x2="513" y2="69" stroke="#ffffff" stroke-width="2"/>
-        </g>
-        <text x="350" y="292" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#24292f">Method</text>
-        <text x="46" y="140" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#24292f" transform="rotate(-90 46 140)">Accuracy (%)</text>
-      </svg>
-      <details class="code">
-        <summary>查看 matplotlib 代码</summary>
-        <div class="code-wrap">
-          <button class="copy-btn" type="button">复制</button>
-          <pre><code>import numpy as np
-import matplotlib.pyplot as plt
-
-rng = np.random.default_rng(42)
-data = {
-    "Base": rng.normal(88.0, 2.5, 30),
-    "+Aug": rng.normal(86.5, 3.0, 30),
-    "+OKC": rng.normal(90.5, 1.8, 30),
-    "Full": rng.normal(92.5, 1.2, 30),
-}
-
-fig, ax = plt.subplots(figsize=(3.5, 2.6))
-bp = ax.boxplot(data.values(), widths=0.5, patch_artist=True,
-                flierprops=dict(marker="o", markersize=3,
-                                markerfacecolor="white",
-                                markeredgecolor="#8b949e"))
-colors = ["#BBBBBB", "#E69F00", "#0072B2", "#009E73"]
-for patch, c in zip(bp["boxes"], colors):
-    patch.set(facecolor=c, alpha=0.85, edgecolor="none")
-for med in bp["medians"]:
-    med.set(color="white", linewidth=1.5)
-ax.set_xticklabels(data.keys())
-ax.set_ylabel("Accuracy (%)")
-ax.set_xlabel("Method")
-ax.grid(axis="y", linewidth=0.5, alpha=0.4)
-ax.set_axisbelow(True)
-ax.spines[["top", "right"]].set_visible(False)
-fig.savefig("fig_stability_boxplot.pdf")</code></pre>
-        </div>
-      </details>
-      </div>
-    </details>
-    <details id="c-09" class="fig-card reveal">
-      <summary><h3><span class="fnum">09</span>超参敏感性（小倍数图）</h3><span class="chev" aria-hidden="true">›</span></summary>
-      <div class="card-body">
-
-      <p class="why">示意数据。四个面板共用纵轴，横轴按对数间距排列。橙色空心圈标出各深度下采样点中的最高准确率。比较峰值两侧的降幅，可以看出学习率变化对各模型的影响。</p>
-      <a href="/img/figures/learning-rate.png" target="_blank" rel="noopener"><img class="advanced-preview" src="/img/figures/learning-rate.svg" alt="超参敏感性" loading="lazy"></a>
-      <p class="paper-provenance">下载超参敏感性 · <a href="/img/figures/learning-rate.png" download>PNG（300 DPI）</a> · <a href="/img/figures/learning-rate.svg" download>SVG</a> · <a href="/img/figures/learning-rate.pdf" download>PDF</a></p>
-      <details class="code">
-        <summary>查看 matplotlib 代码</summary>
-        <div class="code-wrap">
-          <button class="copy-btn" type="button">复制</button>
-          <pre><code>import numpy as np
-import matplotlib.pyplot as plt
-
-lrs = [1e-4, 3e-4, 1e-3, 3e-3, 1e-2]
-accs = {
-    "depth 12": [85.1, 86.8, 87.9, 86.2, 83.5],
-    "depth 18": [85.8, 87.9, 89.1, 87.4, 84.0],
-    "depth 24": [85.9, 88.4, 89.8, 87.0, 83.2],
-    "depth 30": [85.2, 87.6, 88.9, 85.8, 81.4],
-}
-
-plt.rcParams.update({
-    "font.family": ["Lato", "DejaVu Sans"], "font.size": 12,
-    "text.color": "#182D42", "axes.labelcolor": "#182D42",
-    "xtick.color": "#455D70", "ytick.color": "#455D70",
-    "axes.spines.top": False, "axes.spines.right": False,
-    "axes.spines.left": False, "axes.spines.bottom": False,
-    "xtick.major.size": 0, "ytick.major.size": 0,
-    "axes.axisbelow": True, "pdf.fonttype": 42,
-})
-blue, orange, slate = "#115B9F", "#C55319", "#53687B"
-
-fig, axes = plt.subplots(2, 2, figsize=(8, 5), sharex=True, sharey=True,
-                         layout="constrained")
-fig.get_layout_engine().set(wspace=.12, hspace=.08)
-for ax, (name, acc) in zip(axes.flat, accs.items()):
-    best = int(np.argmax(acc))
-    ax.set(xscale="log", ylim=(80, 91), yticks=[80, 83, 86, 89])
-    ax.set_xticks(lrs, ["0.0001", "0.0003", "0.001", "0.003", "0.01"])
-    ax.minorticks_off()
-    ax.tick_params(axis="x", labelsize=10)
-    ax.margins(x=.09)
-    ax.set_title(name.capitalize(), loc="left", weight="bold", fontsize=13)
-    ax.set_title(f"{acc[best]:.1f}%", loc="right", color=orange, fontsize=13)
-    ax.grid(axis="y", color="#DFE7ED")
-    ax.plot(lrs, acc, "o-", color=blue, lw=2, ms=5)
-    ax.plot(lrs[best], acc[best], "o", ms=9, mfc="white", mec=orange, mew=2)
-fig.supxlabel("Learning rate (log scale)", fontsize=12)
-fig.supylabel("Accuracy (%)", fontsize=12)
-
-for ext in ("png", "svg", "pdf"):
-    fig.savefig(f"learning-rate.{ext}", dpi=300)
-plt.close(fig)</code></pre>
-        </div>
-      </details>
-      </div>
-    </details>
-    <details id="c-10" class="fig-card reveal">
-      <summary><h3><span class="fnum">10</span>精度与延迟权衡（帕累托前沿）</h3><span class="chev" aria-hidden="true">›</span></summary>
-      <div class="card-body">
-
-      <p class="why">示意数据。蓝点为帕累托最优方案，即在当前候选中，无法在不牺牲另一项指标的情况下进一步降低延迟或提高准确率。阶梯线表示给定延迟预算下可达到的最高准确率，浅蓝区域表示已有方案的延迟和准确率均不劣于该区域中的点。</p>
-      <a href="/img/figures/latency-frontier.png" target="_blank" rel="noopener"><img class="advanced-preview" src="/img/figures/latency-frontier.svg" alt="精度与延迟权衡" loading="lazy"></a>
-      <p class="paper-provenance">下载精度与延迟权衡 · <a href="/img/figures/latency-frontier.png" download>PNG（300 DPI）</a> · <a href="/img/figures/latency-frontier.svg" download>SVG</a> · <a href="/img/figures/latency-frontier.pdf" download>PDF</a></p>
-      <details class="code">
-        <summary>查看 matplotlib 代码</summary>
-        <div class="code-wrap">
-          <button class="copy-btn" type="button">复制</button>
-          <pre><code>import numpy as np
-import matplotlib.pyplot as plt
-
-# (latency_ms, accuracy)
-models = [
-    (40, 88.0), (60, 90.0), (90, 91.5), (150, 92.8), (260, 93.5),
-    (120, 89.0), (180, 90.5), (230, 91.0), (100, 87.0), (300, 92.0),
-]
-
-def pareto_front(points):
-    front, best = [], -np.inf
-    for x, y in sorted(set(points), key=lambda p: (p[0], -p[1])):
-        if y &gt; best:
-            front.append((x, y))
-            best = y
-    return front
-
-front = pareto_front(models)
-fx, fy = zip(*front)
-
-plt.rcParams.update({
-    "font.family": ["Lato", "DejaVu Sans"], "font.size": 12,
-    "text.color": "#182D42", "axes.labelcolor": "#182D42",
-    "xtick.color": "#455D70", "ytick.color": "#455D70",
-    "axes.spines.top": False, "axes.spines.right": False,
-    "axes.spines.left": False, "axes.spines.bottom": False,
-    "xtick.major.size": 0, "ytick.major.size": 0,
-    "axes.axisbelow": True, "pdf.fonttype": 42,
-})
-blue, orange, slate = "#115B9F", "#C55319", "#53687B"
-
-fig, ax = plt.subplots(figsize=(8, 4.3), layout="constrained")
-x = [*fx, 320]
-y = [*fy, fy[-1]]
-ax.fill_between(x, 86, y, step="post", color="#EAF3FA")
-ax.step(x, y, where="post", lw=1.8, color=blue)
-ax.scatter(fx, fy, s=76, color=blue, edgecolor="white", zorder=3,
-           label="Pareto front")
-dx, dy = zip(*(p for p in models if p not in front))
-ax.scatter(dx, dy, marker="x", s=54, color=slate, lw=2, label="Dominated")
-for a, b in front:
-    ax.annotate(f"{b:.1f}%", (a, b), xytext=(-12 if a == fx[0] else 6, 8),
-                textcoords="offset points", color=blue, weight="bold")
-ax.set(xlim=(20, 320), ylim=(86, 94.7), xticks=[40, 60, 90, 150, 200, 260, 300],
-       xlabel="Latency budget (ms)", ylabel="Accuracy (%)")
-ax.grid(axis="y", color="#DFE7ED")
-ax.legend(loc="lower right", ncol=2, frameon=False)
-
-for ext in ("png", "svg", "pdf"):
-    fig.savefig(f"latency-frontier.{ext}", dpi=300)
-plt.close(fig)</code></pre>
-        </div>
-      </details>
-      </div>
-    </details>
-  </section>
-<section id="fig-advanced"><h2 class="section-title">D · 机制展开版与实验图组</h2><p class="note">基础图展示构图；这里进一步展开模块内部关系、目标函数、信息路径与实验口径。全部为独立绘制的教学图，不复用原论文图像。手机可横向滑动图片，或点击图片打开完整 SVG。矩阵、响应与指标均为示意或模拟数据，不是实测科研结果。</p><p><a href="/downloads/figures-advanced/editable-figures.zip">下载六图完整源文件包（SVG / PDF / PNG / Python / CSV）</a> · <a href="/scripts/build_advanced_figures.py">生成脚本</a> · <a href="/img/figures/advanced/synthetic-runs.csv">模拟原始数据 CSV</a> · <a href="/img/figures/advanced/README.md">复现与统计口径</a></p><details id="advanced-industrial-agent" class="fig-card reveal" open><summary><h3><span class="fnum">D1</span>工业智能体：有约束的闭环决策</h3></summary><div class="card-body"><p class="why">从工况识别到经验适用性、仿真验证、安全检查与反馈更新，区分批准执行和拒绝重规划。</p><a href="/img/figures/advanced/industrial-agent.svg" target="_blank"><img class="advanced-preview" src="/img/figures/advanced/industrial-agent.svg" alt="工业智能体：有约束的闭环决策" loading="lazy" width="1200" height="660"></a><p class="advanced-links"><a href="/img/figures/advanced/industrial-agent.svg" download>可编辑 SVG</a> · <a href="/img/figures/advanced/industrial-agent.pdf" download>矢量 PDF</a> · <a href="/img/figures/advanced/industrial-agent.png" download>PNG 预览</a> · 教学设计示例；不主张已验证的科研贡献</p></div></details><details id="advanced-transformer-expanded" class="fig-card reveal" open><summary><h3><span class="fnum">D2</span>Transformer：编码器与因果解码器</h3></summary><div class="card-body"><p class="why">展示正确的子层顺序、移位目标、编码器记忆及交叉注意力 K/V 路径；沿用原论文 post-norm 结构。</p><a href="/img/figures/advanced/transformer-expanded.svg" target="_blank"><img class="advanced-preview" src="/img/figures/advanced/transformer-expanded.svg" alt="Transformer：编码器与因果解码器" loading="lazy" width="1200" height="660"></a><p class="advanced-links"><a href="/img/figures/advanced/transformer-expanded.svg" download>可编辑 SVG</a> · <a href="/img/figures/advanced/transformer-expanded.pdf" download>矢量 PDF</a> · <a href="/img/figures/advanced/transformer-expanded.png" download>PNG 预览</a> · <a href="https://papers.nips.cc/paper/7181-attention-is-all-you-need.pdf" target="_blank" rel="noopener">原论文 / 官方出版页</a></p></div></details><details id="advanced-clip-expanded" class="fig-card reveal" open><summary><h3><span class="fnum">D3</span>CLIP：从双编码器到对比目标</h3></summary><div class="card-body"><p class="why">不只画两个编码器：展开归一化、可学习温度、批内相似度矩阵与双向交叉熵。</p><a href="/img/figures/advanced/clip-expanded.svg" target="_blank"><img class="advanced-preview" src="/img/figures/advanced/clip-expanded.svg" alt="CLIP：从双编码器到对比目标" loading="lazy" width="1200" height="660"></a><p class="advanced-links"><a href="/img/figures/advanced/clip-expanded.svg" download>可编辑 SVG</a> · <a href="/img/figures/advanced/clip-expanded.pdf" download>矢量 PDF</a> · <a href="/img/figures/advanced/clip-expanded.png" download>PNG 预览</a> · <a href="https://proceedings.mlr.press/v139/radford21a.html" target="_blank" rel="noopener">原论文 / 官方出版页</a></p></div></details><details id="advanced-switch-expanded" class="fig-card reveal" open><summary><h3><span class="fnum">D4</span>Switch Transformer：稀疏路由</h3></summary><div class="card-body"><p class="why">展开 token 路由、top-1 分发、专家容量、概率加权合并及辅助负载均衡目标。</p><a href="/img/figures/advanced/switch-expanded.svg" target="_blank"><img class="advanced-preview" src="/img/figures/advanced/switch-expanded.svg" alt="Switch Transformer：稀疏路由" loading="lazy" width="1200" height="660"></a><p class="advanced-links"><a href="/img/figures/advanced/switch-expanded.svg" download>可编辑 SVG</a> · <a href="/img/figures/advanced/switch-expanded.pdf" download>矢量 PDF</a> · <a href="/img/figures/advanced/switch-expanded.png" download>PNG 预览</a> · <a href="https://www.jmlr.org/papers/v23/21-0998.html" target="_blank" rel="noopener">原论文 / 官方出版页</a></p></div></details><details id="advanced-alignment-expanded" class="fig-card reveal" open><summary><h3><span class="fnum">D5</span>RLHF / DPO：对齐训练路径</h3></summary><div class="card-body"><p class="why">区分奖励模型拟合、在线策略采样与离线偏好优化，并标出冻结参考模型的角色。</p><a href="/img/figures/advanced/alignment-expanded.svg" target="_blank"><img class="advanced-preview" src="/img/figures/advanced/alignment-expanded.svg" alt="RLHF / DPO：对齐训练路径" loading="lazy" width="1200" height="660"></a><p class="advanced-links"><a href="/img/figures/advanced/alignment-expanded.svg" download>可编辑 SVG</a> · <a href="/img/figures/advanced/alignment-expanded.pdf" download>矢量 PDF</a> · <a href="/img/figures/advanced/alignment-expanded.png" download>PNG 预览</a> · <a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/a85b405ed65c6477a4fe8302b5e06ce7-Abstract.html" target="_blank" rel="noopener">原论文 / 官方出版页</a></p></div></details><details id="advanced-industrial-evaluation" class="fig-card reveal" open><summary><h3><span class="fnum">D6</span>工业评估：从动态响应到跨工况证据</h3></summary><div class="card-body"><p class="why">四面板区分构造响应、独立模拟重复的均值与区间、成本前沿和工况分解。CSV 保留全部模拟观测；不代表实际工业效果。</p><a href="/img/figures/advanced/industrial-evaluation.svg" target="_blank"><img class="advanced-preview" src="/img/figures/advanced/industrial-evaluation.svg" alt="工业评估：从动态响应到跨工况证据" loading="lazy" width="1200" height="660"></a><p class="advanced-links"><a href="/img/figures/advanced/industrial-evaluation.svg" download>可编辑 SVG</a> · <a href="/img/figures/advanced/industrial-evaluation.pdf" download>矢量 PDF</a> · <a href="/img/figures/advanced/industrial-evaluation.png" download>PNG 预览</a> · 教学设计示例；不主张已验证的科研贡献</p></div></details></section>
-<section id="fig-paper-grade"><h2 class="section-title">E · 方法总览与机制对照</h2><p class="note">E1/E2 为可编辑 V3，E3 为纯提示词生成的 PNG 插画；旧版可在各图下展开。均为概念示例，不是实验结果，不主张已验证的有效性或安全性。可编辑 V3 暂按 180 mm 宽度设计，最小文字约 8 pt；正式投稿须按目标年度模板核查。</p><p><a href="/downloads/figures-paper-grade/method-figures-v3.zip">下载 V3 完整源文件包</a> · <a href="/docs/figures-paper-grade/v3/README.md">V3 设计、图注与验收</a> · <a href="/downloads/figures-paper-grade/editable-method-figures.zip">旧版工程包</a> · <a href="/docs/figures-paper-grade/README.md">绘图 SOP 历史记录</a></p><details id="paper-industrial-agent-full" class="fig-card reveal" open><summary><h3><span class="fnum">E1</span>工业智能体：先判断适用性，再规划 · V3</h3></summary><div class="card-body"><p class="why">V3 减少外层框，突出适用性门控，分开规划、约束决策与经过验证的经验更新。 作者自评已完成，用户审美评价待定；概念示例，不是实验结果。</p><a href="/img/figures/paper-grade/v3/industrial-agent-v3.svg" target="_blank"><img class="advanced-preview" src="/img/figures/paper-grade/v3/industrial-agent-v3.svg" alt="工业智能体：先判断适用性，再规划 V3" width="900" height="480" loading="lazy"></a><p class="advanced-links"><a href="/img/figures/paper-grade/v3/industrial-agent-v3.svg" download>可编辑 SVG</a> · <a href="/img/figures/paper-grade/v3/industrial-agent-v3.pdf" download>矢量 PDF</a> · <a href="/img/figures/paper-grade/v3/industrial-agent-v3.png" download>高清 PNG</a> · <a href="/downloads/figures-paper-grade/method-figures-v3.zip">两图源文件与生成脚本</a> · <a href="/docs/figures-paper-grade/v3/README.md">设计、图注与验收说明</a> · <a href="/img/figures/paper-grade/v3/verification.json">验证记录</a></p><details class="previous-version"><summary>旧版工程图（对照与源文件）</summary><img class="advanced-preview" src="/img/figures/paper-grade/industrial-agent-full.svg" alt="旧版 工业智能体：先判断适用性，再规划" loading="lazy"><p><a href="/img/figures/paper-grade/industrial-agent-full.svg">旧版 SVG</a> · <a href="/img/figures/paper-grade/industrial-agent-full.drawio">旧版 draw.io</a></p></details></div></details><details id="paper-experience-validity-detail" class="fig-card reveal" open><summary><h3><span class="fnum">E2</span>经验适用性门控：紧凑对照 · V3</h3></summary><div class="card-body"><p class="why">V3 用紧凑横向对照区分可复用、过期与待验证经验；保留三值条件与二值门控。 作者自评已完成，用户审美评价待定；概念示例，不是实验结果。</p><a href="/img/figures/paper-grade/v3/experience-validity-v3.svg" target="_blank"><img class="advanced-preview" src="/img/figures/paper-grade/v3/experience-validity-v3.svg" alt="经验适用性门控：紧凑对照 V3" width="900" height="310" loading="lazy"></a><p class="advanced-links"><a href="/img/figures/paper-grade/v3/experience-validity-v3.svg" download>可编辑 SVG</a> · <a href="/img/figures/paper-grade/v3/experience-validity-v3.pdf" download>矢量 PDF</a> · <a href="/img/figures/paper-grade/v3/experience-validity-v3.png" download>高清 PNG</a> · <a href="/downloads/figures-paper-grade/method-figures-v3.zip">两图源文件与生成脚本</a> · <a href="/docs/figures-paper-grade/v3/README.md">设计、图注与验收说明</a> · <a href="/img/figures/paper-grade/v3/verification.json">验证记录</a></p><details class="previous-version"><summary>旧版工程图（对照与源文件）</summary><img class="advanced-preview" src="/img/figures/paper-grade/experience-validity-detail.svg" alt="旧版 经验适用性门控：紧凑对照" loading="lazy"><p><a href="/img/figures/paper-grade/experience-validity-detail.svg">旧版 SVG</a> · <a href="/img/figures/paper-grade/experience-validity-detail.drawio">旧版 draw.io</a></p></details><p><a href="/img/figures/paper-grade/v2/experience-validity-v2.svg">V2 视觉试稿</a></p></div></details><details id="paper-prompt-only" class="fig-card reveal" open><summary><h3><span class="fnum">E3</span>工业智能体：纯提示词 AI 生图</h3></summary><div class="card-body"><p><a href="#fig-original-comparison">查看十篇优秀论文的 PDF 原图与重绘对照 ↑</a> · <a href="/downloads/figures-originals/paper-originals-comparison.zip">下载原图对照包</a></p><p class="why">完整提示词生成，未提供参考底图；一次局部编辑修正条件符号。以设备、经验卡片与筛选过程解释适用性机制。本图为 AI 生成的 PNG 位图概念稿，不是可编辑矢量图或实验结果。</p><a href="/img/figures/prompt-only/industrial-agent.png" target="_blank"><img class="advanced-preview" src="/img/figures/prompt-only/industrial-agent.png" alt="纯提示词生成的工业智能体概念图：适用性门控、规划工具与证据反馈" width="1672" height="941" loading="lazy"></a><p class="advanced-links"><a href="/img/figures/prompt-only/industrial-agent.png" download>下载 PNG</a> · <a href="/docs/figures-paper-grade/prompt-only/prompt.txt">完整生成提示词</a> · <a href="/docs/figures-paper-grade/prompt-only/correction-prompt.txt">局部修正提示词</a> · <a href="/docs/figures-paper-grade/prompt-only/README.md">经验来源与审查记录</a></p></div></details></section>  <section id="howto">
-    <h2 class="section-title">实图绘制方法论</h2>
-    <p class="note">上面的图例与案例解剖回答「好图长什么样」，这一节回答「怎么亲手画出来」。覆盖从白纸到投稿成稿的全过程，所有纪律与数据均有出处，来源附在节末。</p>
-    <p class="note">想看真实论文原图（顶会截图）按构图类型分组的案例库，见 <a href="/pipeline/" style="color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent);">/pipeline/</a>（更多原图案例）。</p>
-
-    <h3 class="sub-title">五步工作流</h3>
-    <ol class="tips reveal">
-      <li><b>定主张。</b>动笔前用一句话写下「这张图要让读者记住什么」。这句话是所有取舍的裁判，删元素、选配色、定布局时都要回来对表。（Rougier 2014, Rule 2）</li>
-      <li><b>纸笔草图三版。</b>只画方框和箭头，每版五分钟，比的是布局而非细节；纸笔的修改成本最低，最适合快速试错。（Wong 2012「Pencil and paper」）</li>
-      <li><b>选工具、开网格。</b>按图型选工具（见下表），打开 8px 对齐网格；模块间距统一取网格倍数（8/16/24px），视线才能扫出层级。</li>
-      <li><b>先形后字。</b>精绘顺序：布局框架 → 模块形状 → 连线箭头 → 最后才填文字。布局阶段就预留标签空间，再细调文字、连线和对齐，避免文字溢出。</li>
-      <li><b>缩放盲测。</b>导出 PDF 缩到最终栏宽（单栏 3.5 in / 双栏 7.16 in）后打印或投屏检查字号；再请同事 5 秒盲测，说不出图的主张就回炉。</li>
+  </div>
+  <div class="guide">
+    <h2>绘图指南</h2>
+  <details id="howto" class="guide-chapter">
+    <summary>从草图到投稿前检查</summary>
+    <h3 class="sub-title">用三阶段训练图练习构图</h3>
+    <p class="note">先看 <a href="/pipeline/#pipeline-instructgpt">InstructGPT 的三栏原图</a>。如果只画三个方框，读者能说出训练顺序，却看不出每一阶段的监督信号从哪里来。</p>
+    <ol class="tips">
+      <li>第一栏保留一个问题和一条示范回答。把标注者放在回答上方，读者就能看出谁提供了示范。</li>
+      <li>第二栏沿用同一个问题。把四条候选排在一起，在下方列出排序。让候选编号和排序编号一一对应。</li>
+      <li>第三栏跟着一条回答走，分别画出评分和策略更新。检查回路的箭头是否指向需要更新的模型。</li>
     </ol>
+    <p>打开<a href="#c-p1">原图与重绘对照</a>，拖动叠加滑块检查图标、对齐和连线。要比较两种训练方法，再看<a href="#advanced-alignment-expanded">偏好优化详图</a>。</p>
 
-    <h3 class="sub-title">实例走查：画一张三阶段训练 Pipeline</h3>
-    <p class="note">以 P1（InstructGPT 风格）为例，五步走一遍，照抄即可迁移到自己的方法图。</p>
-    <ol class="tips reveal">
-      <li><b>主张：</b>「标注反馈把基座模型逐步变成听话的助手」，阶段递进是叙事主轴，奖励模型居中承接。</li>
-      <li><b>草图：</b>第一版横向单行（太宽），第二版三行堆叠（流向来回拐），第三版定稿：三幕从左到右，每幕上下两层。</li>
-      <li><b>工具：</b>draw.io 开 8px 网格；模块统一高度、圆角 4px、水平间距 16px，一套参数贯穿全图。</li>
-      <li><b>先形后字：</b>先摆全部模块与连线，箭头分实线（数据流）与虚线（训练更新），最后填模块名与损失标签。</li>
-      <li><b>盲测：</b>缩到 3.5 in 栏宽，请同事 5 秒复述；能说出「三步训练、中间学奖励」即通过，否则回去删元素。</li>
+    <h3 class="sub-title">画自己的图时先定五件事</h3>
+    <ol class="tips">
+      <li>用一句话写清希望读者从图里看出的关系。只保留能支持这句话的对象和数据。</li>
+      <li>用纸笔试两三种布局。训练阶段沿同一方向展开，方法对照让同类输入上下或左右对齐。</li>
+      <li>把真实标签填进草图，尤其检查最长的变量名和公式。为箭头、注释和图例预留空间。</li>
+      <li>将文本、形状和连线分开编辑。改一处标签，确认相邻模块和箭头端点仍然对齐。</li>
+      <li>放到目标论文的实际栏宽，看能否读清最小的下标。请同事只看图，试着复述主结论。</li>
     </ol>
 
     <h3 class="sub-title">工具选型</h3>
-    <table class="spec reveal">
+    <table class="spec">
       <tr><th>工具</th><th>最适合</th><th>优点</th><th>代价与导出</th></tr>
       <tr><td>draw.io</td><td>pipeline 框图</td><td>免费、图形库全、XML 可入 git 管理</td><td>精细排版能力一般；导出 SVG / PDF</td></tr>
-      <tr><td>PowerPoint</td><td>快速出稿、组会图复用</td><td>上手零成本，大量顶会图出自 PPT</td><td>对齐与复用弱；导 PDF 注意字体嵌入</td></tr>
+      <tr><td>PowerPoint</td><td>快速出稿、组会图复用</td><td>形状、文字和连接符可分别修改</td><td>导出 PDF 后检查字体与线帽</td></tr>
       <tr><td>Figma</td><td>双流对称结构、多人协作</td><td>组件复用、自动布局</td><td>需要账号；导出 SVG / PDF</td></tr>
       <tr><td>TikZ</td><td>需要嵌公式的图</td><td>LaTeX 原生、精确、纯文本可 diff</td><td>学习曲线陡、迭代慢</td></tr>
       <tr><td>matplotlib</td><td>数据驱动图、简单框图</td><td>代码可复现、与实验图同源</td><td>复杂框图布局繁琐；导出 PDF / SVG</td></tr>
@@ -1700,52 +561,46 @@ plt.close(fig)</code></pre>
       <tr><td>Excalidraw</td><td>讨论期草图</td><td>手绘风上手最快</td><td>不适合成稿；导出 SVG / PNG</td></tr>
     </table>
 
-    <h3 class="sub-title">十条绘图纪律</h3>
-    <ol class="tips reveal">
-      <li><b>一图一主张。</b>图相当于论文里的一个段落，只有一个中心句；一张图想讲两件事，先拆再画。</li>
-      <li><b>箭头是动词。</b>实线表数据流，虚线表梯度回传或参数更新，线宽表数据量级；全图共用一套箭头词汇表，语义变了样式就要变。（Wong 2011「Arrows」）</li>
-      <li><b>颜色守恒。</b>一个角色全篇只占一个颜色，图例、正文、后续图表全部沿用；彩色留给主角，配角一律灰阶。（Wong 2010「Color coding」）</li>
-      <li><b>色盲安全。</b>北欧裔人群约 8% 的男性有红绿色觉缺陷，论文落到三位北欧裔男性审稿人手里，至少一位色盲的概率约 22%；默认 Okabe-Ito，红绿同图必自查。（Wong 2011「Color blindness」）</li>
-      <li><b>彩虹色阶禁用。</b>jet / rainbow 亮度不均匀，会把平滑梯度画出假边界，引入的视觉误差可超过数据总变差的 7%；梯度数据换感知均匀色阶。（Crameri 2020）</li>
-      <li><b>重复即折叠。</b>三层相同模块画一层加 N× 角标，省略号与黑盒包装都是合法减法；折叠前先展开一例给读者校验。</li>
-      <li><b>留白是信息。</b>非重点组件画成黑盒；每轮迭代删一个元素，删掉后主张不受损就永久删除，不承载信息的墨水都是成本。（Tufte 的 data-ink 原则；Wong「Negative space」）</li>
-      <li><b>字号守底线。</b>先定最终物理尺寸再动笔（单栏 3.5 in、双栏 7.16 in），成稿缩放后图内文字与 caption 同级（约 7~9 pt），插入论文后不再缩放。</li>
-      <li><b>对齐成模数。</b>间距、圆角、线宽取同一基数的倍数（如 4/8/16 px）；对齐产生免费的秩序感，错位产生昂贵的混乱。</li>
-      <li><b>矢量优先。</b>框图与曲线一律 PDF / SVG，位图只留给热力图与照片；导出后检查字体嵌入，matplotlib 记得 <code>pdf.fonttype=42</code>。</li>
-    </ol>
+    <h3 class="sub-title">容易误读的四处细节</h3>
+    <ul class="tips">
+      <li><b>箭头的方向。</b>沿输入走到输出，再单独检查反馈。用图例解释数据传递、参数更新和条件分支。<a href="#advanced-industrial-agent">闭环决策图</a>用虚线标出被拒绝的候选返回哪里。</li>
+      <li><b>重复结构。</b>先展开一层，再标出重复次数。<a href="#c-02">层堆叠示例</a>保留了单层内的残差路径。</li>
+      <li><b>颜色的含义。</b>同一角色跨面板保持同色。用线型、点形或文字再区分一次。连续数值选亮度顺序清楚的色阶，围绕明确基准比较正负偏差时可用发散色阶。</li>
+      <li><b>比较基准。</b>多面板先核对量纲和轴范围，比例要说明分母。<a href="/palettes/?plot=D03#bench">混淆矩阵示例</a>按真实类别逐行归一化。</li>
+    </ul>
 
     <h3 class="sub-title">投稿前自查清单</h3>
-    <ul class="check reveal">
-      <li><input type="checkbox"><span>缩放到最终栏宽后打印，最小字号可读、细线不断</span></li>
-      <li><input type="checkbox"><span>灰度打印仍能区分所有系列（顺带覆盖色盲场景）</span></li>
-      <li><input type="checkbox"><span>配色、图例、缩写与正文及前后图完全一致</span></li>
-      <li><input type="checkbox"><span>caption 自足，不读正文也能复述图的主张</span></li>
-      <li><input type="checkbox"><span>误差类型写明（SEM / SD、运行次数）</span></li>
-      <li><input type="checkbox"><span>矢量文件字体已嵌入，位图分辨率不低于 300 dpi</span></li>
-      <li><input type="checkbox"><span>图内每个数值能对回实验日志</span></li>
+    <ul class="check">
+      <li><label><input type="checkbox"><span>缩放到最终栏宽后打印，最小字号可读、细线不断</span></label></li>
+      <li><label><input type="checkbox"><span>分别看灰度图和色觉模拟，检查线型和标记能否区分各系列</span></label></li>
+      <li><label><input type="checkbox"><span>配色、图例、缩写与正文及前后图完全一致</span></label></li>
+      <li><label><input type="checkbox"><span>caption 自足，不读正文也能复述图的主张</span></label></li>
+      <li><label><input type="checkbox"><span>写清观测单位、独立重复次数和误差定义，如标准差、标准误或置信区间</span></label></li>
+      <li><label><input type="checkbox"><span>PDF 字体已嵌入，SVG 在目标设备能正确显示，位图分辨率符合投稿要求</span></label></li>
+      <li><label><input type="checkbox"><span>图内每个数值能对回实验日志</span></label></li>
     </ul>
 
     <h3 class="sub-title">经验来源</h3>
-    <ul class="src reveal">
-      <li>Rougier N P, Droettboom M, Bourne P E. <a href="https://doi.org/10.1371/journal.pcbi.1003833" target="_blank" rel="noopener">Ten Simple Rules for Better Figures</a>. PLOS Computational Biology, 2014. 十条规则的原始出处，CC0 开放许可。</li>
-      <li>Wong B 等. <a href="https://communities.springernature.com/posts/data-visualization-a-view-of-every-points-of-view-column" target="_blank" rel="noopener">Points of View 专栏</a>. Nature Methods, 2010–2015, 共 38 篇. 本节引用 Color coding、Arrows、Color blindness、Negative space、Pencil and paper 等篇目。</li>
+    <ul class="src">
+      <li>Rougier N P, Droettboom M, Bourne P E. <a href="https://doi.org/10.1371/journal.pcbi.1003833" target="_blank" rel="noopener">Ten Simple Rules for Better Figures</a>. PLOS Computational Biology, 2014. 讨论如何根据读者与图的用途选择表达。</li>
+      <li>Wong B 等. <a href="https://communities.springernature.com/posts/data-visualization-a-view-of-every-points-of-view-column" target="_blank" rel="noopener">Points of View 专栏</a>. Nature Methods, 2010–2015, 共 38 篇. 可按配色、箭头、留白和草图等主题查阅。</li>
       <li>Crameri F, Shephard G E, Heron P J. <a href="https://doi.org/10.1038/s41467-020-19160-7" target="_blank" rel="noopener">The misuse of colour in science communication</a>. Nature Communications, 2020. 彩虹色阶的量化危害与免费科学色阶库。</li>
       <li>Tufte E R. <em>The Visual Display of Quantitative Information</em>. Graphics Press, 1983. data-ink ratio 与 chartjunk 概念出处。</li>
     </ul>
-  </section>
-  <section id="methods">
-    <h2 class="section-title">常用方法</h2>
+  </details>
+  <details id="methods" class="guide-chapter">
+    <summary>Matplotlib 样式与导出</summary>
 
     <h3 class="sub-title">全局样式模板（rcParams）</h3>
-    <p class="note">放在每个绘图脚本开头，所有图自动获得统一的论文级外观。</p>
-    <div class="code-wrap reveal">
+    <p class="note">把下面的配置放在脚本开头，按论文模板调整字号、尺寸与导出格式。</p>
+    <div class="code-wrap">
       <button class="copy-btn" type="button">复制</button>
       <pre><code>import matplotlib.pyplot as plt
 
 plt.rcParams.update({
     "svg.fonttype": "none",
     "font.family": "serif",
-    "font.serif": ["Times New Roman", "Songti SC"],
+    "font.serif": ["Times New Roman", "Noto Serif CJK SC", "DejaVu Serif"],
     "mathtext.fontset": "stix",
     "font.size": 9,
     "axes.linewidth": 0.8,
@@ -1758,37 +613,30 @@ plt.rcParams.update({
     "legend.frameon": False,
     "figure.dpi": 150,
     "savefig.dpi": 300,
-    "savefig.bbox": "tight",
-    "pdf.fonttype": 42,   # 嵌入 TrueType，避免 Type 3 被期刊拒收
+    "figure.constrained_layout.use": True,
+    "pdf.fonttype": 42,   # 以 TrueType 格式嵌入支持的字体
     "ps.fonttype": 42,
 })</code></pre>
     </div>
 
-    <h3 class="sub-title">尺寸与导出规范</h3>
-    <table class="spec reveal">
-      <tr><th>项目</th><th>规范</th><th>说明</th></tr>
-      <tr><td>单栏图宽</td><td><code>figsize=(3.5, h)</code></td><td>IEEE / ACM 单栏 3.5 in（约 8.9 cm）</td></tr>
-      <tr><td>双栏图宽</td><td><code>figsize=(7.16, h)</code></td><td>通栏大图 7.16 in（约 18.2 cm）</td></tr>
-      <tr><td>图高上限</td><td>≤ 9.2 in</td><td>超过会被排版系统压缩</td></tr>
-      <tr><td>线图格式</td><td><code>.pdf</code> / <code>.svg</code></td><td>矢量优先，缩放不失真</td></tr>
-      <tr><td>位图分辨率</td><td><code>dpi=300</code></td><td>热图、照片类 300 起步，投稿常要求 600</td></tr>
-      <tr><td>字体嵌入</td><td><code>pdf.fonttype=42</code></td><td>Type 3 字体会被多数出版方拒收</td></tr>
-      <tr><td>图内字号</td><td>7 ~ 9 pt</td><td>与正文 caption 字号一致，插入后不再缩放</td></tr>
+    <h3 class="sub-title">尺寸与导出</h3>
+    <p>以目标期刊或会议的论文模板为准。下表给出一组起点，图高 <code>h</code> 用英寸表示。</p>
+    <table class="spec">
+      <tr><th>项目</th><th>起始设置</th><th>检查方法</th></tr>
+      <tr><td>单栏</td><td><code>figsize=(3.5, h)</code></td><td>约 89 mm，长标签和图例是否挤在一起</td></tr>
+      <tr><td>双栏</td><td><code>figsize=(7.16, h)</code></td><td>约 182 mm，给图注和上下段落留出空间</td></tr>
+      <tr><td>线图</td><td>PDF / SVG</td><td>放大查看细线，核对箭头、数学符号和字体</td></tr>
+      <tr><td>位图</td><td><code>dpi=300</code></td><td>按最终印刷尺寸和投稿要求核对分辨率</td></tr>
+      <tr><td>图内字号</td><td>7–9 pt</td><td>检查版面中的最终字号，尤其是下标与图例</td></tr>
     </table>
+    <h3 class="sub-title">返修时保留哪些文件</h3>
+    <p>保留数据、生成脚本和可编辑 SVG。需要修改坐标、数值或误差定义时，回到脚本重新导出。只改标签和箭头时，可以在 SVG 中局部调整。交稿前用最终 PDF 复核文字和位置。</p>
+    <p>同一张图可以有两种读法。<a href="#c-11">八项任务对照</a>保留双轴和分行两版，便于检查改变纵轴范围后读者对趋势的判断会不会改变。</p>
 
-    <h3 class="sub-title">实用技巧</h3>
-    <ol class="tips reveal">
-      <li><b>先定物理尺寸再画图。</b>用 <code>figsize</code> 锁定最终插入论文的尺寸，字号就不会在排版时缩放失真。</li>
-      <li><b>弱化装饰。</b>隐藏上、右脊线（<code>spines</code>），网格只留 y 方向细线并压到数据层下方（<code>set_axisbelow(True)</code>）。</li>
-      <li><b>配色先过色盲关。</b>默认用 Okabe-Ito 方案，避免红绿直接对比；梯度数据用单色深浅渐变。</li>
-      <li><b>误差展示用阴影带。</b><code>fill_between</code> 画置信区间比 <code>errorbar</code> 的密针脚干净得多。</li>
-      <li><b>图内只留图例。</b>标题和结论写进 LaTeX 的 <code>\caption{}</code>，图内标题一律省略。</li>
-      <li><b>组内顺序全篇统一。</b>方法颜色、柱序、线型在所有图里保持同一映射，读者只需记一次图例。</li>
-    </ol>
-  </section>
+  </details>
 
-  <section id="materials">
-    <h2 class="section-title">素材与资源</h2>
+  <details id="materials" class="guide-chapter">
+    <summary>配色预览和工具</summary>
 
     <style>
       #paper-palette { margin: 1.25rem 0 2rem; padding: clamp(.85rem, 2.4vw, 1.6rem); border: 1px solid #d8e4ee; border-radius: 18px; background: #f4f8fb; color: #172e43; font: .86rem/1.5 system-ui, sans-serif; }
@@ -1803,7 +651,8 @@ plt.rcParams.update({
       #paper-palette .palette-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .55rem .75rem; margin: .8rem 0; }
       #paper-palette details { border-top: 1px solid #d8e4ee; margin-top: 1rem; padding-top: .6rem; }
       #paper-palette summary { cursor: pointer; color: #245572; font-weight: 650; }
-      #paper-palette label { display: grid; gap: .25rem; font-weight: 600; }
+      #paper-palette :is(label, select, button) { min-width: 0; max-width: 100%; }
+      #paper-palette label { grid-template-columns: minmax(0, 1fr); display: grid; gap: .25rem; font-weight: 600; }
       #paper-palette [hidden] { display: none; }
       #paper-palette select, #paper-palette button { font: inherit; color: inherit; padding: .42rem .58rem; border: 1px solid #c5d5e2; border-radius: 8px; background: #fff; }
       #paper-palette button { cursor: pointer; }
@@ -1821,7 +670,7 @@ plt.rcParams.update({
     </style>
     <section id="paper-palette" aria-labelledby="paper-palette-title">
       <h3 class="sub-title" id="paper-palette-title">论文配色预览</h3>
-      <p class="note">按图表用途选一套推荐配色，在同一组示例数据上并排比较。这里只放精选预设；<a href="/palettes/">科研配色 · 色卡库</a>收录「观科研」全系列 101 组 / 458 色，可搜索、复制 HEX、导出绘图代码。</p>
+      <p class="note">在同一组示例数据上比较两套配色。到<a href="/palettes/#library">色卡库</a>可以按用途或 HEX 搜索，检查色觉差异。</p>
       <div class="palette-presets" aria-label="推荐配色风格"></div>
       <div class="palette-controls" data-line>
         <label>预览图型<select data-role="chart">
@@ -1864,7 +713,7 @@ plt.rcParams.update({
         <label data-marker><span><input type="checkbox" data-role="markers"> 加线型和点标记</span></label>
       </div>
       </details>
-      <p class="note">色板来源包括本页 Okabe–Ito、<a href="https://github.com/d3/d3-scale-chromatic">D3 Scale Chromatic</a>、TigerZ 的 <a href="https://github.com/ZhengTiger/CNScolor/blob/main/sciRcolor_config.R">sciRcolor 第 7、9 期</a>，以及观科研的<a href="https://mp.weixin.qq.com/s/cWiXGTZjCIveBg7hC4bwZg">第 1、3 组色卡</a>（各选三色；<a href="/palettes/">全系列 101 组色卡库</a>）。色觉模拟使用 <a href="https://github.com/bluwy/colorblind">Colorblind</a>。</p>
+      <p class="note">色板来源包括本页 Okabe–Ito、<a href="https://github.com/d3/d3-scale-chromatic">D3 Scale Chromatic</a>、TigerZ 的 <a href="https://github.com/ZhengTiger/CNScolor/blob/main/sciRcolor_config.R">sciRcolor 第 7、9 期</a>，以及观科研的<a href="https://mp.weixin.qq.com/s/cWiXGTZjCIveBg7hC4bwZg">第 1、3 组色卡</a>（各选三色，<a href="/palettes/#library">查看完整色卡库</a>）。色觉模拟使用 <a href="https://github.com/bluwy/colorblind">Colorblind</a>。</p>
       <noscript><p>启用 JavaScript 后即可比较色板。下方仍可查看 Okabe–Ito 配色。</p></noscript>
     </section>
 <script>
@@ -3085,17 +1934,17 @@ SOFTWARE.
 })();
 </script>
     <h3 class="sub-title">Okabe-Ito 色盲友好配色</h3>
-    <p class="note">点击色块复制 HEX。前四色即可覆盖绝大多数对比场景。</p>
-    <div class="palette reveal" id="palette-okabe"></div>
-    <p class="palette-meta">来源：Okabe &amp; Ito (2008)，Color Universal Design，8 色均通过常见色盲模拟校验。</p>
+    <p class="note">点击色块复制 HEX。同时用点形或线型区分相近的颜色。</p>
+    <div class="palette" id="palette-okabe"></div>
+    <p class="palette-meta">来源：Okabe &amp; Ito (2008)，Color Universal Design。建议同时用线型和点形来区分系列。</p>
 
     <div style="border-left:3px solid var(--accent);background:var(--wash);padding:12px 16px;border-radius:0 8px 8px 0;font-size:14px;color:var(--ink-soft);margin:4px 0 20px">
-      <b style="color:var(--ink)">更多配色 → <a href="/palettes/" style="color:var(--accent);text-decoration:none">科研配色 · 色卡库</a></b><br>
-      按「观科研」科研配色系列文章归档的 101 组顶刊级 SCI 配色、458 个色值；可搜索筛选、点击色块复制 HEX，一键导出 matplotlib / ggplot2 代码。
+      <b style="color:var(--ink)">更多配色 → <a href="/palettes/" style="color:var(--accent);text-decoration:none">配色工作台</a></b><br>
+      在 79 类图表上试色，按名称或 HEX 查找色卡，检查灰度和色觉差异后导出 SVG。
     </div>
 
     <h3 class="sub-title">工具清单</h3>
-    <table class="spec reveal">
+    <table class="spec">
       <tr><th>工具</th><th>用途</th></tr>
       <tr><td><a href="https://matplotlib.org" target="_blank" rel="noopener">matplotlib</a></td><td>Python 绘图底座，论文图的主力</td></tr>
       <tr><td><a href="https://github.com/garrettj403/SciencePlots" target="_blank" rel="noopener">SciencePlots</a></td><td><code>pip install SciencePlots</code>，一行 <code>plt.style.use('science')</code> 获得 Nature / IEEE 风格</td></tr>
@@ -3105,42 +1954,13 @@ SOFTWARE.
       <tr><td><a href="https://colorbrewer2.org" target="_blank" rel="noopener">ColorBrewer</a></td><td>地图与分组数据的经典配色生成器，附色盲安全标注</td></tr>
       <tr><td><a href="https://tigerz.shinyapps.io/CNScolor/#scircolor" target="_blank" rel="noopener">CNScolor</a></td><td>科研论文图表配色方案合集</td></tr>
     </table>
-  </section>
-
-  <footer>
-    <span>© 2026 Xplore-LAB</span>
-    <span><a href="/">Home</a> · <a href="/tags/">Writing</a> · <a href="https://github.com/Xplore-LAB">GitHub</a></span>
-  </footer>
-</div>
-
+  </details>
+  </div>
+  <footer><span>© 2026 Xplore-LAB</span><a href="#gallery">返回图例</a></footer>
+</main>
 <div id="toast" role="status"></div>
-
 <script>
 (function () {
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-  if (reduced || !('IntersectionObserver' in window)) {
-    revealEls.forEach(function (el) { el.classList.add('visible'); });
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.1 });
-    revealEls.forEach(function (el, i) {
-      el.style.transitionDelay = (i % 6) * 60 + 'ms';
-      io.observe(el);
-    });
-  }
-  var progress = document.getElementById('progress');
-  function onScroll() {
-    var h = document.documentElement;
-    var max = h.scrollHeight - h.clientHeight;
-    progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
-  }
-  document.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
   /* 复制反馈 */
   var toast = document.getElementById('toast');
   var toastTimer = null;
@@ -3161,7 +1981,10 @@ SOFTWARE.
       ta.style.opacity = '0';
       document.body.appendChild(ta);
       ta.select();
-      try { document.execCommand('copy'); done(); } catch (e) {}
+      try {
+        if (!document.execCommand('copy')) throw new Error('Clipboard unavailable');
+        done();
+      } catch (e) { showToast('无法自动复制，请选中文字手动复制'); }
       document.body.removeChild(ta);
     }
   }
@@ -3171,7 +1994,7 @@ SOFTWARE.
     btn.addEventListener('click', function () {
       var pre = btn.parentElement.querySelector('pre');
       if (!pre) return;
-      copyText(pre.innerText, function () {
+      copyText(pre.textContent, function () {
         btn.textContent = '已复制';
         btn.classList.add('copied');
         showToast('代码已复制到剪贴板');
@@ -3202,28 +2025,7 @@ SOFTWARE.
     });
     palette.appendChild(b);
   });
-  /* 卡片折叠：全部展开/收起 + 深链自动展开 */
-  var figCards = Array.prototype.slice.call(document.querySelectorAll('details.fig-card'));
-  var btnExpand = document.getElementById('expand-all');
-  var btnCollapse = document.getElementById('collapse-all');
-  if (btnExpand) btnExpand.addEventListener('click', function () {
-    figCards.forEach(function (d) { d.open = true; });
-  });
-  if (btnCollapse) btnCollapse.addEventListener('click', function () {
-    figCards.forEach(function (d) { d.open = false; });
-  });
-  function openTarget(hash) {
-    if (!hash || hash.length < 2) return;
-    var el = document.getElementById(hash.slice(1));
-    if (el && el.tagName === 'DETAILS') el.open = true;
-  }
-  window.addEventListener('hashchange', function () { openTarget(location.hash); });
-  openTarget(location.hash);
-  document.querySelectorAll('.case-card').forEach(function (a) {
-    a.addEventListener('click', function () {
-      openTarget(a.getAttribute('href'));
-    });
-  });
+
 })();
 </script>
 </body>

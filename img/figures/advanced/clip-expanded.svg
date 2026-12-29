@@ -1,69 +1,149 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="182mm" height="100mm" viewBox="0 0 1200 660" role="img">
-<title>CLIP: align paired images and text in a shared space</title>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#526174"/></marker></defs><rect width="1200" height="660" fill="white"/>
-<text x="36" y="42" font-family="Liberation Sans,Arial,sans-serif" font-size="27" font-weight="700" fill="#203044">CLIP: align paired images and text in a shared space</text>
-<text x="36" y="73" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#203044">Symmetric contrastive training over a minibatch of N image–text pairs (Radford et al., 2021).</text>
-<g><rect x="40" y="140" width="280" height="135" rx="10" fill="#0072B2" fill-opacity=".07" stroke="#0072B2" stroke-width="1.5"/>
-<text x="56" y="170" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700" fill="#203044">Image encoder</text>
-<text x="56" y="201" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Image batch → features</text>
-<text x="56" y="228" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Normalize: v / ||v||</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 570" width="182mm" height="86.450mm" role="img">
+<title>Contrastive image–text learning</title><desc>A batch of four example pairs is projected and normalized. The diagonal gives training targets for two cross-entropies over the same logits.</desc>
+<defs>
+<marker id="end-183349" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="11.4" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 L2 6 Z" fill="#183349"/></marker>
+<marker id="end-466176" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="11.4" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 L2 6 Z" fill="#466176"/></marker>
+<marker id="end-216598" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="11.4" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 L2 6 Z" fill="#216598"/></marker>
+<marker id="end-08776b" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="11.4" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 L2 6 Z" fill="#08776b"/></marker>
+<marker id="end-b65220" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="11.4" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 L2 6 Z" fill="#b65220"/></marker>
+<marker id="end-714f86" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="11.4" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 L2 6 Z" fill="#714f86"/></marker>
+</defs>
+<rect x="0" y="0" width="1200" height="570" rx="0" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<g id="pairs">
+<text x="123" y="42" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="700">Paired batch</text>
+<rect x="22" y="90" width="60" height="60" rx="6" fill="#f2edf8" stroke="none" stroke-width="1.8"/>
+<circle cx="52" cy="120" r="19" fill="#714f86"/>
+<circle cx="60" cy="113" r="17" fill="#f2edf8"/>
+<text x="96" y="128" text-anchor="start" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400">“moon”</text>
+<rect x="22" y="172" width="60" height="60" rx="6" fill="#e3f5ef" stroke="none" stroke-width="1.8"/>
+<path d="M52 201 v20" stroke="#08776b" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M52 181 l-17 31 h34 Z" stroke="#08776b" stroke-width="1" fill="#08776b" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="96" y="210" text-anchor="start" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400">“tree”</text>
+<rect x="22" y="254" width="60" height="60" rx="6" fill="#fff1e5" stroke="none" stroke-width="1.8"/>
+<circle cx="52" cy="284" r="11" fill="#b65220"/>
+<path d="M52.00 300.00 l0.00 6.00" stroke="#b65220" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M63.31 295.31 l4.24 4.24" stroke="#b65220" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M68.00 284.00 l6.00 0.00" stroke="#b65220" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M63.31 272.69 l4.24 -4.24" stroke="#b65220" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M52.00 268.00 l0.00 -6.00" stroke="#b65220" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M40.69 272.69 l-4.24 -4.24" stroke="#b65220" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M36.00 284.00 l-6.00 -0.00" stroke="#b65220" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M40.69 295.31 l-4.24 4.24" stroke="#b65220" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="96" y="292" text-anchor="start" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400">“sun”</text>
+<rect x="22" y="336" width="60" height="60" rx="6" fill="#e9f3fb" stroke="none" stroke-width="1.8"/>
+<path d="M32 363 q9 -12 20 0 t20 0" stroke="#216598" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M32 374 q9 -12 20 0 t20 0" stroke="#216598" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="96" y="374" text-anchor="start" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400">“wave”</text>
+<path d="M198 89 h9 v309 h-9" stroke="#466176" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="207" cy="143" r="4" fill="#183349"/>
+<circle cx="207" cy="339" r="4" fill="#183349"/>
+<path d="M207 143 H262" stroke="#216598" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-216598)"/>
+<path d="M207 339 H262" stroke="#08776b" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-08776b)"/>
 </g>
-<g><rect x="40" y="365" width="280" height="135" rx="10" fill="#009E73" fill-opacity=".07" stroke="#009E73" stroke-width="1.5"/>
-<text x="56" y="395" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700" fill="#203044">Text encoder</text>
-<text x="56" y="426" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Tokenized captions</text>
-<text x="56" y="453" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Normalize: t / ||t||</text>
+<g id="dual-encoder">
+<text x="371" y="42" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="700">Two encoders</text>
+<rect x="264" y="90" width="201" height="106" rx="7" fill="#e9f3fb" stroke="#216598" stroke-width="1.8"/>
+<text x="364" y="132" text-anchor="middle" fill="#216598" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">Image encoder</text>
+<text x="364" y="168" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="400">Project · L2 norm</text>
+<path d="M465 143 H495" stroke="#216598" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-216598)"/>
+<rect x="498" y="104" width="14" height="18" rx="1" fill="#e9f3fb" stroke="none" stroke-width="1.8"/>
+<rect x="514" y="104" width="14" height="18" rx="1" fill="#216598" stroke="none" stroke-width="1.8"/>
+<rect x="530" y="104" width="14" height="18" rx="1" fill="#e9f3fb" stroke="none" stroke-width="1.8"/>
+<rect x="498" y="125" width="14" height="18" rx="1" fill="#216598" stroke="none" stroke-width="1.8"/>
+<rect x="514" y="125" width="14" height="18" rx="1" fill="#e9f3fb" stroke="none" stroke-width="1.8"/>
+<rect x="530" y="125" width="14" height="18" rx="1" fill="#e9f3fb" stroke="none" stroke-width="1.8"/>
+<rect x="498" y="146" width="14" height="18" rx="1" fill="#e9f3fb" stroke="none" stroke-width="1.8"/>
+<rect x="514" y="146" width="14" height="18" rx="1" fill="#e9f3fb" stroke="none" stroke-width="1.8"/>
+<rect x="530" y="146" width="14" height="18" rx="1" fill="#216598" stroke="none" stroke-width="1.8"/>
+<rect x="498" y="167" width="14" height="18" rx="1" fill="#e9f3fb" stroke="none" stroke-width="1.8"/>
+<rect x="514" y="167" width="14" height="18" rx="1" fill="#216598" stroke="none" stroke-width="1.8"/>
+<rect x="530" y="167" width="14" height="18" rx="1" fill="#e9f3fb" stroke="none" stroke-width="1.8"/>
+<text x="521" y="216" text-anchor="middle" fill="#216598" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700">I</text>
+<rect x="264" y="286" width="201" height="106" rx="7" fill="#e3f5ef" stroke="#08776b" stroke-width="1.8"/>
+<text x="364" y="328" text-anchor="middle" fill="#08776b" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">Text encoder</text>
+<text x="364" y="364" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="400">Project · L2 norm</text>
+<path d="M465 339 H495" stroke="#08776b" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-08776b)"/>
+<rect x="498" y="300" width="14" height="18" rx="1" fill="#e3f5ef" stroke="none" stroke-width="1.8"/>
+<rect x="514" y="300" width="14" height="18" rx="1" fill="#08776b" stroke="none" stroke-width="1.8"/>
+<rect x="530" y="300" width="14" height="18" rx="1" fill="#e3f5ef" stroke="none" stroke-width="1.8"/>
+<rect x="498" y="321" width="14" height="18" rx="1" fill="#08776b" stroke="none" stroke-width="1.8"/>
+<rect x="514" y="321" width="14" height="18" rx="1" fill="#e3f5ef" stroke="none" stroke-width="1.8"/>
+<rect x="530" y="321" width="14" height="18" rx="1" fill="#e3f5ef" stroke="none" stroke-width="1.8"/>
+<rect x="498" y="342" width="14" height="18" rx="1" fill="#e3f5ef" stroke="none" stroke-width="1.8"/>
+<rect x="514" y="342" width="14" height="18" rx="1" fill="#e3f5ef" stroke="none" stroke-width="1.8"/>
+<rect x="530" y="342" width="14" height="18" rx="1" fill="#08776b" stroke="none" stroke-width="1.8"/>
+<rect x="498" y="363" width="14" height="18" rx="1" fill="#e3f5ef" stroke="none" stroke-width="1.8"/>
+<rect x="514" y="363" width="14" height="18" rx="1" fill="#08776b" stroke="none" stroke-width="1.8"/>
+<rect x="530" y="363" width="14" height="18" rx="1" fill="#e3f5ef" stroke="none" stroke-width="1.8"/>
+<text x="521" y="412" text-anchor="middle" fill="#08776b" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700">T</text>
+<path d="M546 143 H581 V210" stroke="#216598" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-216598)"/>
+<path d="M546 339 H581 V262" stroke="#08776b" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-08776b)"/>
+<circle cx="581" cy="236" r="23" fill="#ffffff" stroke="#466176" stroke-width="2"/>
+<text x="581" y="244" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700">×</text>
+<path d="M606 236 H667" stroke="#183349" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-183349)"/>
 </g>
-<g><rect x="410" y="200" width="300" height="245" rx="10" fill="#8064A2" fill-opacity=".07" stroke="#8064A2" stroke-width="1.5"/>
-<text x="426" y="230" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700" fill="#203044">Pairwise similarities</text>
-<text x="426" y="261" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">S[i,j] = exp(a) · v_iᵀ t_j</text>
-<text x="426" y="288" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Learned logit scale a</text>
-<text x="426" y="315" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Diagonal = matched pairs</text>
-<text x="426" y="342" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Off-diagonal = negatives</text>
+<g id="batch-similarity">
+<text x="762" y="42" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="700">Pair scores</text>
+<text x="695" y="116" text-anchor="middle" fill="#08776b" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700">T1</text>
+<text x="647" y="163" text-anchor="middle" fill="#216598" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700">I1</text>
+<rect x="672" y="133" width="46" height="46" rx="2" fill="#183349" stroke="none" stroke-width="1.8"/>
+<path d="M685 156 l7 7 13 -15" stroke="#ffffff" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="722" y="133" width="46" height="46" rx="2" fill="#e2f0ee" stroke="none" stroke-width="1.8"/>
+<rect x="772" y="133" width="46" height="46" rx="2" fill="#dbe9f2" stroke="none" stroke-width="1.8"/>
+<rect x="822" y="133" width="46" height="46" rx="2" fill="#f0f5f8" stroke="none" stroke-width="1.8"/>
+<text x="745" y="116" text-anchor="middle" fill="#08776b" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700">T2</text>
+<text x="647" y="213" text-anchor="middle" fill="#216598" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700">I2</text>
+<rect x="672" y="183" width="46" height="46" rx="2" fill="#dbe9f2" stroke="none" stroke-width="1.8"/>
+<rect x="722" y="183" width="46" height="46" rx="2" fill="#183349" stroke="none" stroke-width="1.8"/>
+<path d="M735 206 l7 7 13 -15" stroke="#ffffff" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="772" y="183" width="46" height="46" rx="2" fill="#e2f0ee" stroke="none" stroke-width="1.8"/>
+<rect x="822" y="183" width="46" height="46" rx="2" fill="#dbe9f2" stroke="none" stroke-width="1.8"/>
+<text x="795" y="116" text-anchor="middle" fill="#08776b" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700">T3</text>
+<text x="647" y="263" text-anchor="middle" fill="#216598" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700">I3</text>
+<rect x="672" y="233" width="46" height="46" rx="2" fill="#e2f0ee" stroke="none" stroke-width="1.8"/>
+<rect x="722" y="233" width="46" height="46" rx="2" fill="#dbe9f2" stroke="none" stroke-width="1.8"/>
+<rect x="772" y="233" width="46" height="46" rx="2" fill="#183349" stroke="none" stroke-width="1.8"/>
+<path d="M785 256 l7 7 13 -15" stroke="#ffffff" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="822" y="233" width="46" height="46" rx="2" fill="#e2f0ee" stroke="none" stroke-width="1.8"/>
+<text x="845" y="116" text-anchor="middle" fill="#08776b" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700">T4</text>
+<text x="647" y="313" text-anchor="middle" fill="#216598" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700">I4</text>
+<rect x="672" y="283" width="46" height="46" rx="2" fill="#f0f5f8" stroke="none" stroke-width="1.8"/>
+<rect x="722" y="283" width="46" height="46" rx="2" fill="#e2f0ee" stroke="none" stroke-width="1.8"/>
+<rect x="772" y="283" width="46" height="46" rx="2" fill="#dbe9f2" stroke="none" stroke-width="1.8"/>
+<rect x="822" y="283" width="46" height="46" rx="2" fill="#183349" stroke="none" stroke-width="1.8"/>
+<path d="M835 306 l7 7 13 -15" stroke="#ffffff" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="670" y="181" width="200" height="50" rx="3" fill="none" stroke="#216598" stroke-width="2.6"/>
+<rect x="720" y="131" width="50" height="200" rx="3" fill="none" stroke="#08776b" stroke-width="2.6"/>
+<text x="767" y="405" text-anchor="middle" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400">Matched diagonal</text>
+<path d="M868 206 H934" stroke="#216598" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-216598)"/>
+<path d="M745 331 V354 H898 V306 H934" stroke="#08776b" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-08776b)"/>
 </g>
-<path d="M320 205 L410 260" fill="none" stroke="#526174" stroke-width="2"  marker-end="url(#arrow)"/>
-<path d="M320 430 L410 385" fill="none" stroke="#526174" stroke-width="2"  marker-end="url(#arrow)"/>
-<rect x="795" y="150" width="36" height="36" fill="#0072B2" fill-opacity="0.8"/>
-<rect x="833" y="150" width="36" height="36" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="871" y="150" width="36" height="36" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="909" y="150" width="36" height="36" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="947" y="150" width="36" height="36" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="985" y="150" width="36" height="36" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="795" y="188" width="36" height="36" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="833" y="188" width="36" height="36" fill="#0072B2" fill-opacity="0.8"/>
-<rect x="871" y="188" width="36" height="36" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="909" y="188" width="36" height="36" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="947" y="188" width="36" height="36" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="985" y="188" width="36" height="36" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="795" y="226" width="36" height="36" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="833" y="226" width="36" height="36" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="871" y="226" width="36" height="36" fill="#0072B2" fill-opacity="0.8"/>
-<rect x="909" y="226" width="36" height="36" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="947" y="226" width="36" height="36" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="985" y="226" width="36" height="36" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="795" y="264" width="36" height="36" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="833" y="264" width="36" height="36" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="871" y="264" width="36" height="36" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="909" y="264" width="36" height="36" fill="#0072B2" fill-opacity="0.8"/>
-<rect x="947" y="264" width="36" height="36" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="985" y="264" width="36" height="36" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="795" y="302" width="36" height="36" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="833" y="302" width="36" height="36" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="871" y="302" width="36" height="36" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="909" y="302" width="36" height="36" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="947" y="302" width="36" height="36" fill="#0072B2" fill-opacity="0.8"/>
-<rect x="985" y="302" width="36" height="36" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="795" y="340" width="36" height="36" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="833" y="340" width="36" height="36" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="871" y="340" width="36" height="36" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="909" y="340" width="36" height="36" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="947" y="340" width="36" height="36" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="985" y="340" width="36" height="36" fill="#0072B2" fill-opacity="0.8"/>
-<text x="795" y="410" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Rows: images; columns: text</text>
-<path d="M710 305 L785 270" fill="none" stroke="#526174" stroke-width="2"  marker-end="url(#arrow)"/>
-<path d="M910 420 L910 490" fill="none" stroke="#526174" stroke-width="2"  marker-end="url(#arrow)"/>
-<g><rect x="420" y="490" width="730" height="85" rx="10" fill="#D55E00" fill-opacity=".07" stroke="#D55E00" stroke-width="1.5"/>
-<text x="436" y="520" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700" fill="#203044">Loss = ½ [ image→text CE + text→image CE ]</text>
-<text x="436" y="551" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Gradients update both encoders and the logit scale.</text>
+<g id="directional-losses">
+<text x="1058" y="42" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="700">Two directions</text>
+<text x="1058" y="107" text-anchor="middle" fill="#216598" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">For image 2</text>
+<text x="1058" y="144" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400">Compare texts</text>
+<text x="1058" y="262" text-anchor="middle" fill="#08776b" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">For text 2</text>
+<text x="1058" y="377" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400">Compare images</text>
+<rect x="939" y="183" width="55" height="46" rx="4" fill="#e9f3fb" stroke="none" stroke-width="1.8"/>
+<text x="966.5" y="213" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="400">T1</text>
+<rect x="939" y="283" width="55" height="46" rx="4" fill="#e3f5ef" stroke="none" stroke-width="1.8"/>
+<text x="966.5" y="313" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="400">I1</text>
+<rect x="999" y="183" width="55" height="46" rx="4" fill="#216598" stroke="none" stroke-width="1.8"/>
+<text x="1026.5" y="213" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700">T2</text>
+<rect x="999" y="283" width="55" height="46" rx="4" fill="#08776b" stroke="none" stroke-width="1.8"/>
+<text x="1026.5" y="313" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700">I2</text>
+<rect x="1059" y="183" width="55" height="46" rx="4" fill="#e9f3fb" stroke="none" stroke-width="1.8"/>
+<text x="1086.5" y="213" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="400">T3</text>
+<rect x="1059" y="283" width="55" height="46" rx="4" fill="#e3f5ef" stroke="none" stroke-width="1.8"/>
+<text x="1086.5" y="313" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="400">I3</text>
+<rect x="1119" y="183" width="55" height="46" rx="4" fill="#e9f3fb" stroke="none" stroke-width="1.8"/>
+<text x="1146.5" y="213" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="400">T4</text>
+<rect x="1119" y="283" width="55" height="46" rx="4" fill="#e3f5ef" stroke="none" stroke-width="1.8"/>
+<text x="1146.5" y="313" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="400">I4</text>
+<path d="M22 447 H1177" stroke="#cbd8e1" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="245" y="494" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="26" font-weight="700">S = exp(t) · I Tᵀ</text>
+<text x="245" y="533" text-anchor="middle" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400">t is a learned logit scale</text>
+<text x="843" y="494" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700">Loss = ½ (CE over rows + CE over columns)</text>
+<text x="843" y="533" text-anchor="middle" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400">Each target is its paired index in the batch</text>
 </g>
-<text x="36" y="636" font-family="Liberation Sans,Arial,sans-serif" font-size="15" font-weight="400" fill="#203044">Original educational redraw · schematic values only · SVG text and objects remain editable</text>
 </svg>

@@ -1,33 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="182mm" height="100mm" viewBox="0 0 1200 660" role="img">
-<title>Preference alignment: RLHF / PPO versus DPO</title>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#526174"/></marker></defs><rect width="1200" height="660" fill="white"/>
-<text x="36" y="42" font-family="Liberation Sans,Arial,sans-serif" font-size="27" font-weight="700" fill="#203044">Preference alignment: RLHF / PPO versus DPO</text>
-<text x="36" y="73" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#203044">A training-path comparison; both paths begin with preference data and an initial policy.</text>
-<g><rect x="35" y="120" width="310" height="125" rx="10" fill="#B58200" fill-opacity=".07" stroke="#B58200" stroke-width="1.5"/>
-<text x="51" y="150" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700" fill="#203044">Shared preference dataset</text>
-<text x="51" y="181" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Prompt x</text>
-<text x="51" y="208" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Chosen y+ / rejected y−</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 728" width="182mm" height="110.413mm" role="img">
+<title>Learning from preferences · PPO and DPO</title><desc>Reward fitting with online rollouts above. Direct offline optimization of paired log probability ratios below. Both start with preference pairs.</desc>
+<defs>
+<marker id="end-183349" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="11.4" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 L2 6 Z" fill="#183349"/></marker>
+<marker id="end-466176" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="11.4" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 L2 6 Z" fill="#466176"/></marker>
+<marker id="end-216598" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="11.4" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 L2 6 Z" fill="#216598"/></marker>
+<marker id="end-08776b" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="11.4" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 L2 6 Z" fill="#08776b"/></marker>
+<marker id="end-b65220" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="11.4" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 L2 6 Z" fill="#b65220"/></marker>
+<marker id="end-714f86" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="11.4" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 L2 6 Z" fill="#714f86"/></marker>
+</defs>
+<rect x="0" y="0" width="1200" height="728" rx="0" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<g id="shared-examples">
+<text x="148" y="188" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="700">Preference data</text>
+<rect x="17" y="219" width="262" height="225" rx="10" fill="#f7fafd" stroke="#cbd8e1" stroke-width="1.8"/>
+<text x="148" y="265" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="700">Prompt x</text>
+<rect x="36" y="292" width="224" height="55" rx="5" fill="#e3f5ef" stroke="#08776b" stroke-width="1.8"/>
+<text x="148" y="327" text-anchor="middle" fill="#08776b" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700">Chosen y⁺</text>
+<rect x="36" y="365" width="224" height="55" rx="5" fill="#fff1e5" stroke="#b65220" stroke-width="1.8"/>
+<text x="148" y="400" text-anchor="middle" fill="#b65220" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700">Rejected y⁻</text>
+<path d="M279 332 H316" stroke="#183349" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="316" cy="332" r="4" fill="#183349"/>
+<path d="M316 332 V133 H361" stroke="#183349" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-183349)"/>
+<path d="M316 332 V488" stroke="#183349" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="316" cy="488" r="4" fill="#183349"/>
+<path d="M316 488 H361" stroke="#183349" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-183349)"/>
+<path d="M316 488 V615 H361" stroke="#183349" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-183349)"/>
+<text x="148" y="487" text-anchor="middle" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400">Same prompt,</text>
+<text x="148" y="517" text-anchor="middle" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400">ranked answers</text>
 </g>
-<path d="M345 180 L410 180" fill="none" stroke="#526174" stroke-width="2"  marker-end="url(#arrow)"/>
-<g><rect x="410" y="120" width="745" height="125" rx="10" fill="#0072B2" fill-opacity=".07" stroke="#0072B2" stroke-width="1.5"/>
-<text x="426" y="150" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700" fill="#203044">Classical RLHF / PPO</text>
-<text x="426" y="181" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Fit reward model r(x,y) from preference pairs</text>
-<text x="426" y="208" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Generate policy rollouts → reward scores → PPO updates with reference KL</text>
+<g id="ppo">
+<text x="363" y="42" text-anchor="start" fill="#216598" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700">a   RLHF with PPO</text>
+<text x="1178" y="42" text-anchor="end" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400">Online policy rollouts</text>
+<rect x="363" y="87" width="223" height="92" rx="7" fill="#e9f3fb" stroke="#216598" stroke-width="1.8"/>
+<text x="474.5" y="125" text-anchor="middle" fill="#216598" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700">Fit reward</text>
+<text x="474.5" y="157" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400">from pairs</text>
+<rect x="649" y="87" width="209" height="92" rx="7" fill="#fff1e5" stroke="#b65220" stroke-width="1.8"/>
+<text x="753.5" y="125" text-anchor="middle" fill="#b65220" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700">Score rollout</text>
+<text x="753.5" y="157" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400">fixed reward</text>
+<rect x="957" y="87" width="219" height="92" rx="7" fill="#e9f3fb" stroke="#216598" stroke-width="1.8"/>
+<text x="1066.5" y="125" text-anchor="middle" fill="#216598" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700">Sample y</text>
+<text x="1066.5" y="157" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400">current policy</text>
+<path d="M586 133 H647" stroke="#183349" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-183349)"/>
+<path d="M957 133 H860" stroke="#216598" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-216598)"/>
+<text x="909" y="116" text-anchor="middle" fill="#216598" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700">y</text>
+<path d="M754 179 V236" stroke="#b65220" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-b65220)"/>
+<text x="771" y="214" text-anchor="start" fill="#b65220" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="400">Reward</text>
+<rect x="363" y="238" width="243" height="73" rx="7" fill="#ffffff" stroke="#466176" stroke-width="1.8"/>
+<text x="484.5" y="281.64" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">Fixed reference</text>
+<path d="M606 275 H743" stroke="#466176" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-466176)"/>
+<text x="675" y="257" text-anchor="middle" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400">KL term</text>
+<rect x="745" y="238" width="257" height="73" rx="7" fill="#e9f3fb" stroke="#216598" stroke-width="1.8"/>
+<text x="873.5" y="281.98" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700">PPO update</text>
+<path d="M1002 275 H1067 V181" stroke="#216598" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-216598)"/>
 </g>
-<path d="M190 245 L190 330" fill="none" stroke="#526174" stroke-width="2"  marker-end="url(#arrow)"/>
-<path d="M190 330 L410 330" fill="none" stroke="#526174" stroke-width="2"  marker-end="url(#arrow)"/>
-<g><rect x="410" y="300" width="745" height="140" rx="10" fill="#009E73" fill-opacity=".07" stroke="#009E73" stroke-width="1.5"/>
-<text x="426" y="330" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700" fill="#203044">DPO: optimize on preference pairs</text>
-<text x="426" y="361" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Score chosen and rejected responses under policy and frozen reference</text>
-<text x="426" y="388" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Minimize −log σ(β [log[πθ(y+|x)/πref(y+|x)] − log[πθ(y−|x)/πref(y−|x)]])</text>
+<path d="M363 353 H1176" stroke="#cbd8e1" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<g id="dpo">
+<text x="363" y="407" text-anchor="start" fill="#08776b" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700">b   Direct preference optimization</text>
+<text x="1178" y="407" text-anchor="end" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400">Offline pairs</text>
+<rect x="363" y="452" width="243" height="73" rx="7" fill="#e3f5ef" stroke="#08776b" stroke-width="1.8"/>
+<text x="484.5" y="495.64" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">Trainable policy</text>
+<rect x="363" y="579" width="243" height="73" rx="7" fill="#ffffff" stroke="#466176" stroke-width="1.8"/>
+<text x="484.5" y="622.64" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">Fixed reference</text>
+<path d="M606 488 H689" stroke="#08776b" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-08776b)"/>
+<path d="M606 615 H689" stroke="#466176" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-466176)"/>
+<rect x="691" y="452" width="485" height="200" rx="8" fill="#ffffff" stroke="#08776b" stroke-width="1.8"/>
+<text x="933" y="490" text-anchor="middle" fill="#08776b" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">Log probability ratio for each y</text>
+<text x="933" y="533" font-size="23" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif">Δ(y) = log π(y | x) − log π<tspan dy="6" font-size="17">ref</tspan><tspan dy="-6">(y | x)</tspan></text>
+<path d="M718 551 H1150" stroke="#cbd8e1" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="933" y="587" text-anchor="middle" fill="#08776b" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">Loss for one preference pair</text>
+<text x="933" y="629" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="400">−log σ( β [Δ(y⁺) − Δ(y⁻)] )</text>
+<path d="M651 620 V610" stroke="#ffffff" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1074 652 V694 H651 V512 H608" stroke="#08776b" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-08776b)" stroke-dasharray="8 6"/>
+<text x="861" y="684" text-anchor="middle" fill="#08776b" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400">Update policy</text>
 </g>
-<g><rect x="35" y="485" width="535" height="100" rx="10" fill="#0072B2" fill-opacity=".07" stroke="#0072B2" stroke-width="1.5"/>
-<text x="51" y="515" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700" fill="#203044">RLHF components</text>
-<text x="51" y="546" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Policy updated; reward model and reference frozen in PPO</text>
-</g>
-<g><rect x="620" y="485" width="535" height="100" rx="10" fill="#009E73" fill-opacity=".07" stroke="#009E73" stroke-width="1.5"/>
-<text x="636" y="515" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700" fill="#203044">DPO components</text>
-<text x="636" y="546" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Trainable policy + frozen reference; no PPO rollout loop</text>
-</g>
-<text x="36" y="636" font-family="Liberation Sans,Arial,sans-serif" font-size="15" font-weight="400" fill="#203044">Original educational redraw · schematic values only · SVG text and objects remain editable</text>
 </svg>

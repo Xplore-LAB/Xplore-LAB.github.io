@@ -1,63 +1,113 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="182mm" height="100mm" viewBox="0 0 1200 660" role="img">
-<title>Switch routing: one expert selected for each token</title>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#526174"/></marker></defs><rect width="1200" height="660" fill="white"/>
-<text x="36" y="42" font-family="Liberation Sans,Arial,sans-serif" font-size="27" font-weight="700" fill="#203044">Switch routing: one expert selected for each token</text>
-<text x="36" y="73" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#203044">Top-1 routing, sparse expert computation and auxiliary load balancing (Fedus et al., 2022).</text>
-<g><rect x="35" y="130" width="270" height="130" rx="10" fill="#0072B2" fill-opacity=".07" stroke="#0072B2" stroke-width="1.5"/>
-<text x="51" y="160" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700" fill="#203044">Token representations</text>
-<text x="51" y="191" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">One row per token</text>
-<text x="51" y="218" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Router scores → softmax</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 596" width="182mm" height="90.393mm" role="img">
+<title>Switch Transformer · top-1 dispatch</title><desc>Five illustrative tokens select three experts. Each routed output is weighted by its selected probability, then restored to the input order.</desc>
+<defs>
+<marker id="end-183349" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="11.4" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 L2 6 Z" fill="#183349"/></marker>
+<marker id="end-466176" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="11.4" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 L2 6 Z" fill="#466176"/></marker>
+<marker id="end-216598" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="11.4" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 L2 6 Z" fill="#216598"/></marker>
+<marker id="end-08776b" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="11.4" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 L2 6 Z" fill="#08776b"/></marker>
+<marker id="end-b65220" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="11.4" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 L2 6 Z" fill="#b65220"/></marker>
+<marker id="end-714f86" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="11.4" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 L2 6 Z" fill="#714f86"/></marker>
+</defs>
+<rect x="0" y="0" width="1200" height="596" rx="0" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<g id="router">
+<text x="176" y="43" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="700">Router probabilities</text>
+<text x="118" y="99" text-anchor="middle" fill="#216598" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">E1</text>
+<text x="210" y="99" text-anchor="middle" fill="#08776b" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">E2</text>
+<text x="302" y="99" text-anchor="middle" fill="#b65220" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">E3</text>
+<text x="39" y="158" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700">x1</text>
+<rect x="77" y="124" width="82" height="53" rx="5" fill="#216598" stroke="none" stroke-width="1.8"/>
+<text x="118" y="158" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">0.76</text>
+<rect x="169" y="124" width="82" height="53" rx="5" fill="#f1f5f8" stroke="none" stroke-width="1.8"/>
+<text x="210" y="158" text-anchor="middle" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400">0.16</text>
+<rect x="261" y="124" width="82" height="53" rx="5" fill="#f1f5f8" stroke="none" stroke-width="1.8"/>
+<text x="302" y="158" text-anchor="middle" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400">0.08</text>
+<text x="39" y="230" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700">x2</text>
+<rect x="77" y="196" width="82" height="53" rx="5" fill="#f1f5f8" stroke="none" stroke-width="1.8"/>
+<text x="118" y="230" text-anchor="middle" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400">0.12</text>
+<rect x="169" y="196" width="82" height="53" rx="5" fill="#08776b" stroke="none" stroke-width="1.8"/>
+<text x="210" y="230" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">0.81</text>
+<rect x="261" y="196" width="82" height="53" rx="5" fill="#f1f5f8" stroke="none" stroke-width="1.8"/>
+<text x="302" y="230" text-anchor="middle" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400">0.07</text>
+<text x="39" y="302" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700">x3</text>
+<rect x="77" y="268" width="82" height="53" rx="5" fill="#f1f5f8" stroke="none" stroke-width="1.8"/>
+<text x="118" y="302" text-anchor="middle" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400">0.11</text>
+<rect x="169" y="268" width="82" height="53" rx="5" fill="#f1f5f8" stroke="none" stroke-width="1.8"/>
+<text x="210" y="302" text-anchor="middle" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400">0.21</text>
+<rect x="261" y="268" width="82" height="53" rx="5" fill="#b65220" stroke="none" stroke-width="1.8"/>
+<text x="302" y="302" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">0.68</text>
+<text x="39" y="374" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700">x4</text>
+<rect x="77" y="340" width="82" height="53" rx="5" fill="#216598" stroke="none" stroke-width="1.8"/>
+<text x="118" y="374" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">0.70</text>
+<rect x="169" y="340" width="82" height="53" rx="5" fill="#f1f5f8" stroke="none" stroke-width="1.8"/>
+<text x="210" y="374" text-anchor="middle" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400">0.12</text>
+<rect x="261" y="340" width="82" height="53" rx="5" fill="#f1f5f8" stroke="none" stroke-width="1.8"/>
+<text x="302" y="374" text-anchor="middle" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400">0.18</text>
+<text x="39" y="446" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700">x5</text>
+<rect x="77" y="412" width="82" height="53" rx="5" fill="#f1f5f8" stroke="none" stroke-width="1.8"/>
+<text x="118" y="446" text-anchor="middle" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400">0.25</text>
+<rect x="169" y="412" width="82" height="53" rx="5" fill="#08776b" stroke="none" stroke-width="1.8"/>
+<text x="210" y="446" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">0.55</text>
+<rect x="261" y="412" width="82" height="53" rx="5" fill="#f1f5f8" stroke="none" stroke-width="1.8"/>
+<text x="302" y="446" text-anchor="middle" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400">0.20</text>
 </g>
-<rect x="100" y="310" width="38" height="26" fill="#0072B2" fill-opacity="0.8"/>
-<rect x="142" y="310" width="38" height="26" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="184" y="310" width="38" height="26" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="100" y="340" width="38" height="26" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="142" y="340" width="38" height="26" fill="#0072B2" fill-opacity="0.8"/>
-<rect x="184" y="340" width="38" height="26" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="100" y="370" width="38" height="26" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="142" y="370" width="38" height="26" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="184" y="370" width="38" height="26" fill="#0072B2" fill-opacity="0.8"/>
-<rect x="100" y="400" width="38" height="26" fill="#0072B2" fill-opacity="0.8"/>
-<rect x="142" y="400" width="38" height="26" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="184" y="400" width="38" height="26" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="100" y="430" width="38" height="26" fill="#0072B2" fill-opacity="0.12"/>
-<rect x="142" y="430" width="38" height="26" fill="#0072B2" fill-opacity="0.8"/>
-<rect x="184" y="430" width="38" height="26" fill="#0072B2" fill-opacity="0.12"/>
-<text x="95" y="295" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#203044">Experts 1 / 2 / 3</text>
-<text x="35" y="495" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#203044">Rows: five illustrative tokens</text>
-<g><rect x="385" y="130" width="285" height="130" rx="10" fill="#8064A2" fill-opacity=".07" stroke="#8064A2" stroke-width="1.5"/>
-<text x="401" y="160" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700" fill="#203044">Top-1 dispatch</text>
-<text x="401" y="191" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">e(t) = argmax p(e | t)</text>
-<text x="401" y="218" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Capacity limits per expert</text>
+<g id="expert-batches">
+<text x="594" y="43" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="700">Top-1 dispatch</text>
+<text x="594" y="87" text-anchor="middle" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400">Capacity of two tokens</text>
+<rect x="484" y="118" width="220" height="102" rx="7" fill="#e9f3fb" stroke="#216598" stroke-width="1.8"/>
+<text x="594" y="149" text-anchor="middle" fill="#216598" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">Expert 1 · FFN</text>
+<rect x="512" y="164" width="74" height="41" rx="4" fill="#ffffff" stroke="#216598" stroke-width="1.8"/>
+<text x="549" y="192" text-anchor="middle" fill="#216598" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">x1</text>
+<rect x="601" y="164" width="74" height="41" rx="4" fill="#ffffff" stroke="#216598" stroke-width="1.8"/>
+<text x="638" y="192" text-anchor="middle" fill="#216598" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">x4</text>
+<rect x="484" y="242" width="220" height="102" rx="7" fill="#e3f5ef" stroke="#08776b" stroke-width="1.8"/>
+<text x="594" y="273" text-anchor="middle" fill="#08776b" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">Expert 2 · FFN</text>
+<rect x="512" y="288" width="74" height="41" rx="4" fill="#ffffff" stroke="#08776b" stroke-width="1.8"/>
+<text x="549" y="316" text-anchor="middle" fill="#08776b" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">x2</text>
+<rect x="601" y="288" width="74" height="41" rx="4" fill="#ffffff" stroke="#08776b" stroke-width="1.8"/>
+<text x="638" y="316" text-anchor="middle" fill="#08776b" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">x5</text>
+<rect x="484" y="366" width="220" height="102" rx="7" fill="#fff1e5" stroke="#b65220" stroke-width="1.8"/>
+<text x="594" y="397" text-anchor="middle" fill="#b65220" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">Expert 3 · FFN</text>
+<rect x="512" y="412" width="74" height="41" rx="4" fill="#ffffff" stroke="#b65220" stroke-width="1.8"/>
+<text x="549" y="440" text-anchor="middle" fill="#b65220" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">x3</text>
+<rect x="601" y="412" width="74" height="41" rx="4" fill="none" stroke="#466176" stroke-width="1.8" stroke-dasharray="4 5"/>
+<text x="638" y="440" text-anchor="middle" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="400">Free</text>
 </g>
-<path d="M305 195 L385 195" fill="none" stroke="#526174" stroke-width="2"  marker-end="url(#arrow)"/>
-<g><rect x="800" y="110" width="350" height="105" rx="10" fill="#0072B2" fill-opacity=".07" stroke="#0072B2" stroke-width="1.5"/>
-<text x="816" y="140" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700" fill="#203044">Expert 1 · FFN</text>
-<text x="816" y="171" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Compute only assigned tokens</text>
+<g id="dispatch-and-restore">
+<text x="993" y="43" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="700">Restore token order</text>
+<text x="993" y="87" text-anchor="middle" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400">Gate × expert output</text>
+<path d="M351 150 C407 150 429 150 481 150" stroke="#ffffff" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M351 150 C407 150 429 150 481 150" stroke="#216598" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-216598)"/>
+<path d="M706 150 C756 150 780 150 831 150" stroke="#ffffff" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M706 150 C756 150 780 150 831 150" stroke="#216598" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-216598)"/>
+<rect x="834" y="124" width="344" height="53" rx="5" fill="#e9f3fb" stroke="none" stroke-width="1.8"/>
+<text x="1006" y="158" text-anchor="middle" fill="#216598" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700">y1 = 0.76 × E1(x1)</text>
+<path d="M351 222 C407 222 429 274 481 274" stroke="#ffffff" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M351 222 C407 222 429 274 481 274" stroke="#08776b" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-08776b)"/>
+<path d="M706 274 C756 274 780 222 831 222" stroke="#ffffff" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M706 274 C756 274 780 222 831 222" stroke="#08776b" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-08776b)"/>
+<rect x="834" y="196" width="344" height="53" rx="5" fill="#e3f5ef" stroke="none" stroke-width="1.8"/>
+<text x="1006" y="230" text-anchor="middle" fill="#08776b" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700">y2 = 0.81 × E2(x2)</text>
+<path d="M351 294 C407 294 429 405 481 405" stroke="#ffffff" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M351 294 C407 294 429 405 481 405" stroke="#b65220" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-b65220)"/>
+<path d="M706 405 C756 405 780 294 831 294" stroke="#ffffff" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M706 405 C756 405 780 294 831 294" stroke="#b65220" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-b65220)"/>
+<rect x="834" y="268" width="344" height="53" rx="5" fill="#fff1e5" stroke="none" stroke-width="1.8"/>
+<text x="1006" y="302" text-anchor="middle" fill="#b65220" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700">y3 = 0.68 × E3(x3)</text>
+<path d="M351 366 C407 366 429 189 481 189" stroke="#ffffff" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M351 366 C407 366 429 189 481 189" stroke="#216598" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-216598)"/>
+<path d="M706 189 C756 189 780 366 831 366" stroke="#ffffff" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M706 189 C756 189 780 366 831 366" stroke="#216598" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-216598)"/>
+<rect x="834" y="340" width="344" height="53" rx="5" fill="#e9f3fb" stroke="none" stroke-width="1.8"/>
+<text x="1006" y="374" text-anchor="middle" fill="#216598" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700">y4 = 0.70 × E1(x4)</text>
+<path d="M351 438 C407 438 429 313 481 313" stroke="#ffffff" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M351 438 C407 438 429 313 481 313" stroke="#08776b" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-08776b)"/>
+<path d="M706 313 C756 313 780 438 831 438" stroke="#ffffff" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M706 313 C756 313 780 438 831 438" stroke="#08776b" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-08776b)"/>
+<rect x="834" y="412" width="344" height="53" rx="5" fill="#e3f5ef" stroke="none" stroke-width="1.8"/>
+<text x="1006" y="446" text-anchor="middle" fill="#08776b" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700">y5 = 0.55 × E2(x5)</text>
+<path d="M23 501 H1177" stroke="#cbd8e1" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="24" y="542" text-anchor="start" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700">Training objective</text>
+<text x="277" y="542" text-anchor="start" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400">Task loss + auxiliary load-balancing loss</text>
+<text x="24" y="578" text-anchor="start" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="400">Illustrative router scores. All five tokens fit within capacity.</text>
 </g>
-<path d="M760 163 L800 163" fill="none" stroke="#526174" stroke-width="2"  marker-end="url(#arrow)"/>
-<g><rect x="800" y="255" width="350" height="105" rx="10" fill="#009E73" fill-opacity=".07" stroke="#009E73" stroke-width="1.5"/>
-<text x="816" y="285" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700" fill="#203044">Expert 2 · FFN</text>
-<text x="816" y="316" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Compute only assigned tokens</text>
-</g>
-<path d="M760 308 L800 308" fill="none" stroke="#526174" stroke-width="2"  marker-end="url(#arrow)"/>
-<g><rect x="800" y="400" width="350" height="105" rx="10" fill="#D55E00" fill-opacity=".07" stroke="#D55E00" stroke-width="1.5"/>
-<text x="816" y="430" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700" fill="#203044">Expert 3 · FFN</text>
-<text x="816" y="461" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Compute only assigned tokens</text>
-</g>
-<path d="M760 453 L800 453" fill="none" stroke="#526174" stroke-width="2"  marker-end="url(#arrow)"/>
-<path d="M670 195 L760 195" fill="none" stroke="#526174" stroke-width="2"  marker-end="url(#arrow)"/>
-<path d="M760 163 V453" fill="none" stroke="#526174" stroke-width="2"/>
-<g><rect x="370" y="450" width="350" height="115" rx="10" fill="#009E73" fill-opacity=".07" stroke="#009E73" stroke-width="1.5"/>
-<text x="386" y="480" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700" fill="#203044">Combine outputs</text>
-<text x="386" y="511" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">y_t = p(e(t) | t) · E_e(t)(x_t)</text>
-<text x="386" y="538" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Restore original token order</text>
-</g>
-<path d="M1150 163 L1175 163" fill="none" stroke="#526174" stroke-width="2"  marker-end="url(#arrow)"/>
-<path d="M1150 308 L1175 308" fill="none" stroke="#526174" stroke-width="2"  marker-end="url(#arrow)"/>
-<path d="M1150 453 L1175 453" fill="none" stroke="#526174" stroke-width="2"  marker-end="url(#arrow)"/>
-<path d="M1175 163 V535" fill="none" stroke="#526174" stroke-width="2"/>
-<path d="M1175 535 L720 535" fill="none" stroke="#526174" stroke-width="2"  marker-end="url(#arrow)"/>
-<text x="35" y="585" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Training: task loss + load-balancing loss. Capacity overflow handling must be specified by implementation.</text>
-<text x="36" y="636" font-family="Liberation Sans,Arial,sans-serif" font-size="15" font-weight="400" fill="#203044">Original educational redraw · schematic values only · SVG text and objects remain editable</text>
 </svg>

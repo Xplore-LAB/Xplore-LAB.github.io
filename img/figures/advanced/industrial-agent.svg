@@ -1,63 +1,95 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="182mm" height="100mm" viewBox="0 0 1200 660" role="img">
-<title>Industrial agent: decisions with an explicit feedback loop</title>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#526174"/></marker></defs><rect width="1200" height="660" fill="white"/>
-<text x="36" y="42" font-family="Liberation Sans,Arial,sans-serif" font-size="27" font-weight="700" fill="#203044">Industrial agent: decisions with an explicit feedback loop</text>
-<text x="36" y="73" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#203044">Conceptual design example; simulator validation and safety checks precede plant execution.</text>
-<g><rect x="35" y="120" width="220" height="150" rx="10" fill="#0072B2" fill-opacity=".07" stroke="#0072B2" stroke-width="1.5"/>
-<text x="51" y="150" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700" fill="#203044">Observe context</text>
-<text x="51" y="181" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Sensors / alarms</text>
-<text x="51" y="208" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Operating regime</text>
-<text x="51" y="235" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Uncertainty / timestamps</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 586" width="182mm" height="88.877mm" role="img">
+<title>Industrial decision loop</title><desc>Conceptual example. A rejected candidate returns to planning. Only checked outcomes from reviewed actions return to the record store.</desc>
+<defs>
+<marker id="end-183349" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="11.4" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 L2 6 Z" fill="#183349"/></marker>
+<marker id="end-466176" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="11.4" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 L2 6 Z" fill="#466176"/></marker>
+<marker id="end-216598" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="11.4" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 L2 6 Z" fill="#216598"/></marker>
+<marker id="end-08776b" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="11.4" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 L2 6 Z" fill="#08776b"/></marker>
+<marker id="end-b65220" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="11.4" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 L2 6 Z" fill="#b65220"/></marker>
+<marker id="end-714f86" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="11.4" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L12 6 L0 12 L2 6 Z" fill="#714f86"/></marker>
+</defs>
+<rect x="0" y="0" width="1200" height="586" rx="0" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<g id="state-window">
+<text x="130" y="41" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700">Observation</text>
+<rect x="20" y="66" width="220" height="178" rx="5" fill="#f7fafd" stroke="#cbd8e1" stroke-width="1.8"/>
+<path d="M38 115 H222" stroke="#cbd8e1" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M38 159 H222" stroke="#cbd8e1" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M38 203 H222" stroke="#cbd8e1" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="161" y="82" width="58" height="121" rx="0" fill="#e9f3fb" stroke="none" stroke-width="1.8"/>
+<path d="M38 148 L50 155 60 143 74 152 84 125 96 131 102 112 119 130 133 125 142 152 156 141 171 148 179 116 195 124 207 110 218 104" stroke="#216598" stroke-width="3.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M38 191 L56 186 69 197 85 188 101 192 122 178 134 183 149 163 160 175 182 169 199 182 218 174" stroke="#08776b" stroke-width="3.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M161 84 V203" stroke="#466176" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="130" y="231" text-anchor="middle" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400">Recent signals</text>
+<text x="130" y="279" text-anchor="middle" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400">Current regime</text>
 </g>
-<g><rect x="325" y="120" width="250" height="150" rx="10" fill="#009E73" fill-opacity=".07" stroke="#009E73" stroke-width="1.5"/>
-<text x="341" y="150" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700" fill="#203044">Retrieve experience</text>
-<text x="341" y="181" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Semantic relevance</text>
-<text x="341" y="208" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Regime applicability</text>
-<text x="341" y="235" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Provenance + expiry</text>
+<g id="retrieve-records">
+<text x="411" y="41" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700">Retrieval</text>
+<rect x="283" y="55" width="254" height="199" rx="5" fill="#f7fafd" stroke="#cbd8e1" stroke-width="1.8"/>
+<rect x="301" y="66" width="220" height="50" rx="5" fill="#e3f5ef" stroke="#08776b" stroke-width="1.8"/>
+<text x="337" y="98" text-anchor="middle" fill="#08776b" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">R1</text>
+<path d="M370 75 v32" stroke="#cbd8e1" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="439" y="98" text-anchor="middle" fill="#08776b" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400">Matched</text>
+<rect x="301" y="130" width="220" height="50" rx="5" fill="#ffffff" stroke="#cbd8e1" stroke-width="1.8"/>
+<text x="337" y="162" text-anchor="middle" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">R2</text>
+<path d="M370 139 v32" stroke="#cbd8e1" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="439" y="162" text-anchor="middle" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400">Expired</text>
+<rect x="301" y="194" width="220" height="50" rx="5" fill="#e3f5ef" stroke="#08776b" stroke-width="1.8"/>
+<text x="337" y="226" text-anchor="middle" fill="#08776b" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">R3</text>
+<path d="M370 203 v32" stroke="#cbd8e1" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="439" y="226" text-anchor="middle" fill="#08776b" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400">Matched</text>
+<text x="411" y="279" text-anchor="middle" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400">Check relevance</text>
+<path d="M240 155 H281" stroke="#183349" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-183349)"/>
+<path d="M521 91 H555 V219 H521" stroke="#08776b" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="555" cy="155" r="4" fill="#08776b"/>
+<path d="M555 155 H587" stroke="#08776b" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-08776b)"/>
 </g>
-<g><rect x="645" y="120" width="240" height="150" rx="10" fill="#8064A2" fill-opacity=".07" stroke="#8064A2" stroke-width="1.5"/>
-<text x="661" y="150" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700" fill="#203044">Plan &amp; call tools</text>
-<text x="661" y="181" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Candidate actions</text>
-<text x="661" y="208" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Simulator / knowledge</text>
-<text x="661" y="235" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Predicted constraints</text>
+<g id="plan-and-simulate">
+<text x="708" y="41" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700">Simulation</text>
+<rect x="589" y="66" width="238" height="178" rx="5" fill="#f7fafd" stroke="#cbd8e1" stroke-width="1.8"/>
+<path d="M607 84 V207 H811" stroke="#466176" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M609 118 H811" stroke="#b65220" stroke-width="2.1" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 6"/>
+<text x="799" y="108" text-anchor="end" fill="#b65220" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="400">Limit</text>
+<path d="M609 186 H635 C661 186 666 87 701 89 S748 154 810 149" stroke="#b65220" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M609 186 H635 C660 186 670 136 704 135 S751 151 810 149" stroke="#216598" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="708" y="232" text-anchor="middle" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400">Plan horizon</text>
+<path d="M827 155 H898" stroke="#183349" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-183349)"/>
 </g>
-<g><rect x="955" y="120" width="210" height="150" rx="10" fill="#D55E00" fill-opacity=".07" stroke="#D55E00" stroke-width="1.5"/>
-<text x="971" y="150" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700" fill="#203044">Safety gate</text>
-<text x="971" y="181" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Check hard limits</text>
-<text x="971" y="208" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Approve or reject</text>
-<text x="971" y="235" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Human escalation</text>
+<g id="decision">
+<text x="1029" y="41" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700">Constraint test</text>
+<path d="M900 155 L1029 65 1158 155 1029 245 Z" stroke="#b65220" stroke-width="2.4" fill="#fff1e5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1029" y="149" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700">Within</text>
+<text x="1029" y="179" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700">limits?</text>
+<path d="M1029 245 V310 H708 V247" stroke="#b65220" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-b65220)" stroke-dasharray="8 6"/>
+<text x="866" y="297" text-anchor="middle" fill="#b65220" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">No · replan</text>
+<path d="M1158 155 H1181 V439 H1155" stroke="#08776b" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-08776b)"/>
+<text x="1116" y="295" text-anchor="middle" fill="#08776b" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700">Yes</text>
 </g>
-<path d="M255 195 L325 195" fill="none" stroke="#526174" stroke-width="2"  marker-end="url(#arrow)"/>
-<path d="M575 195 L645 195" fill="none" stroke="#526174" stroke-width="2"  marker-end="url(#arrow)"/>
-<path d="M885 195 L955 195" fill="none" stroke="#526174" stroke-width="2"  marker-end="url(#arrow)"/>
-<g><rect x="35" y="365" width="270" height="145" rx="10" fill="#009E73" fill-opacity=".07" stroke="#009E73" stroke-width="1.5"/>
-<text x="51" y="395" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700" fill="#203044">Experience store</text>
-<text x="51" y="426" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Context → action → outcome</text>
-<text x="51" y="453" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Revise validity conditions</text>
-<text x="51" y="480" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Keep an auditable history</text>
+<g id="review-and-monitor">
+<text x="1011" y="366" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="700">Review &amp; monitor</text>
+<rect x="865" y="387" width="288" height="105" rx="5" fill="#e9f3fb" stroke="#216598" stroke-width="1.8"/>
+<text x="1009" y="429" text-anchor="middle" fill="#216598" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">Operator approval</text>
+<text x="1009" y="465" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400">Observe response</text>
+<path d="M865 439 H790" stroke="#183349" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-183349)"/>
 </g>
-<g><rect x="390" y="365" width="300" height="145" rx="10" fill="#B58200" fill-opacity=".07" stroke="#B58200" stroke-width="1.5"/>
-<text x="406" y="395" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700" fill="#203044">Feedback &amp; attribution</text>
-<text x="406" y="426" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Compare expected / observed</text>
-<text x="406" y="453" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Separate tool and model errors</text>
-<text x="406" y="480" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Update with verified outcomes</text>
+<g id="validate">
+<text x="659" y="366" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="700">Verify outcome</text>
+<rect x="528" y="387" width="260" height="105" rx="5" fill="#ffffff" stroke="#cbd8e1" stroke-width="1.8"/>
+<path d="M545 474 H770 M545 474 V402" stroke="#cbd8e1" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M546 469 H568 C602 469 595 408 627 408 S668 449 710 438 H771" stroke="#216598" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M546 469 H568 C600 469 614 419 638 418 S681 438 716 435 H771" stroke="#466176" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 6"/>
+<path d="M531 522 h31" stroke="#216598" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="571" y="529" text-anchor="start" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="400">Seen</text>
+<path d="M632 522 h31" stroke="#466176" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5"/>
+<text x="674" y="529" text-anchor="start" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="400">Predicted</text>
+<path d="M528 439 H450" stroke="#08776b" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-08776b)"/>
 </g>
-<g><rect x="850" y="365" width="315" height="145" rx="10" fill="#0072B2" fill-opacity=".07" stroke="#0072B2" stroke-width="1.5"/>
-<text x="866" y="395" font-family="Liberation Sans,Arial,sans-serif" font-size="21" font-weight="700" fill="#203044">Execute &amp; monitor</text>
-<text x="866" y="426" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Approved action / operator review</text>
-<text x="866" y="453" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Observe process response</text>
-<text x="866" y="480" font-family="Liberation Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#203044">Stop or fall back on violation</text>
+<g id="write-back">
+<text x="271" y="366" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="700">Experience store</text>
+<rect x="90" y="387" width="358" height="105" rx="5" fill="#e3f5ef" stroke="#08776b" stroke-width="1.8"/>
+<text x="269" y="429" text-anchor="middle" fill="#08776b" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700">Context · action · outcome</text>
+<text x="269" y="465" text-anchor="middle" fill="#183349" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400">Validity and provenance</text>
+<text x="269" y="529" text-anchor="middle" fill="#466176" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="400">Only verified records</text>
+<path d="M90 439 H46 V315 H263 V220 H281" stroke="#08776b" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#end-08776b)"/>
+<text x="141" y="306" text-anchor="middle" fill="#08776b" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700">Reuse</text>
 </g>
-<path d="M1060 270 L1060 365" fill="none" stroke="#526174" stroke-width="2"  marker-end="url(#arrow)"/>
-<path d="M850 435 L690 435" fill="none" stroke="#526174" stroke-width="2"  marker-end="url(#arrow)"/>
-<path d="M390 435 L305 435" fill="none" stroke="#526174" stroke-width="2"  marker-end="url(#arrow)"/>
-<path d="M170 365 L170 295" fill="none" stroke="#526174" stroke-width="2"  marker-end="url(#arrow)"/>
-<path d="M170 295 L430 295" fill="none" stroke="#526174" stroke-width="2"  marker-end="url(#arrow)"/>
-<path d="M430 295 L430 270" fill="none" stroke="#526174" stroke-width="2"  marker-end="url(#arrow)"/>
-<path d="M1060 270 L1060 295" fill="none" stroke="#526174" stroke-width="2"  stroke-dasharray='7 5' marker-end="url(#arrow)"/>
-<path d="M1060 295 L765 295" fill="none" stroke="#526174" stroke-width="2"  stroke-dasharray='7 5' marker-end="url(#arrow)"/>
-<path d="M765 295 L765 270" fill="none" stroke="#526174" stroke-width="2"  stroke-dasharray='7 5' marker-end="url(#arrow)"/>
-<text x="820" y="321" font-family="Liberation Sans,Arial,sans-serif" font-size="17" font-weight="400" fill="#203044">Reject → replan</text>
-<text x="36" y="570" font-family="Liberation Sans,Arial,sans-serif" font-size="20" font-weight="400" fill="#203044">Evaluation: task success + constraint violations + stale-experience reuse + tool / token cost</text>
-<text x="36" y="636" font-family="Liberation Sans,Arial,sans-serif" font-size="15" font-weight="400" fill="#203044">Original educational redraw · schematic values only · SVG text and objects remain editable</text>
 </svg>

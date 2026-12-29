@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="648pt" height="190.8pt" viewBox="0 0 648 190.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2001-01-01T00:00:00+00:00</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 190.8
+L 648 190.8
+L 648 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 17.9901 132.0336
+L 141.0291 132.0336
+Q 146.1888 132.0336 146.1888 126.621818
+L 146.1888 55.436073
+Q 146.1888 50.024291 141.0291 50.024291
+L 17.9901 50.024291
+Q 12.8304 50.024291 12.8304 55.436073
+L 12.8304 126.621818
+Q 12.8304 132.0336 17.9901 132.0336
+z
+" clip-path="url(#p8fdda82c2c)" style="fill: #f5f8fa; stroke: #53687b; stroke-width: 0.85; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 180.7191 132.0336
+L 303.7581 132.0336
+Q 308.9178 132.0336 308.9178 126.621818
+L 308.9178 55.436073
+Q 308.9178 50.024291 303.7581 50.024291
+L 180.7191 50.024291
+Q 175.5594 50.024291 175.5594 55.436073
+L 175.5594 126.621818
+Q 175.5594 132.0336 180.7191 132.0336
+z
+" clip-path="url(#p8fdda82c2c)" style="fill: #eaf4fc; stroke: #115b9f; stroke-width: 1.25; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 343.4481 132.0336
+L 466.4871 132.0336
+Q 471.6468 132.0336 471.6468 126.621818
+L 471.6468 55.436073
+Q 471.6468 50.024291 466.4871 50.024291
+L 343.4481 50.024291
+Q 338.2884 50.024291 338.2884 55.436073
+L 338.2884 126.621818
+Q 338.2884 132.0336 343.4481 132.0336
+z
+" clip-path="url(#p8fdda82c2c)" style="fill: #eaf4fc; stroke: #115b9f; stroke-width: 1.25; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 506.1771 132.0336
+L 629.2161 132.0336
+Q 634.3758 132.0336 634.3758 126.621818
+L 634.3758 55.436073
+Q 634.3758 50.024291 629.2161 50.024291
+L 506.1771 50.024291
+Q 501.0174 50.024291 501.0174 55.436073
+L 501.0174 126.621818
+Q 501.0174 132.0336 506.1771 132.0336
+z
+" clip-path="url(#p8fdda82c2c)" style="fill: #f5f8fa; stroke: #53687b; stroke-width: 0.85; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 175.5594 139.943127
+L 175.5594 148.685236
+L 471.6468 148.685236
+L 471.6468 139.943127
+" clip-path="url(#p8fdda82c2c)" style="fill: none; stroke: #115b9f; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #53687b" x="79.5096" y="31.707491" transform="rotate(-0 79.5096 31.707491)">Stage 1</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 11.6px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #183247" x="79.5096" y="79.164655" transform="rotate(-0 79.5096 79.164655)">Raw QA Pairs</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #53687b" x="79.5096" y="107.056145" transform="rotate(-0 79.5096 107.056145)">858 pairs</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 147.189093 91.237091
+Q 160.873818 91.237091 173.105099 91.237091
+" style="fill: none; stroke: #53687b; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 167.905099 88.637091
+L 173.105099 91.237091
+L 167.905099 93.837091
+z
+" style="fill: #53687b; stroke: #53687b; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #115b9f" x="242.2386" y="31.707491" transform="rotate(-0 242.2386 31.707491)">Stage 2</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 11.6px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #183247" x="242.2386" y="79.164655" transform="rotate(-0 242.2386 79.164655)">Rule Filtering</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #53687b" x="242.2386" y="107.056145" transform="rotate(-0 242.2386 107.056145)">schema rules</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 309.918093 91.237091
+Q 323.602818 91.237091 335.834099 91.237091
+" style="fill: none; stroke: #53687b; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 330.634099 88.637091
+L 335.834099 91.237091
+L 330.634099 93.837091
+z
+" style="fill: #53687b; stroke: #53687b; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #115b9f" x="404.9676" y="31.707491" transform="rotate(-0 404.9676 31.707491)">Stage 3</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 11.6px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #183247" x="404.9676" y="79.164655" transform="rotate(-0 404.9676 79.164655)">Ontology Align</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #53687b" x="404.9676" y="107.056145" transform="rotate(-0 404.9676 107.056145)">KG mapping</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 472.647093 91.237091
+Q 486.331818 91.237091 498.563099 91.237091
+" style="fill: none; stroke: #53687b; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 493.363099 88.637091
+L 498.563099 91.237091
+L 493.363099 93.837091
+z
+" style="fill: #53687b; stroke: #53687b; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #53687b" x="567.6966" y="31.707491" transform="rotate(-0 567.6966 31.707491)">Stage 4</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 11.6px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #183247" x="567.6966" y="79.164655" transform="rotate(-0 567.6966 79.164655)">SFT Dataset</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #53687b" x="567.6966" y="107.056145" transform="rotate(-0 567.6966 107.056145)">611 pairs</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #115b9f" x="323.6031" y="172.413818" transform="rotate(-0 323.6031 172.413818)">Ontology-guided construction</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p8fdda82c2c">
+   <rect x="6.48" y="3.816" width="635.04" height="183.168"/>
+  </clipPath>
+ </defs>
+</svg>

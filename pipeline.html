@@ -1,836 +1,371 @@
 ---
-title: 论文 Pipeline 真图案例库
-description: 顶会与工业 LLM 论文中的真实 pipeline / 架构图原始样本，按构图类型分组，配简要设计分析。
+title: 论文构图案例
+description: 从 14 张论文原图学习阶段流程、方法对照、双路汇合、编解码与工业诊断的构图方法。
 ---
 <!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>论文 Pipeline 真图案例库 | Xplore-LAB</title>
-<meta name="description" content="顶会与工业 LLM 论文中的真实 pipeline / 架构图原始样本，按构图类型分组，配简要设计分析。">
-<script>document.documentElement.classList.add('js');</script>
-<style>
-:root {
-  --accent: #0ea5e9;
-  --accent-deep: #6366f1;
-  --ink: #24292f;
-  --ink-soft: #57606a;
-  --ink-faint: #8b949e;
-  --line: #e5e9ee;
-  --wash: #f6f8fa;
-  --ease-natural: cubic-bezier(0.22, 1, 0.36, 1);
-  --serif: Georgia, "Times New Roman", "Songti SC", serif;
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  --mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: var(--sans);
-  font-size: 17px;
-  line-height: 1.75;
-  color: var(--ink);
-  background: #fff;
-  -webkit-font-smoothing: antialiased;
-}
-::selection { background: rgba(14,165,233,.18); }
-.page { max-width: 880px; margin: 0 auto; padding: 0 24px 80px; }
-nav {
-  display: flex; justify-content: space-between; align-items: baseline;
-  padding: 28px 0 0;
-}
-.wordmark {
-  font-family: var(--serif); font-size: 20px; font-weight: 700;
-  color: var(--ink); text-decoration: none;
-}
-.nav-links { display: flex; gap: 22px; }
-.nav-links a {
-  color: var(--ink-soft); text-decoration: none; font-size: 15px;
-  background-image: linear-gradient(var(--accent), var(--accent));
-  background-size: 0% 1.5px; background-repeat: no-repeat; background-position: left 96%;
-  transition: background-size .3s var(--ease-natural), color .2s ease;
-  padding-bottom: 2px;
-}
-.nav-links a:hover { color: var(--ink); background-size: 100% 1.5px; }
-.nav-links a.active { color: var(--ink); background-size: 100% 1.5px; }
-
-header.archive-head { padding: 56px 0 18px; }
-header.archive-head h1 {
-  font-family: var(--serif); font-size: clamp(30px, 5.5vw, 40px);
-  margin: 0 0 8px;
-}
-header.archive-head p { margin: 0; color: var(--ink-faint); font-size: 15px; }
-header.archive-head .crumbs {
-  font-size: 13.5px; color: var(--ink-faint); margin: 0 0 14px;
-}
-header.archive-head .crumbs a { color: var(--ink-soft); text-decoration: none; }
-header.archive-head .crumbs a:hover { color: var(--accent); }
-
-section { padding: 28px 0 4px; }
-h2.section-title {
-  font-family: var(--serif); font-size: 22px; font-weight: 700;
-  margin: 0 0 18px; padding-bottom: 10px;
-  border-bottom: 1px solid var(--line);
-}
-h3.group-title {
-  font-family: var(--serif); font-size: 18px; font-weight: 700;
-  margin: 38px 0 4px;
-}
-h3.group-title .gletter { color: var(--accent); margin-right: 8px; }
-p.group-note { font-size: 13.5px; color: var(--ink-faint); margin: 0 0 14px; }
-p.toc { font-size: 13.5px; margin: -2px 0 16px; color: var(--ink-faint); }
-p.toc a { color: var(--accent); text-decoration: none; margin-right: 16px; }
-p.toc a:hover { text-decoration: underline; text-underline-offset: 3px; }
-p.note { font-size: 14px; color: var(--ink-soft); margin: 0 0 16px; }
-
-.fig-card {
-  border: 1px solid var(--line); border-radius: 10px;
-  padding: 18px 18px 14px; margin-bottom: 18px; background: #fff;
-  transition: box-shadow .3s var(--ease-natural);
-}
-.fig-card:hover { box-shadow: 0 10px 28px rgba(36,41,47,.08); }
-.fig-card h3 { margin: 0 0 4px; font-size: 16.5px; line-height: 1.45; }
-.fig-card h3 .fnum {
-  color: var(--accent); font-family: var(--serif);
-  margin-right: 8px;
-}
-.fig-card .meta {
-  font-size: 13px; color: var(--ink-faint); margin: 0 0 10px;
-}
-.fig-card .meta a { color: var(--ink-soft); text-decoration: none; }
-.fig-card .meta a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
-.fig-card .meta .tag {
-  display: inline-block; padding: 1px 8px; margin-right: 6px;
-  background: var(--wash); border: 1px solid var(--line);
-  border-radius: 99px; font-size: 11.5px; color: var(--ink-soft);
-  font-family: var(--mono); letter-spacing: .02em;
-}
-.fig-card .why { font-size: 14px; color: var(--ink-soft); margin: 0 0 12px; }
-.fig-card figure { margin: 0 0 10px; }
-.fig-card figure a { display: block; }
-.fig-card figure img {
-  display: block; width: 100%; height: auto;
-  border: 1px solid var(--line); border-radius: 6px;
-  background: #fff;
-}
-.fig-card figcaption {
-  font-size: 12.5px; color: var(--ink-faint);
-  margin: 6px 2px 4px; line-height: 1.55;
-}
-.fig-card figcaption .orig {
-  font-family: var(--mono); font-size: 11.5px;
-}
-.fig-card ol.tips { margin: 4px 0 4px; padding-left: 22px; font-size: 14px; color: var(--ink-soft); }
-.fig-card ol.tips li { margin-bottom: 5px; }
-.fig-card ol.tips li b { color: var(--ink); font-weight: 600; }
-
-footer {
-  margin-top: 60px; padding-top: 22px;
-  border-top: 1px solid var(--line);
-  font-size: 13px; color: var(--ink-faint);
-  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
-}
-footer a { color: var(--ink-soft); text-decoration: none; }
-footer a:hover { color: var(--accent); }
-
-/* 教程专用：表格 + 代码块 */
-table.spec { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 0 0 14px; }
-table.spec th, table.spec td {
-  text-align: left; padding: 7px 10px;
-  border-bottom: 1px solid var(--line); vertical-align: top;
-}
-table.spec th {
-  font-size: 11.5px; letter-spacing: .06em; color: var(--ink-faint);
-  text-transform: uppercase; font-weight: 600;
-}
-table.spec td:first-child { white-space: nowrap; color: var(--ink); font-weight: 500; }
-table.spec td { color: var(--ink-soft); }
-table.spec td code { font-family: var(--mono); font-size: 12px; color: var(--ink); background: var(--wash); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
-table.spec caption { caption-side: top; text-align: left; font-size: 13px; color: var(--ink-faint); padding: 0 0 6px; font-style: italic; }
-
-pre.codeblock {
-  margin: 0 0 12px; padding: 14px 16px;
-  background: var(--wash); border: 1px solid var(--line); border-radius: 8px;
-  overflow-x: auto;
-  font-family: var(--mono); font-size: 12.5px; line-height: 1.65;
-  color: var(--ink);
-}
-pre.codeblock .c { color: var(--ink-faint); font-style: italic; }
-pre.codeblock .s { color: #b85c00; }
-pre.codeblock .k { color: #cf222e; }
-ol.howto { margin: 0 0 14px; padding-left: 22px; font-size: 14px; color: var(--ink-soft); }
-ol.howto li { margin-bottom: 6px; }
-ol.howto li b { color: var(--ink); font-weight: 600; }
-.steps b { color: var(--ink); font-weight: 600; }
-
-.js .reveal { opacity: 0; transform: translateY(10px); transition: opacity .6s var(--ease-natural), transform .6s var(--ease-natural); }
-.js .reveal.visible { opacity: 1; transform: none; }
-@media (max-width: 640px) {
-  body { font-size: 16px; }
-  .nav-links { gap: 14px; font-size: 14px; }
-  .fig-card { padding: 14px; }
-  table.spec { font-size: 12.5px; }
-  table.spec th, table.spec td { padding: 6px 7px; }
-  pre.codeblock { font-size: 11.5px; padding: 12px 14px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .js .reveal { opacity: 1; transform: none; transition: none; }
-  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
-}
-
-/* 构图配方卡（左栏 sticky） + 可折叠图卡 */
-.group-body { display: grid; grid-template-columns: 272px minmax(0, 1fr); gap: 26px; align-items: start; }
-aside.draw-recipe {
-  position: sticky; top: 16px;
-  background: var(--wash); border: 1px solid var(--line); border-left: 3px solid var(--accent);
-  border-radius: 10px; padding: 14px 14px 11px;
-  font-size: 13px; line-height: 1.65; color: var(--ink-soft);
-}
-aside.draw-recipe h4 { margin: 0 0 8px; font-size: 13.5px; font-weight: 700; color: var(--ink); }
-aside.draw-recipe .formula {
-  font-family: var(--mono); font-size: 11.5px; line-height: 1.55; color: var(--ink);
-  background: #fff; border: 1px solid var(--line); border-radius: 6px;
-  padding: 7px 9px; margin: 0 0 10px;
-}
-aside.draw-recipe ol { margin: 0 0 10px; padding-left: 18px; }
-aside.draw-recipe ol li { margin-bottom: 5px; }
-aside.draw-recipe ol li b { color: var(--ink); }
-aside.draw-recipe .vs { margin: 0 0 8px; padding-top: 9px; border-top: 1px dashed var(--line); font-size: 12.5px; }
-aside.draw-recipe .vs b { color: var(--ink); }
-aside.draw-recipe .tool { margin: 0; font-size: 12px; color: var(--ink-faint); }
-aside.draw-recipe .tool code {
-  font-family: var(--mono); font-size: 11px; color: var(--ink);
-  background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px;
-}
-details.fig-card > summary {
-  cursor: pointer; list-style: none; user-select: none;
-  display: flex; align-items: baseline; gap: 9px; margin: 0;
-}
-details.fig-card > summary::-webkit-details-marker { display: none; }
-details.fig-card > summary .fnum { color: var(--accent); font-family: var(--serif); }
-details.fig-card > summary .card-title { font-size: 15px; font-weight: 600; color: var(--ink); line-height: 1.45; }
-details.fig-card > summary .tag {
-  display: inline-block; padding: 1px 8px;
-  background: var(--wash); border: 1px solid var(--line);
-  border-radius: 99px; font-size: 11.5px; color: var(--ink-soft);
-  font-family: var(--mono); letter-spacing: .02em; white-space: nowrap;
-}
-details.fig-card > summary .chev {
-  margin-left: auto; flex: none; color: var(--ink-faint); font-size: 12px;
-  transition: transform .25s var(--ease-natural);
-}
-details.fig-card[open] > summary .chev { transform: rotate(180deg); }
-details.fig-card > summary:hover .card-title { color: var(--accent-deep); }
-details.fig-card .card-body { border-top: 1px dashed var(--line); margin-top: 8px; padding-top: 12px; }
-@media (max-width: 780px) {
-  .group-body { grid-template-columns: 1fr; gap: 14px; }
-  aside.draw-recipe { position: static; }
-}
-</style>
+<title>论文构图案例 | Xplore-LAB</title>
+<meta name="description" content="从 14 张论文原图学习阶段流程、方法对照、双路汇合、编解码与工业诊断的构图方法。">
+<link rel="stylesheet" href="/css/figure-library.css?v={{ site.github.build_revision | default: 'gallery-1' }}">
+<script defer src="/js/figure-zoom.js?v={{ site.github.build_revision | default: 'gallery-1' }}"></script>
 {% include nav-assets.html %}
+<script defer src="/js/figures-sidenav.js?v={{ site.github.build_revision | default: 'gallery-1' }}"></script>
 </head>
-<body>
+<body class="figure-page">
 {% include nav.html %}
-<div id="progress-bar" style="position:fixed;top:0;left:0;z-index:20;height:2px;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-deep));"></div>
-<div class="page">
-
-  <header class="archive-head">
-    <p class="crumbs"><a href="/figures/">/figures/</a> &nbsp;›&nbsp; 真图案例库</p>
-    <h1>论文 Pipeline 真图案例库</h1>
-    <p>真实论文原图 · 按构图类型分组 · 每类一张「怎么画」配方卡 · 图卡点开对照着画</p>
-  </header>
-
-  <section>
-    <h2 class="section-title">怎样用这两组案例</h2>
-    <p class="note">
-      在这里按构图类型浏览论文原图，观察作者怎样安排阅读顺序、连接不同模块、区分信息层次。
-      若想拆开一张图细看，前往<a href="/figures/#fig-original-comparison">十篇论文原图与忠实重绘</a>，叠加核对原图与重绘，也可以下载 SVG，自己改标签和连线。
-    </p>
-    <p class="note">
-      每组左侧是「怎么画」配方卡，滚动右侧真图时常驻可见；图卡默认收起，点开标题即可对照着画，每组第一张已替你展开。
-    </p>
-    <p class="note">
-      所有原图均来自 arXiv 公开 PDF，仅做画幅裁切与 PNG 重编码；版权归各论文。点击图片跳转 arXiv 详情页。
-    </p>
-    <p class="toc">
-      分组直达：
-      <a href="#g-horizontal">A · 横向多阶段</a>
-      <a href="#g-contrast">B · 对比式</a>
-      <a href="#g-dual">C · 双流对称 / 汇聚</a>
-      <a href="#g-decomp">D · 重参数 / 编解码</a>
-      <a href="#g-industrial">E · 工业 LLM 架构</a>
-      <a href="#g-howto">F · 通用教程</a>
-    </p>
-  </section>
-
-  <section>
-    <h3 class="group-title" id="g-horizontal"><span class="gletter">A</span>横向多阶段（线性流水线）</h3>
-    <p class="group-note">最常见的 pipeline 画法：左→右一条主轴，每段是显式步骤。适合训练阶段、数据加工、模型主链。</p>
-    <div class="group-body">
-      <aside class="draw-recipe reveal">
-        <h4>✎ 怎么画 · 横向多阶段</h4>
-        <div class="formula">主轴左→右 × 3–6 个等宽步骤框 × 每步「输入 → 处理 → 产物」</div>
+<main class="page">
+  {% include figure-header.html kind="pipeline" heading="论文构图案例" guide="#g-howto" guide_title="绘制教程" %}
+  <div id="examples" class="atlas" data-start="pipeline-instructgpt" data-pipeline data-hint="搜索论文、任务或构图">
+    <nav class="fallback-index" aria-label="按构图浏览">
+      <a href="#g-horizontal">阶段流程</a><a href="#g-contrast">方法对照</a><a href="#g-dual">双路汇合</a><a href="#g-decomp">编解码</a><a href="#g-industrial">工业诊断</a>
+    </nav>
+    <div class="atlas-items">
+    <section id="g-horizontal" data-collection="阶段流程">
+      <h2 class="collection-title">阶段流程</h2>
+      <details class="fig-card" id="pipeline-instructgpt" data-name="InstructGPT" data-topic="示范、排序与策略优化" data-tags="01 NeurIPS 2022 RLHF SFT PPO 奖励模型 Ouyang et al. 2203.02155" open>
+        <summary><h3>InstructGPT · 示范、排序与策略优化</h3></summary>
+        <div class="card-body">
+          <a class="artwork" href="/img/figures/originals/instructgpt.png" data-enlarge target="_blank" rel="noopener">
+            <img src="/img/figures/originals/instructgpt.png" alt="InstructGPT Figure 2，示范、排序与策略优化" fetchpriority="high">
+          </a>
+          <p class="file-row">
+            <a href="/img/figures/originals/instructgpt.png" download>下载原图 PNG</a>
+            <a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener">查看论文</a>
+            <a href="/figures/#c-p1">对照可编辑重绘</a>
+          </p>
+          <p class="footnote">Ouyang et al. · NeurIPS 2022 · Figure 2 · PDF 第 3 页</p>
+          <p class="why">前两栏沿用同一个登月问题。第一栏只有一条示范回答，第二栏出现四个候选和一行排序。第三栏换了问题，右侧蓝色回路指向策略。</p>
+          <p class="paper-difference"><strong>构图建议</strong>　把标注者放在同一高度，保留回答编号。读者能从排列的变化看懂监督信号从哪里来。</p>
+        </div>
+      </details>
+      <details class="fig-card" id="pipeline-rag" data-name="RAG" data-topic="检索与生成" data-tags="03 NeurIPS 2020 检索增强生成 文档 向量 Lewis et al. 2005.11401">
+        <summary><h3>RAG · 检索与生成</h3></summary>
+        <div class="card-body">
+          <a class="artwork" href="/img/pipeline/rag.png" data-enlarge target="_blank" rel="noopener">
+            <span class="paper-frame" style="aspect-ratio:1180/258;max-width:2351px;--offset:-29.0698%"><img src="/img/pipeline/rag.png" alt="RAG Figure 1，检索与生成" loading="lazy"></span>
+          </a>
+          <p class="file-row">
+            <a href="/img/pipeline/rag.png" download>下载原图 PNG</a>
+            <a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">查看论文</a>
+          </p>
+          <p class="footnote">Lewis et al. · NeurIPS 2020 · Figure 1 · PDF 第 2 页</p>
+          <p class="why">沿黑色实线看，问题先变成查询向量，检索器取出几份文档，生成器结合问题和文档得到输出。上面的虚线反向经过两个模块。</p>
+          <p class="paper-difference"><strong>构图建议</strong>　把彩色样例放在流程两端。将反向传播移到主线外侧，留出空间写清更新了哪些参数。</p>
+        </div>
+      </details>
+      <details class="recipe">
+        <summary>怎样表示阶段之间的交接</summary>
         <ol>
-        <li><b>先写主线。</b>一句话说清「X 经几步得到 Y」，超过 6 步先合并。</li>
-        <li><b>等宽等距。</b>步骤框统一尺寸，标题带 step 序号，读者读一行就能复述。</li>
-        <li><b>每步一句动作。</b>框内只放「数据 → 模型 → 产物」小闭环。</li>
-        <li><b>箭头分语义。</b>数据流实线；训练回路 / 反馈用虚线回环另画。</li>
-        <li><b>icon 跨步复用。</b>同一套数据堆叠 / 模型节点符号贯穿全图。</li>
+          <li>从输出倒推每步需要的材料。先排阶段标题，再沿阅读方向补上每步产生的实物，例如排序列表或检索到的文档。</li>
+          <li>只在信息确实传递时连线。阶段内部有反馈时，把回路收在该阶段内，标清更新对象。</li>
         </ol>
-        <p class="vs"><b>对照真图</b>：01 三步等宽 + 回环箭头；03 顶部横贯标题点贡献。</p>
-        <p class="tool">draw.io：多选后 <code>Align Middle</code> + <code>Distribute Horizontally</code> 一键等距</p>
-      </aside>
-      <div class="fig-col">
-
-
-        <details class="fig-card reveal" open>
-          <summary><span class="fnum">01</span><span class="card-title">InstructGPT（NeurIPS 2022）· 三步 RLHF</span><span class="tag">三幕式</span><span class="chev">▾</span></summary>
-          <div class="card-body">
-      <p class="meta">
-        Ouyang et al. · 2203.02155 ·
-        <a href="https://arxiv.org/abs/2203.02155">arxiv</a>
-      </p>
-      <p class="why">RLHF 训练流程图被引用最多的范本。每步是「数据 → 模型 → 产物」的小闭环，三步纵向对齐形成隐式时间轴。</p>
-      <figure>
-        <a href="https://arxiv.org/abs/2203.02155"><img src="/img/pipeline/instructgpt.png" alt="InstructGPT Figure 2: three-step RLHF pipeline"></a>
-        <figcaption><span class="orig">Figure 2 (p3)</span> · A diagram illustrating the three steps of our method: (1) supervised fine-tuning (SFT), (2) reward model (RM) training, and (3) reinforcement learning via proximal policy optimization (PPO) on this reward model.</figcaption>
-      </figure>
-      <ol class="tips">
-        <li>三步结构完全等宽对齐，标题统一用蓝色 step 标签，下方配一句动作描述，读者「读一行就能复述流程」。</li>
-        <li>同一套 icon（数据堆叠 / 小人 / 模型节点 / 排序序号）跨步复用，强化「同一条主线」。</li>
-        <li>第三步独有的回环箭头（PPO ↔ RM）打破横向单调，把「训练回路」和「数据流」在视觉上拆开。</li>
-      </ol>
-          </div>
-        </details>
-
-        <details class="fig-card reveal">
-          <summary><span class="fnum">02</span><span class="card-title">Whisper（OpenAI Tech Report 2022）· 多任务到序列到序列</span><span class="tag">多段递进</span><span class="chev">▾</span></summary>
-          <div class="card-body">
-      <p class="meta">
-        Radford et al. · 2212.04356 ·
-        <a href="https://arxiv.org/abs/2212.04356">arxiv</a>
-      </p>
-      <p class="why">整张图分上下两大舱：上半 = 模型架构，下半 = 多任务训练格式。舱之间用灰底块框住，避免与中间的 Transformer 流程混淆。</p>
-      <figure>
-        <a href="https://arxiv.org/abs/2212.04356"><img src="/img/pipeline/whisper.png" alt="Whisper Figure 1: multitask training and seq2seq architecture"></a>
-        <figcaption><span class="orig">Figure 1 (p4)</span> · Overview of our approach. A sequence-to-sequence Transformer model is trained on many diverse tasks … Multitask training format uses a set of special tokens that serve as task specifiers or classification targets.</figcaption>
-      </figure>
-      <ol class="tips">
-        <li>两块大舱用同一灰色边框，舱内各自再分小步骤，读者先看到「数据 / 模型」两件事，再去看舱内细节。</li>
-        <li>不同 token 类型用颜色块（special / text / timestamp），舱下的小图例就地解释，不强求翻正文。</li>
-        <li>Encoder 与 Decoder 用同一蓝 / 红双色，跨模块守恒，视觉锚定「两边各司其职」。</li>
-      </ol>
-          </div>
-        </details>
-
-        <details class="fig-card reveal">
-          <summary><span class="fnum">03</span><span class="card-title">RAG（NeurIPS 2020）· 检索 + 生成端到端反传</span><span class="tag">双模块端到端</span><span class="chev">▾</span></summary>
-          <div class="card-body">
-      <p class="meta">
-        Lewis et al. · 2005.11401 ·
-        <a href="https://arxiv.org/abs/2005.11401">arxiv</a>
-      </p>
-      <p class="why">左侧问题示例（蓝色块）→ 中间 retriever（绿底圆角框）→ 中间文档索引（紫色堆叠）→ 右侧 generator（蓝色圆角框）→ 右侧答案示例（紫色块）。</p>
-      <figure>
-        <a href="https://arxiv.org/abs/2005.11401"><img src="/img/pipeline/rag.png" alt="RAG Figure 1: end-to-end retriever + generator with backprop"></a>
-        <figcaption><span class="orig">Figure 1 (p2)</span> · Overview of our approach. We combine a pre-trained retriever (Query Encoder + Document Index) with a pre-trained seq2seq model (Generator) and fine-tune end-to-end. … the marginalize operation is used to compute the probability of the generated answer.</figcaption>
-      </figure>
-      <ol class="tips">
-        <li>大标题「End-to-End Backprop through q and p_θ」横贯全图顶，把「端到端」这件事写在视觉中心，论文最重要的贡献被一句话点出。</li>
-        <li>两类问题（x / y）配色区分但位置对称，体现「输入不同 / 处理同一条管线」。</li>
-        <li>右上角的 d(z) 分布直方图把抽象「软检索」可视化为概率，避免读者把它误解为硬选择。</li>
-      </ol>
-          </div>
-        </details>
-
-        <details class="fig-card reveal">
-          <summary><span class="fnum">04</span><span class="card-title">FD-LLM（arXiv 2024）· 双路故障特征 + LLM</span><span class="tag">工业时序 + LLM</span><span class="chev">▾</span></summary>
-          <div class="card-body">
-      <p class="meta">
-        Wang et al. · 2412.01218 ·
-        <a href="https://arxiv.org/abs/2412.01218">arxiv</a>
-      </p>
-      <p class="why">典型的「领域知识 → 文本化 → LLM 推理」管线。上下两条平行子流（FFT processed data / Statistically processed data），最后汇入同一个 LoRA 微调后的 LLM。</p>
-      <figure>
-        <a href="https://arxiv.org/abs/2412.01218"><img src="/img/pipeline/fdllm.png" alt="FD-LLM Figure 1: FFT and statistical pipelines feeding LLM"></a>
-        <figcaption><span class="orig">Figure 1 (p5)</span> · An illustration of the FD-LLM framework using both FFT-processed and statistically processed data pipelines. Each pipeline turns raw vibration signals into prompt tokens that condition a LoRA-fine-tuned LLM to predict fault type.</figcaption>
-      </figure>
-      <ol class="tips">
-        <li>同色边框（蓝 / 绿）= 同类模块（数据加工 / 提示组装 / LLM），读者一眼看到「三大块」，不被十几个细节淹没。</li>
-        <li>两条平行子流而非合并表达式，这是论文的核心主张：「两种加工方式都能用」，没有「主次之分」。</li>
-        <li>把 LoRA 模块画得跟 W / A / B 等权重块并排，暗示「微调不重写大模型」，这是节省算力的关键卖点。</li>
-      </ol>
-          </div>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h3 class="group-title" id="g-contrast"><span class="gletter">B</span>对比式（左右并列新旧方法）</h3>
-    <p class="group-note">把「过去做法」放左边、「我们的做法」放右边，复用同一坐标系让读者一眼看到「我们少做了什么 / 多做了什么」。</p>
-    <div class="group-body">
-      <aside class="draw-recipe reveal">
-        <h4>✎ 怎么画 · 对比式</h4>
-        <div class="formula">同一输入 × 左旧右新（2–4 栏）× 颜色即结论</div>
+      </details>
+    </section>
+    <section id="g-contrast" data-collection="方法对照">
+      <h2 class="collection-title">方法对照</h2>
+      <details class="fig-card" id="pipeline-dpo" data-name="DPO" data-topic="两种偏好学习路径" data-tags="05 NeurIPS 2023 RLHF 强化学习 PPO Rafailov et al. 2305.18290" open>
+        <summary><h3>DPO · 两种偏好学习路径</h3></summary>
+        <div class="card-body">
+          <a class="artwork" href="/img/figures/originals/dpo.png" data-enlarge target="_blank" rel="noopener">
+            <img src="/img/figures/originals/dpo.png" alt="DPO Figure 1，两种偏好学习路径" loading="lazy">
+          </a>
+          <p class="file-row">
+            <a href="/img/figures/originals/dpo.png" download>下载原图 PNG</a>
+            <a href="https://arxiv.org/abs/2305.18290" target="_blank" rel="noopener">查看论文</a>
+            <a href="/figures/#c-p8">对照可编辑重绘</a>
+          </p>
+          <p class="footnote">Rafailov et al. · NeurIPS 2023 · Figure 1 · PDF 第 2 页</p>
+          <p class="why">从两边的偏好数据出发，左边的奖励模型与策略之间有一对往返箭头。右边只剩一条通向最终模型的训练路径。</p>
+          <p class="paper-difference"><strong>构图建议</strong>　让两边输入图标和训练动作的字体保持一致。缩短右图后仍给最终模型留出与左图相同的空间。</p>
+        </div>
+      </details>
+      <details class="fig-card" id="pipeline-selfrag" data-name="Self-RAG" data-topic="按需检索与自我评估" data-tags="06 ICLR 2024 RAG 反思 生成 Asai et al. 2310.11511">
+        <summary><h3>Self-RAG · 按需检索与自我评估</h3></summary>
+        <div class="card-body">
+          <a class="artwork" href="/img/pipeline/selfrag.png" data-enlarge target="_blank" rel="noopener">
+            <span class="paper-frame" style="aspect-ratio:1180/460;max-width:1319px;--offset:-21.0870%"><img src="/img/pipeline/selfrag.png" alt="Self-RAG Figure 1，按需检索与自我评估" loading="lazy"></span>
+          </a>
+          <p class="file-row">
+            <a href="/img/pipeline/selfrag.png" download>下载原图 PNG</a>
+            <a href="https://arxiv.org/abs/2310.11511" target="_blank" rel="noopener">查看论文</a>
+          </p>
+          <p class="footnote">Asai et al. · ICLR 2024 · Figure 1 · PDF 第 2 页</p>
+          <p class="why">左右从同一个提问出发。右上角先判断是否检索，再按文档编号生成候选，最后用评估标记选出片段。右下角的写作请求走另一条路径。</p>
+          <p class="paper-difference"><strong>构图建议</strong>　让文档编号跟随候选一直到排序结果。补一个跳过检索的例子，就能说明这个分支何时起作用。</p>
+        </div>
+      </details>
+      <details class="fig-card" id="pipeline-react" data-name="ReAct" data-topic="推理与行动轨迹" data-tags="07 ICLR 2023 CoT 思维链 Agent HotpotQA ALFWorld Yao et al. 2210.03629">
+        <summary><h3>ReAct · 推理与行动轨迹</h3></summary>
+        <div class="card-body">
+          <a class="artwork" href="/img/pipeline/react.png" data-enlarge target="_blank" rel="noopener">
+            <span class="paper-frame" style="aspect-ratio:1180/699;max-width:868px;--offset:-14.0200%"><img src="/img/pipeline/react.png" alt="ReAct Figure 1，推理与行动轨迹" loading="lazy"></span>
+          </a>
+          <p class="file-row">
+            <a href="/img/pipeline/react.png" download>下载原图 PNG</a>
+            <a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener">查看论文</a>
+          </p>
+          <p class="footnote">Yao et al. · ICLR 2023 · Figure 1 · PDF 第 2 页</p>
+          <p class="why">上半部分比较同一道问答题的四种作答轨迹。下半部分换成交互任务，左右各留一条轨迹。右栏始终展示 ReAct。</p>
+          <p class="paper-difference"><strong>构图建议</strong>　先对齐任务起点，再突出关键的观察或错误。保留动作编号，使读者可以逐步回查。</p>
+        </div>
+      </details>
+      <details class="fig-card" id="pipeline-qlora" data-name="QLoRA" data-topic="微调时的显存与数据流" data-tags="08 NeurIPS 2023 全量微调 量化 4 bit CPU LoRA Dettmers et al. 2305.14314">
+        <summary><h3>QLoRA · 微调时的显存与数据流</h3></summary>
+        <div class="card-body">
+          <a class="artwork" href="/img/pipeline/qlora.png" data-enlarge target="_blank" rel="noopener">
+            <img src="/img/pipeline/qlora.png" alt="QLoRA Figure 1，微调时的显存与数据流" loading="lazy">
+          </a>
+          <p class="file-row">
+            <a href="/img/pipeline/qlora.png" download>下载原图 PNG</a>
+            <a href="https://arxiv.org/abs/2305.14314" target="_blank" rel="noopener">查看论文</a>
+          </p>
+          <p class="footnote">Dettmers et al. · NeurIPS 2023 · Figure 1 · PDF 第 3 页</p>
+          <p class="why">从下往上读三栏，依次是基础模型、适配器和优化器状态。最右栏把基础模型缩为 4 位，并用洋红色箭头画出与 CPU 之间的分页。</p>
+          <p class="paper-difference"><strong>构图建议</strong>　用固定行表示存储对象，用宽度表现占用变化。参数更新、梯度与分页分别配箭头图例。</p>
+        </div>
+      </details>
+      <details class="fig-card" id="pipeline-timellm" data-name="Time-LLM" data-topic="三种时序建模路径" data-tags="10 ICLR 2024 Time LLM 时间序列 预测 冻结 Jin et al. 2310.01728">
+        <summary><h3>Time-LLM · 三种时序建模路径</h3></summary>
+        <div class="card-body">
+          <a class="artwork" href="/img/pipeline/timellm.png" data-enlarge target="_blank" rel="noopener">
+            <span class="paper-frame" style="aspect-ratio:1180/224;max-width:2708px;--offset:-41.9643%"><img src="/img/pipeline/timellm.png" alt="Time-LLM Figure 1，三种时序建模路径" loading="lazy"></span>
+          </a>
+          <p class="file-row">
+            <a href="/img/pipeline/timellm.png" download>下载原图 PNG</a>
+            <a href="https://arxiv.org/abs/2310.01728" target="_blank" rel="noopener">查看论文</a>
+          </p>
+          <p class="footnote">Jin et al. · ICLR 2024 · Figure 1 · PDF 第 3 页</p>
+          <p class="why">从任务专用模型到微调，再到模型重编程，三栏用同一套形状标出样本和任务。第三栏把冻结的语言模型放在输入、输出重编程模块之间。</p>
+          <p class="paper-difference"><strong>构图建议</strong>　先固定公共图例，再排三种方案。冻结和训练状态用不同形状标记，保留黑白打印时的区别。</p>
+        </div>
+      </details>
+      <details class="recipe">
+        <summary>怎样让读者找到差异</summary>
         <ol>
-        <li><b>共用输入。</b>两栏用同一组输入 icon，锚定「起点相同」。</li>
-        <li><b>左旧右新。</b>左栏画旧方法完整链，右栏新方法少掉的框就是贡献。</li>
-        <li><b>颜色下结论。</b>一色 = 旧 / 复杂，另一色 = 新 / 简化，全图守恒。</li>
-        <li><b>只画结构差异。</b>对比式构图不画坐标系与公式。</li>
-        <li><b>多栏对齐基座。</b>三方以上对比时对齐到同一基座行。</li>
+          <li>用相同输入画完基线，复制后只改发生变化的部分。并排比较时保持共有模块的上下位置。</li>
+          <li>空间紧张时先保留输出和差异节点。把不同路径共用的一套颜色与线型放到同一个图例里。</li>
         </ol>
-        <p class="vs"><b>对照真图</b>：05 红 = 复杂、绿 = 简化；08 三栏同基座递减。</p>
-        <p class="tool">PPT：Shift 多选 + <code>Distribute Horizontally</code> 等距神器</p>
-      </aside>
-      <div class="fig-col">
-
-
-        <details class="fig-card reveal" open>
-          <summary><span class="fnum">05</span><span class="card-title">DPO（NeurIPS 2023）· RLHF vs Direct Preference Optimization</span><span class="tag">方法对比</span><span class="chev">▾</span></summary>
-          <div class="card-body">
-      <p class="meta">
-        Rafailov et al. · 2305.18290 ·
-        <a href="https://arxiv.org/abs/2305.18290">arxiv</a>
-      </p>
-      <p class="why">用同一个偏好数据作起点，左边走 RLHF（preference data → RM → 强化学习 → policy），右边走 DPO（preference data → 直接最大似然 → final LM）。</p>
-      <figure>
-        <a href="https://arxiv.org/abs/2305.18290"><img src="/img/pipeline/dpo.png" alt="DPO Figure 1: RLHF vs DPO comparison"></a>
-        <figcaption><span class="orig">Figure 1 (p2)</span> · DPO optimizes for human preferences while avoiding reinforcement learning. Existing methods first fit a reward model, then use RL to find a policy. DPO fits the policy directly with a simple classification loss on the preference data.</figcaption>
-      </figure>
-      <ol class="tips">
-        <li>左右两舱同一红 / 绿主色块，红色 = 复杂度（RLHF 三件套），绿色 = 简化（DPO 单链）。颜色本身就是结论。</li>
-        <li>两边共用同一组小 icon（人 / 对话 / 模型节点），保留「输入相同」的视觉锚点。</li>
-        <li>不画任何坐标系或公式，只画结构差异，这是「对比式 pipeline」比曲线图更强的场景。</li>
-      </ol>
-          </div>
-        </details>
-
-        <details class="fig-card reveal">
-          <summary><span class="fnum">06</span><span class="card-title">Self-RAG（ICLR 2024）· RAG vs Self-RAG</span><span class="tag">方法对比</span><span class="chev">▾</span></summary>
-          <div class="card-body">
-      <p class="meta">
-        Asai et al. · 2310.11511 ·
-        <a href="https://arxiv.org/abs/2310.11511">arxiv</a>
-      </p>
-      <p class="why">左半画 vanilla RAG 的两步「检索 K 段 → prompt LLM 生成」，右半画 Self-RAG 的三步「按需检索 → 并行生成 → critique 选最优」。</p>
-      <figure>
-        <a href="https://arxiv.org/abs/2310.11511"><img src="/img/pipeline/selfrag.png" alt="Self-RAG Figure 1: RAG vs Self-RAG overview"></a>
-        <figcaption><span class="orig">Figure 1 (p2)</span> · Overview of SELF-RAG. SELF-RAG learns to retrieve, critique, and generate text passages … It decides whether to retrieve on demand and uses critique tokens to assess the quality of its own generations.</figcaption>
-      </figure>
-      <ol class="tips">
-        <li>左半用一条主轴把 K 段堆叠并联，表达「一锅端」；右半用分支结构表达「并行抽样 + 评估筛选」，同一概念被画成两种典型形态。</li>
-        <li>「Relevant / Irrelevant / Supported」等小标签色块统一用橙 / 绿，左右两栏共用一套评价色，跨栏可比。</li>
-        <li>底部两个 prompt example 并排：一个「需要检索」，一个「不需要检索」，直接展示 Self-RAG 的「按需」特性。</li>
-      </ol>
-          </div>
-        </details>
-
-        <details class="fig-card reveal">
-          <summary><span class="fnum">07</span><span class="card-title">ReAct（ICLR 2023）· 四种 prompting 对比</span><span class="tag">多路对比</span><span class="chev">▾</span></summary>
-          <div class="card-body">
-      <p class="meta">
-        Yao et al. · 2210.03629 ·
-        <a href="https://arxiv.org/abs/2210.03629">arxiv</a>
-      </p>
-      <p class="why">横向四个 variant（Standard / CoT / Act-only / ReAct）跑同一个 HotpotQA 题，纵向两个任务（HotpotQA / AlfWorld）跑同一套方法，四块网格直接拼成 4×2 的事实证据。</p>
-      <figure>
-        <a href="https://arxiv.org/abs/2210.03629"><img src="/img/pipeline/react.png" alt="ReAct Figure 1: four prompting methods compared"></a>
-        <figcaption><span class="orig">Figure 1 (p2)</span> · (1) Comparison of 4 prompting methods, (a) Standard, (b) Chain-of-thought (CoT, Reason Only), (c) Act-only, (d) ReAct (Reason + Act). … Combining internal reasoning and external actions outperforms either alone.</figcaption>
-      </figure>
-      <ol class="tips">
-        <li>同一道题同一份答案结构被复用 4 次，读者不需要额外解释，差异自然显现：「同样的输入、不同的解题路径」。</li>
-        <li>✅ / ❌ 符号直接画在答案右侧，结论在图里、不在 caption 里，扫一眼就懂哪种方法对、哪种错。</li>
-        <li>绿色高亮（搜索词）和红色高亮（错误步骤）跨四格守恒，「动作」与「思维」两类操作各自有颜色身份。</li>
-      </ol>
-          </div>
-        </details>
-
-        <details class="fig-card reveal">
-          <summary><span class="fnum">08</span><span class="card-title">QLoRA（NeurIPS 2023）· Full / LoRA / QLoRA 三方对比</span><span class="tag">三方对比</span><span class="chev">▾</span></summary>
-          <div class="card-body">
-      <p class="meta">
-        Dettmers et al. · 2305.14314 ·
-        <a href="https://arxiv.org/abs/2305.14314">arxiv</a>
-      </p>
-      <p class="why">三个图元从同一「16-bit Transformer」基座出发，依次减少 optimizer state、冻结 base model、把 base model 量化到 4-bit，左→右就是论文贡献的累加。</p>
-      <figure>
-        <a href="https://arxiv.org/abs/2305.14314"><img src="/img/pipeline/qlora.png" alt="QLoRA Figure 1: Full vs LoRA vs QLoRA memory comparison"></a>
-        <figcaption><span class="orig">Figure 1 (p3)</span> · Different finetuning methods and their memory requirements. QLoRA improves over LoRA by quantizing the transformer model to 4-bit precision and using paged optimizers to handle memory spikes.</figcaption>
-      </figure>
-      <ol class="tips">
-        <li>三栏对齐到同一基座框（Base Model 行），上面用空白 / 缩小 / 4-bit 灰度差异直接「画出内存节省」，比表格直观得多。</li>
-        <li>箭头图例（蓝 / 绿 / 紫 = 参数 / 梯度 / paging）就地嵌在右下角，不需要读者翻图例页。</li>
-        <li>CPU paged-optimizer 块是全场唯一紫色，新引入的组件用新颜色，读者一眼知道「多出来的是什么」。</li>
-      </ol>
-          </div>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h3 class="group-title" id="g-dual"><span class="gletter">C</span>双流对称 / 汇聚</h3>
-    <p class="group-note">两组处理流（视觉 vs 文本 / 源域 vs 目标域）从两端对称出发，最后汇聚到一个矩阵 / 一个共享空间。</p>
-    <div class="group-body">
-      <aside class="draw-recipe reveal">
-        <h4>✎ 怎么画 · 双流汇聚</h4>
-        <div class="formula">两条对称流（各守一色）→ 汇聚到一个共享矩阵 / 空间</div>
+      </details>
+    </section>
+    <section id="g-dual" data-collection="双路汇合">
+      <h2 class="collection-title">双路汇合</h2>
+      <details class="fig-card" id="pipeline-clip" data-name="CLIP" data-topic="图文双塔与相似度矩阵" data-tags="09 ICML 2021 图文对比学习 零样本 Radford et al. 2103.00020" open>
+        <summary><h3>CLIP · 图文双塔与相似度矩阵</h3></summary>
+        <div class="card-body">
+          <a class="artwork" href="/img/figures/originals/clip.png" data-enlarge target="_blank" rel="noopener">
+            <img src="/img/figures/originals/clip.png" alt="CLIP Figure 1，图文双塔与相似度矩阵" loading="lazy">
+          </a>
+          <p class="file-row">
+            <a href="/img/figures/originals/clip.png" download>下载原图 PNG</a>
+            <a href="https://arxiv.org/abs/2103.00020" target="_blank" rel="noopener">查看论文</a>
+            <a href="/figures/#c-p4">对照可编辑重绘</a>
+          </p>
+          <p class="footnote">Radford et al. · ICML 2021 · Figure 1 · PDF 第 2 页</p>
+          <p class="why">左侧紫色文本向量排成列，绿色图像向量排成行，对角线标出配对关系。右侧把一张图片与多个类别文本比较。</p>
+          <p class="paper-difference"><strong>构图建议</strong>　矩阵的行列与两路输入保持同色。右侧只留一行预测，读者就能认出训练和推断共用的比较操作。</p>
+        </div>
+      </details>
+      <details class="fig-card" id="pipeline-lora" data-name="LoRA" data-topic="预训练权重与低秩分支" data-tags="11 ICLR 2022 微调 低秩分解 旁路 Hu et al. 2106.09685">
+        <summary><h3>LoRA · 预训练权重与低秩分支</h3></summary>
+        <div class="card-body">
+          <a class="artwork" href="/img/pipeline/lora.png" data-enlarge target="_blank" rel="noopener">
+            <img src="/img/pipeline/lora.png" alt="LoRA Figure 1，预训练权重与低秩分支" loading="lazy">
+          </a>
+          <p class="file-row">
+            <a href="/img/pipeline/lora.png" download>下载原图 PNG</a>
+            <a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener">查看论文</a>
+          </p>
+          <p class="footnote">Hu et al. · ICLR 2022 · Figure 1 · PDF 第 1 页</p>
+          <p class="why">从底部的 x 往上读。左侧穿过预训练权重，右侧先经 A 降维、再经 B 升维，两路在加号处汇合。</p>
+          <p class="paper-difference"><strong>构图建议</strong>　把中间秩 r 写在两块窄边之间。保留 B 的零初始化，便于说明刚开始训练时分支的贡献。</p>
+        </div>
+      </details>
+      <details class="recipe">
+        <summary>怎样画清两路信息的关系</summary>
         <ol>
-        <li><b>先画汇聚点。</b>N×N 矩阵 / 共享空间放视觉中心，再向两端展开。</li>
-        <li><b>结构镜像。</b>两流对称、间距对称，可复制后 Flip。</li>
-        <li><b>模态各一色。</b>两种模态从头到尾各守一色，汇聚块也遵守。</li>
-        <li><b>匹配关系高亮。</b>对角线、连线直接画出来，零文字解释。</li>
-        <li><b>复杂度递增。</b>多范式并排时，栏内元素数量递增暗示本文工作。</li>
+          <li>先画汇合点。在这里写清两路输出如何参与相加、相乘或相似度计算。</li>
+          <li>从汇合点沿两条路倒推到输入，标出维度。共享输入只出现一次，不同模态各保留一个例子。</li>
         </ol>
-        <p class="vs"><b>对照真图</b>：09 对角线高亮 + 紫绿双色守恒；10 三栏递增。</p>
-        <p class="tool">draw.io：复制 + <code>Flip Horizontal</code> 做镜像流</p>
-      </aside>
-      <div class="fig-col">
-
-
-        <details class="fig-card reveal" open>
-          <summary><span class="fnum">09</span><span class="card-title">CLIP（ICML 2021）· 图文双塔 + N×N 矩阵</span><span class="tag">双流汇聚</span><span class="chev">▾</span></summary>
-          <div class="card-body">
-      <p class="meta">
-        Radford et al. · 2103.00020 ·
-        <a href="https://arxiv.org/abs/2103.00020">arxiv</a>
-      </p>
-      <p class="why">上：文本「Pepper the aussie pup」→ Text Encoder → 文本向量序列。下：图片堆栈 → Image Encoder → 图向量序列。中间 N×N 矩阵的对角线高亮 = 匹配对。</p>
-      <figure>
-        <a href="https://arxiv.org/abs/2103.00020"><img src="/img/pipeline/clip.png" alt="CLIP Figure 1: contrastive pre-training, dataset classifier, zero-shot"></a>
-        <figcaption><span class="orig">Figure 1 (p2)</span> · Summary of our approach. While standard image models jointly train an image feature extractor … our method learns to align two encoders by predicting which caption goes with which image.</figcaption>
-      </figure>
-      <ol class="tips">
-        <li>整张图把论文的「三件事」分成三个子图（contrastive pre-train / dataset classifier / zero-shot prediction），横向编号，等宽对齐，读者能复述出三个名词。</li>
-        <li>中间 N×N 矩阵对角线用浅蓝高亮，「匹配」这件事在视觉中心，不需要文字解释。</li>
-        <li>紫色 = text、绿色 = image，两种模态从头到尾两种颜色，连 N×N 矩阵里的色块都遵守同一规则。</li>
-      </ol>
-          </div>
-        </details>
-
-        <details class="fig-card reveal">
-          <summary><span class="fnum">10</span><span class="card-title">Time-LLM（ICLR 2024）· 时序重编程 LLM 三种范式</span><span class="tag">三路汇聚</span><span class="chev">▾</span></summary>
-          <div class="card-body">
-      <p class="meta">
-        Jin et al. · 2310.01728 ·
-        <a href="https://arxiv.org/abs/2310.01728">arxiv</a>
-      </p>
-      <p class="why">源模态 vs 目标模态两块同色框（浅灰），三种方法沿一条横轴并排：(a) task-specific 新建模型；(b) 模型微调；(c) 模型重编程，重编程那栏最复杂，所以占最大篇幅。</p>
-      <figure>
-        <a href="https://arxiv.org/abs/2310.01728"><img src="/img/pipeline/timellm.png" alt="Time-LLM Figure 1: task-specific vs fine-tuning vs reprogramming comparison"></a>
-        <figcaption><span class="orig">Figure 1 (p3)</span> · Schematic illustration of reprogramming large language models (LLMs) in comparison to traditional approaches including (a) task-specific learning and (b) model fine-tuning. Our framework aligns a target time-series modality with a pre-trained LLM through learnable prompts and embeddings.</figcaption>
-      </figure>
-      <ol class="tips">
-        <li>三栏用同一「源 → 目标」骨架，但栏内元素数量呈递增，视觉重量直接告诉读者「(c) 最复杂，也是本文工作」。</li>
-        <li>把「Reprogram. Space」和「Prompt + Reprogram.」单独画出来，是论文两个最关键的概念，图标和文字的耦合比纯文字描述快 5 倍。</li>
-        <li>右下角四件套图例（羽毛 / 点赞 / 灯泡 / 拼图）= 「Lightweight / High Effectiveness / Contextual Bootstrapping / Cross-Modality」，把论文四个卖点排成同一行，配合上方的复杂图做总结，读者滑到底不会错过。</li>
-      </ol>
-          </div>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h3 class="group-title" id="g-decomp"><span class="gletter">D</span>重参数 / 编解码（串行分解或对称）</h3>
-    <p class="group-note">表达「一个完整的算子被拆成两到三个简单子结构」。常用于参数高效微调、视觉预训练、自回归解码。</p>
-    <div class="group-body">
-      <aside class="draw-recipe reveal">
-        <h4>✎ 怎么画 · 重参数 / 编解码</h4>
-        <div class="formula">完整算子 = frozen 大块 + trainable 小块，几何形状表维度</div>
+      </details>
+    </section>
+    <section id="g-decomp" data-collection="编解码">
+      <h2 class="collection-title">编解码</h2>
+      <details class="fig-card" id="pipeline-whisper" data-name="Whisper" data-topic="语音任务与序列格式" data-tags="02 2022 年预印本 语音识别 转录 序列到序列 Radford et al. 2212.04356" open>
+        <summary><h3>Whisper · 语音任务与序列格式</h3></summary>
+        <div class="card-body">
+          <a class="artwork" href="/img/pipeline/whisper.png" data-enlarge target="_blank" rel="noopener">
+            <span class="paper-frame" style="aspect-ratio:1180/797;max-width:761px;--offset:-8.5320%"><img src="/img/pipeline/whisper.png" alt="Whisper Figure 1，语音任务与序列格式" loading="lazy"></span>
+          </a>
+          <p class="file-row">
+            <a href="/img/pipeline/whisper.png" download>下载原图 PNG</a>
+            <a href="https://arxiv.org/abs/2212.04356" target="_blank" rel="noopener">查看论文</a>
+          </p>
+          <p class="footnote">Radford et al. · 2022 年预印本 · Figure 1 · PDF 第 4 页</p>
+          <p class="why">左侧列出转写、翻译和无语音等输入，右上是编码器和解码器。底部横向展开解码端使用的任务标记、时间戳和文本。</p>
+          <p class="paper-difference"><strong>构图建议</strong>　把长序列放在独立一行，用相同色块连接总览中的标记。读者可以先看模型，再读具体格式。</p>
+        </div>
+      </details>
+      <details class="fig-card" id="pipeline-mae" data-name="MAE" data-topic="可见图块与掩码重建" data-tags="12 CVPR 2022 自编码器 图像 patch 遮挡 He et al. 2111.06377">
+        <summary><h3>MAE · 可见图块与掩码重建</h3></summary>
+        <div class="card-body">
+          <a class="artwork" href="/img/pipeline/mae.png" data-enlarge target="_blank" rel="noopener">
+            <img src="/img/pipeline/mae.png" alt="MAE Figure 1，可见图块与掩码重建" loading="lazy">
+          </a>
+          <p class="file-row">
+            <a href="/img/pipeline/mae.png" download>下载原图 PNG</a>
+            <a href="https://arxiv.org/abs/2111.06377" target="_blank" rel="noopener">查看论文</a>
+          </p>
+          <p class="footnote">He et al. · CVPR 2022 · Figure 1 · PDF 第 1 页</p>
+          <p class="why">从左边网格里露出的图块可以数出送入编码器的内容。到解码器之前，短序列被补回完整位置，右端恢复为图像网格。</p>
+          <p class="paper-difference"><strong>构图建议</strong>　保留输入和目标的分块坐标。用不同颜色区分可见图块的表示和补入的掩码标记。</p>
+        </div>
+      </details>
+      <details class="recipe">
+        <summary>怎样追踪中间表示</summary>
         <ol>
-        <li><b>大小即冻结。</b>冻结块画大、可训练块画小，颜色区分参数状态。</li>
-        <li><b>形状表维度。</b>梯形 = 低秩分解，窄带 = token 被压缩。</li>
-        <li><b>汇合点标加号。</b>多条路径的加法汇合用 + 号显式画出。</li>
-        <li><b>宽度表轻重。</b>encoder 大、decoder 小，非对称画进几何里。</li>
-        <li><b>标注行为。</b>初始化（B=0）与部署（可合并回 W）写在图内。</li>
+          <li>选一个可以在图中持续追踪的对象，例如一段语音或一块图像。让它在各阶段保持同一位置或颜色。</li>
+          <li>区分可见输入、中间表示与重建目标。需要放大的细节移到主线下方，对准它对应的模块。</li>
         </ol>
-        <p class="vs"><b>对照真图</b>：11 梯形表 rank r ≪ d；12 宽度非对称。</p>
-        <p class="tool">matplotlib：<code>FancyBboxPatch</code> 画圆角块、<code>Polygon</code> 画梯形</p>
-      </aside>
-      <div class="fig-col">
-
-
-        <details class="fig-card reveal" open>
-          <summary><span class="fnum">11</span><span class="card-title">LoRA（ICLR 2022）· 预训练权重 + BA 低秩分解</span><span class="tag">重参数化</span><span class="chev">▾</span></summary>
-          <div class="card-body">
-      <p class="meta">
-        Hu et al. · 2106.09685 ·
-        <a href="https://arxiv.org/abs/2106.09685">arxiv</a>
-      </p>
-      <p class="why">左侧大蓝块（frozen pretrained W ∈ ℝ<sup>d×d</sup>），右侧两片橙色梯形（B = 0、A = 𝒩(0,σ²)），中间夹 rank r，三件套画完，全文就讲完了。</p>
-      <figure>
-        <a href="https://arxiv.org/abs/2106.09685"><img src="/img/pipeline/lora.png" alt="LoRA Figure 1: reparametrization with pretrained weights + low-rank BA"></a>
-        <figcaption><span class="orig">Figure 1 (p1)</span> · Our reparametrization. We only train A and B. The input x is multiplied by both paths and summed. At deployment, the BA product can be merged back into W with no additional inference latency.</figcaption>
-      </figure>
-      <ol class="tips">
-        <li>蓝色 = frozen，橙色 = trainable，颜色即参数状态，零文字成本解码「哪些参数会动」。</li>
-        <li>梯形几何形状本身就传达「rank r ≪ d」，维度差异不靠数字。</li>
-        <li>上下两条箭头（输入 / 输出）穿过 frozen W 和 BA 两条路，汇合后相加，「parallel additive」直接画进结构里，省掉文字解释。</li>
-      </ol>
-          </div>
-        </details>
-
-        <details class="fig-card reveal">
-          <summary><span class="fnum">12</span><span class="card-title">MAE（CVPR 2022）· 掩码自编码器流水线</span><span class="tag">串行编解码</span><span class="chev">▾</span></summary>
-          <div class="card-body">
-      <p class="meta">
-        He et al. · 2111.06377 ·
-        <a href="https://arxiv.org/abs/2111.06377">arxiv</a>
-      </p>
-      <p class="why">5 步串行：input（多数 patch 被灰块盖住）→ 可见 patch → encoder → latent tokens → decoder → target（原图）。中间两段用细窄「带状」画，形象表达「只过少量 token」。</p>
-      <figure>
-        <a href="https://arxiv.org/abs/2111.06377"><img src="/img/pipeline/mae.png" alt="MAE Figure 1: masked autoencoder pipeline"></a>
-        <figcaption><span class="orig">Figure 1 (p1)</span> · Our MAE architecture. During pre-training, a large random subset of image patches (e.g. 75%) is masked out. The encoder is applied only to the visible subset. A lightweight decoder reconstructs the original image from the latent representation and the mask tokens.</figcaption>
-      </figure>
-      <ol class="tips">
-        <li>encoder / decoder 用两块宽度完全不同的灰色圆角块，「encoder 大、decoder 小」这一非对称设计被画进几何里。</li>
-        <li>中间 token 序列用「带状小格」+「…省略号」画，读者一眼看出 token 序列在数据流里被压缩过。</li>
-        <li>target 直接复用原图，「重建目标 = 原图」用同一张图来表达。</li>
-      </ol>
-          </div>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h3 class="group-title" id="g-industrial"><span class="gletter">E</span>工业 LLM 架构（故障检测 / 异常诊断）</h3>
-    <p class="group-note">把 LLM 当作诊断、解释、问答接口，嫁接到传统工业检测管线。多模块、多数据源、跨模态融合。</p>
-    <div class="group-body">
-      <aside class="draw-recipe reveal">
-        <h4>✎ 怎么画 · 工业 LLM 架构</h4>
-        <div class="formula">多路数据源 → 中层加工（每路一色）→ 顶层 LLM + 微调模块</div>
+      </details>
+    </section>
+    <section id="g-industrial" data-collection="工业诊断">
+      <h2 class="collection-title">工业诊断</h2>
+      <details class="fig-card" id="pipeline-fdllm" data-name="FD-LLM" data-topic="振动信号的两种表示" data-tags="04 arXiv 2024 故障诊断 频域 时域 大模型 Qaid et al. 2412.01218" open>
+        <summary><h3>FD-LLM · 振动信号的两种表示</h3></summary>
+        <div class="card-body">
+          <a class="artwork" href="/img/pipeline/fdllm.png" data-enlarge target="_blank" rel="noopener">
+            <img src="/img/pipeline/fdllm.png" alt="FD-LLM Figure 1，振动信号的两种表示" loading="lazy">
+          </a>
+          <p class="file-row">
+            <a href="/img/pipeline/fdllm.png" download>下载原图 PNG</a>
+            <a href="https://arxiv.org/abs/2412.01218" target="_blank" rel="noopener">查看论文</a>
+          </p>
+          <p class="footnote">Qaid et al. · arXiv 2024 · Figure 1 · PDF 第 5 页</p>
+          <p class="why">同一段振动信号向右进入 FFT 分支，向下进入统计特征分支。两块虚线区域都展示了数值和提示模板，右下角汇集模型与预测。</p>
+          <p class="paper-difference"><strong>构图建议</strong>　按同一顺序排特征、模板和指令。两条路径各放一个短样例，让读者能直接对比送给模型的内容。</p>
+        </div>
+      </details>
+      <details class="fig-card" id="pipeline-anomalygpt" data-name="AnomalyGPT" data-topic="异常定位与对话" data-tags="13 AAAI 2024 异常检测 多模态 缺陷 少样本 Gu et al. 2308.15366">
+        <summary><h3>AnomalyGPT · 异常定位与对话</h3></summary>
+        <div class="card-body">
+          <a class="artwork" href="/img/pipeline/anomalygpt.png" data-enlarge target="_blank" rel="noopener">
+            <img src="/img/pipeline/anomalygpt.png" alt="AnomalyGPT Figure 2，异常定位与对话" loading="lazy">
+          </a>
+          <p class="file-row">
+            <a href="/img/pipeline/anomalygpt.png" download>下载原图 PNG</a>
+            <a href="https://arxiv.org/abs/2308.15366" target="_blank" rel="noopener">查看论文</a>
+          </p>
+          <p class="footnote">Gu et al. · AAAI 2024 · Figure 2 · PDF 第 4 页</p>
+          <p class="why">从查询图像出发，上方分支给出定位图，中间的提示学习器连接语言模型。火焰标出参与训练的图像解码器和提示学习器，雪花标出冻结的编码器和语言模型。</p>
+          <p class="paper-difference"><strong>构图建议</strong>　先用图例定义训练状态，再用虚线框限定少样本推断所需的正常样本。让定位图和文字回答各有独立的出口。</p>
+        </div>
+      </details>
+      <details class="fig-card" id="pipeline-lmfaultdiag" data-name="轴承故障诊断" data-topic="轴承信号与诊断任务" data-tags="14 arXiv 2024 LLM 轴承故障诊断 振动 迁移学习 Tao et al. 2411.02718">
+        <summary><h3>轴承故障诊断 · 轴承信号与诊断任务</h3></summary>
+        <div class="card-body">
+          <a class="artwork" href="/img/pipeline/lmfaultdiag.png" data-enlarge target="_blank" rel="noopener">
+            <span class="paper-frame" style="aspect-ratio:1180/1046;max-width:580px;--offset:-1.3384%"><img src="/img/pipeline/lmfaultdiag.png" alt="轴承故障诊断 Figure 1，轴承信号与诊断任务" loading="lazy"></span>
+          </a>
+          <p class="file-row">
+            <a href="/img/pipeline/lmfaultdiag.png" download>下载原图 PNG</a>
+            <a href="https://arxiv.org/abs/2411.02718" target="_blank" rel="noopener">查看论文</a>
+          </p>
+          <p class="footnote">Tao et al. · arXiv 2024 · Figure 1 · PDF 第 7 页</p>
+          <p class="why">从底部的振动信号往上读，左侧展示特征提取和数据集构造，右侧展示分段与嵌入。顶部表格把单一条件和跨条件任务分开。</p>
+          <p class="paper-difference"><strong>构图建议</strong>　两条路线各占一个平面。把可比较的任务条件放在顶部表格里，避免在倾斜的面上堆满数字。</p>
+        </div>
+      </details>
+      <details class="recipe">
+        <summary>怎样连起原始信号与诊断结果</summary>
         <ol>
-        <li><b>底层画数据源。</b>多路传感器 / 图像 / 文本先铺底座。</li>
-        <li><b>中层同色分组。</b>每路加工管线一种边框色，读者先看到三大块。</li>
-        <li><b>顶层放卖点。</b>LLM 与 LoRA 模块放视觉焦点（顶角旗帜）。</li>
-        <li><b>颜色面积叙事。</b>frozen / trainable 占比即部署成本故事。</li>
-        <li><b>图例就地。</b>frozen / 矩阵乘等操作图例嵌图内，不逼读者翻正文。</li>
+          <li>从一段信号或一张检测图像开始，在进入模型之前展示一个具体的特征、模板或样本。</li>
+          <li>把训练和推断条件写在路径上。定位、文字解释和类别预测各自标出终点，避免混成同一个输出。</li>
         </ol>
-        <p class="vs"><b>对照真图</b>：13 蓝红颜色权重；14 金字塔三层递进。</p>
-        <p class="tool">draw.io：大矩形填充浅灰后 <code>Send to Back</code> 作分层背景</p>
-      </aside>
-      <div class="fig-col">
-
-
-        <details class="fig-card reveal" open>
-          <summary><span class="fnum">13</span><span class="card-title">AnomalyGPT（AAAI 2024）· 工业异常检测 + LLM</span><span class="tag">工业 + LLM</span><span class="chev">▾</span></summary>
-          <div class="card-body">
-      <p class="meta">
-        Gu et al. · 2308.15366 ·
-        <a href="https://arxiv.org/abs/2308.15366">arxiv</a>
-      </p>
-      <p class="why">三层叠合：上层 frozen image decoder（异常定位）、中层 frozen image encoder + prompt learner、下层 frozen LLM（人机问答）。底部 legend 把「frozen / trained / 矩阵乘 / cosine / element-wise」五种操作就地解释。</p>
-      <figure>
-        <a href="https://arxiv.org/abs/2308.15366"><img src="/img/pipeline/anomalygpt.png" alt="AnomalyGPT Figure 2: IAD architecture with LLM"></a>
-        <figcaption><span class="orig">Figure 2 (p4)</span> · The architecture of AnomalyGPT. The query image is passed to the frozen image encoder and the patch-level features … the final features extracted from the image encoder and the image decoder are concatenated with the learnable prompt embeddings, then fed into the LLM to generate textual answers.</figcaption>
-      </figure>
-      <ol class="tips">
-        <li>蓝色 = frozen（占画面 ~70%）、红色 = trained，颜色权重视觉化「参数冻结多、可训练少」这一部署要点。</li>
-        <li>Few-shot Inference 块用橙色虚线框单独画，「这是另一种使用模式」，不与主流程混淆。</li>
-        <li>右上 / 右下两块 Localization Result（监督 / 无监督）输出端并排，同一模型两种用途被画进一张图里。</li>
-      </ol>
-          </div>
-        </details>
-
-        <details class="fig-card reveal">
-          <summary><span class="fnum">14</span><span class="card-title">LLM 轴承故障诊断（arXiv 2024）· 金字塔式框架</span><span class="tag">LLM 故障诊断</span><span class="chev">▾</span></summary>
-          <div class="card-body">
-      <p class="meta">
-        Liu et al. · 2411.02718 ·
-        <a href="https://arxiv.org/abs/2411.02718">arxiv</a>
-      </p>
-      <p class="why">金字塔顶层「LoRA / QLoRA 微调」，中层「三种加工路径（feature-based / data-based / embedding + patching）」，底座「原始振动信号」。三层之间用斜体灰色描述连系「数据从粗到细」。</p>
-      <figure>
-        <a href="https://arxiv.org/abs/2411.02718"><img src="/img/pipeline/lmfaultdiag.png" alt="LLM-based bearing fault diagnosis Figure 1: pyramid framework"></a>
-        <figcaption><span class="orig">Figure 1 (p7)</span> · The overall process of the proposed method. An LLM is fine-tuned via LoRA / QLoRA atop a bearing-vibration-signal foundation. Three parallel pathways (feature construction, patching & embedding, case-study matrix) feed the LLM with prompt-templated inputs.</figcaption>
-      </figure>
-      <ol class="tips">
-        <li>金字塔形状本身就是「抽象层级」的可视化，底层最具体的振动波形，到顶层最抽象的 LLM 微调，读者不需要图例就懂。</li>
-        <li>三种路径（feature / patching / case study）用同一蓝色斜体，跨路径守恒，强化「同一种 LLM 输入」。</li>
-        <li>顶部红色 LoRA / QLoRA 旗帜，一眼看到「这是基于 LLM 的工作」，图本身就把论文卖点写在顶角。</li>
-      </ol>
-          </div>
-        </details>
-      </div>
+      </details>
+    </section>
     </div>
-  </section>
-
-  <section>
-    <h3 class="group-title" id="g-howto"><span class="gletter">F</span>怎么画出来这些图（30 分钟上手）</h3>
-    <p class="group-note">A–E 每组左侧已经放了该构型的「怎么画」配方卡；本区收通用内容：工具教程、绘图纪律与可查证出处。前面 14 张顶会图 90% 出自 <b>draw.io / PowerPoint / matplotlib</b> 三件套，工具不重要，叙事才重要。想看完整方法论、投稿自查清单与 10 张可复制 matplotlib 模板，去 <a href="/figures/#howto" style="color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent);">/figures/#howto</a>。</p>
-
-    <div class="fig-card reveal">
-      <h3>通用五步法</h3>
-      <p class="why">从叙事到导出，所有 pipeline / 架构图都跑得过下面这张表。</p>
+  </div>
+  <div class="guide">
+    <h2>Pipeline 绘制教程</h2>
+    <details class="guide-chapter" id="g-howto">
+      <summary>从草稿到定稿，怎样选构图</summary>
+      <p>先写一句读者看完图应该能复述的话。比如「同样一批偏好数据，两种训练方法用到的中间模型不同」，这句话适合用 <a href="#pipeline-dpo">DPO 的左右对照</a>来画。要说明奖励如何反馈到策略，则可以参考 <a href="#pipeline-instructgpt">InstructGPT 的第三栏</a>。</p>
       <table class="spec">
-        <thead>
-          <tr><th>步骤</th><th>干什么</th><th>检验标准</th></tr>
-        </thead>
+        <thead><tr><th>步骤</th><th>画什么</th><th>怎么检查</th></tr></thead>
         <tbody>
-          <tr><td>1. 写主线</td><td>用一句话说清「X 用几步得到 Y」</td><td>同门 10 秒能复述出来</td></tr>
-          <tr><td>2. 列模块</td><td>拆成 3–6 个模块，标 <code>frozen/trainable</code> + 数字</td><td>每个模块在框里能一行装下</td></tr>
-          <tr><td>3. 套模板</td><td>从本页 A–E 选一个构图</td><td>一眼看不出「这是哪种模板」就对了</td></tr>
-          <tr><td>4. 上色</td><td>固定 3–4 色，每个颜色 = 一种角色</td><td>跨模块、跨子图颜色守恒</td></tr>
-          <tr><td>5. 导出</td><td>矢量 PDF/SVG，字号 7–9pt</td><td>缩到 50% 仍能读</td></tr>
+          <tr><td>定主线</td><td>标出输入与输出，选一个例子贯穿全图。</td><td>遮住图注，读者能指出起点和终点吗？</td></tr>
+          <tr><td>列模块</td><td>写清每个模块接收什么、产出什么。</td><td>能沿着箭头追踪同一个样本吗？</td></tr>
+          <tr><td>选构图</td><td>多步操作分阶段，比较方法对齐共有部分，双路结构先定汇合点。</td><td>最想让读者看到的变化在哪里？</td></tr>
+          <tr><td>加标记</td><td>固定每个角色的颜色。训练状态和反向路径另加符号或线型。</td><td>转成灰度后还能读懂吗？</td></tr>
+          <tr><td>导出</td><td>保留可编辑源文件，按目标期刊或会议的版心导出 PDF 或 SVG。</td><td>插回正文后是否有小字、断线或缺失的字体？</td></tr>
         </tbody>
       </table>
-
-      <h3 style="margin-top:18px;font-size:14px;">工具速查</h3>
-      <table class="spec">
-        <thead>
-          <tr><th>场景</th><th>工具</th><th>上手</th><th>产出</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>想清楚结构</td><td>纸笔 / Excalidraw</td><td>5 min</td><td>草图</td></tr>
-          <tr><td>正式框图（顶会级）</td><td>draw.io</td><td>30 min</td><td>SVG</td></tr>
-          <tr><td>论文里直接拼素材</td><td>PowerPoint</td><td>30 min</td><td>PDF（矢量）</td></tr>
-          <tr><td>代码化、批量、可复现</td><td>matplotlib</td><td>1 h</td><td>PDF</td></tr>
-          <tr><td>LaTeX 原生、期刊要求</td><td>TikZ</td><td>2 h+</td><td>PDF</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="fig-card reveal">
-      <h3>最小代码（matplotlib，13 行）</h3>
-      <p class="why">复制下面这段就能跑出上图。任何 pipeline 图都是这个骨架的扩展：改 box 数量 / 改文字 / 改颜色。</p>
-      <pre class="codeblock"><span class="c"># 13 行画一张三框两箭头 pipeline（双栏宽 7.16 inch）</span>
-<span class="k">import</span> matplotlib.pyplot <span class="k">as</span> plt
-<span class="k">from</span> matplotlib.patches <span class="k">import</span> FancyBboxPatch
-
-fig, ax = plt.subplots(figsize=(<span class="s">7.16</span>, <span class="s">1.6</span>))
-ax.set_xlim(<span class="s">0</span>, <span class="s">10</span>); ax.set_ylim(<span class="s">0</span>, <span class="s">3</span>); ax.axis(<span class="s">"off"</span>)
-
-<span class="k">def</span> <span class="k">box</span>(x, text, fc=<span class="s">"#e9f3fa"</span>, ec=<span class="s">"#0072B2"</span>):
-    ax.add_patch(FancyBboxPatch((x, <span class="s">1.1</span>), <span class="s">2.0</span>, <span class="s">0.9</span>,
-        boxstyle=<span class="s">"round,pad=0.08"</span>, fc=fc, ec=ec, lw=<span class="s">1.4</span>))
-    ax.text(x + <span class="s">1.0</span>, <span class="s">1.55</span>, text, ha=<span class="s">"center"</span>, va=<span class="s">"center"</span>, fontsize=<span class="s">11</span>)
-
-<span class="k">def</span> <span class="k">arrow</span>(x0, x1):
-    ax.annotate(<span class="s">""</span>, xy=(x1, <span class="s">1.55</span>), xytext=(x0, <span class="s">1.55</span>),
-        arrowprops=<span class="k">dict</span>(arrowstyle=<span class="s">"-&gt;"</span>, color=<span class="s">"#8b949e"</span>, lw=<span class="s">1.4</span>))
-
-<span class="k">for</span> i, t <span class="k">in</span> enumerate([<span class="s">"Raw Data"</span>, <span class="s">"Your Model"</span>, <span class="s">"Output"</span>]):
-    <span class="k">box</span>(<span class="s">0.5</span> + i * <span class="s">3.2</span>, t)
-    <span class="k">if</span> i &lt; <span class="s">2</span>: <span class="k">arrow</span>(<span class="s">2.6</span> + i * <span class="s">3.2</span>, <span class="s">3.6</span> + i * <span class="s">3.2</span>)
-
-fig.savefig(<span class="s">"pipeline.pdf"</span>, bbox_inches=<span class="s">"tight"</span>)  <span class="c"># 矢量</span></pre>
-      <figure>
-        <img src="/img/pipeline/tutorial-mini.png" alt="教程最小示例输出">
-        <figcaption><b>上面这段代码的输出。</b>把 13 行复制到任何 <code>.py</code> 文件就能跑出这张图。需要更多模块、改颜色、改大小？都是改 <code>box()</code> 调用行的事。</figcaption>
-      </figure>
-      <p class="why" style="margin-top:8px;">
-        <b>完整可运行的 10 个模板</b>（横向 pipeline、Transformer 堆叠、训练曲线、雷达图、热力图、箱线图、小倍数图、帕累托前沿等，每个模板都写了物理尺寸和导出设置）：
-        <a href="/figures/#fig-method" style="color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent);">/figures/#fig-method</a>
-      </p>
-    </div>
-
-    <div class="fig-card reveal">
-      <h3>手把手 A · draw.io 画「三幕式」（15 min）</h3>
-      <p class="why">draw.io 是顶会作者最常推荐的工具，免费、矢量、所见即所得。本节用 InstructGPT 风格的「三幕」做演练。</p>
-      <ol class="howto steps">
-        <li><b>新建图。</b>打开 <code>app.diagrams.net</code> → Device → <code>Blank Diagram</code>；左侧 Shapes 选 General → 拖入三个 <code>Rectangle</code>。</li>
-        <li><b>改文字 + 圆角。</b>双击矩形输入文字；右侧 Style 把 <code>rounded</code> 设为 <code>1</code>，<code>fontSize</code> 设 <code>14</code>。</li>
-        <li><b>统一尺寸 + 颜色。</b>右侧 Style 设宽 200、高 80；填充 <code>#e9f3fa</code> 浅蓝，描边 <code>#0072B2</code>；选中按 <code>Ctrl+D</code> 复制两份。</li>
-        <li><b>等距对齐（关键一步）。</b>Shift 多选三个框 → 顶部 Align → <code>Align Middle</code> + <code>Distribute Horizontally</code>。</li>
-        <li><b>连接箭头。</b>鼠标悬停矩形边缘出现方向箭头，拖到下一框即连接（带自动跟随）。选线 → Style 设 strokeColor <code>#8b949e</code>。</li>
-        <li><b>语义分层。</b>数据流用实线；参数更新（PPO ↔ RM、LoRA ↔ Backbone）选中线 → Style 设 <code>dashPattern</code> 为 <code>8 4</code>。</li>
-        <li><b>虚线分组框。</b>拖一个大 Rectangle → 改填充 <code>#f6f8fa</code>、虚线 <code>dashPattern 8 4</code> → 右键 <code>Send to Back</code> 把矩形放最底层，作为「幕」背景。</li>
-        <li><b>导出矢量。</b><code>File → Export as → SVG</code>，勾选 <code>Embed fonts</code> 和 <code>Include a copy of diagram</code>。投稿时再导出 PDF 一份作为兜底。</li>
+      <p>先用纸笔或 Excalidraw 试排。需要拖动形状时可用 draw.io 或 PowerPoint，重复出图可用 Matplotlib，需要沿用 LaTeX 公式时可选 TikZ。</p>
+    </details>
+    <details class="guide-chapter" id="g-draw">
+      <summary>在 draw.io 和 PowerPoint 里保留可编辑的标签与箭头</summary>
+      <h3>用 draw.io 排三列训练流程</h3>
+      <ol>
+        <li>在 <a href="https://app.diagrams.net/" target="_blank" rel="noopener">diagrams.net</a> 建立空白页。先排一列，顶部写阶段名，下面放输入、关键操作和输出。</li>
+        <li>编辑第一个矩形的尺寸和字体。例如填充用 <code>#e9f3fa</code>，描边用 <code>#0072B2</code>。完成后复制两列，用 Align 和 Distribute 对齐并横向等距分布。</li>
+        <li>用连接线吸附模块的边缘。拖动矩形，确认线头和线尾都能跟着走。把确实存在的反馈放到外侧，线上注明返回的信号。</li>
+        <li>将背景和分隔线放到底层，分别给三列分组。保存可编辑的 .drawio 文件，另导出 SVG 或 PDF 供排版使用。</li>
       </ol>
-    </div>
-
-    <div class="fig-card reveal">
-      <h3>手把手 B · PowerPoint 画法要点（20 min）</h3>
-      <p class="why">很多人论文里的「原图」其实是 PPT 拼出来的，尤其是融合多个 PDF 截图的图。下面是 PPT 画 pipeline 不会出错的几件事。</p>
-      <ol class="howto steps">
-        <li><b>先把画布尺寸改对。</b>Design → Slide Size → Custom（双栏图 7.16 in × 3.5 in；单栏 3.5 × 3.5 in）。先定尺寸再画，否则最后缩放比例全乱。</li>
-        <li><b>Insert → Shapes → Rounded Rectangle。</b>按住 Shift 等比缩放；Shift 多选所有框 → Format → Align → <code>Align Middle</code> + <code>Distribute Horizontally</code>（等距神器）。</li>
-        <li><b>箭头用形状里的 <code>Right Arrow</code>。</b>不要用带渐变 / 阴影的「SmartArt」，印刷不友好。同样的 Align 步骤对齐到中线。</li>
-        <li><b>Ctrl+G 把同一组打成组。</b>防止后面对齐时散架。需要复用样式就复制整个组，组内样式继承。</li>
-        <li><b>导出 PDF，不要截图。</b>文件 → 另存为 → PDF（切勿 PNG 截图！）。PDF 才是矢量，期刊才会收。字号 7–9pt 与正文一致。</li>
+      <h3>用 PowerPoint 做一张可返修的对照图</h3>
+      <ol>
+        <li>先按成稿宽高比设幻灯片大小，拉出输入、操作和输出三条参考线。</li>
+        <li>完成基线一侧后复制整组。保留公共元素，只改新增、替换或移除的分支。</li>
+        <li>文字用原生文本框，箭头用连接符。在选择窗格中分别命名背景、模块和标注，锁定不再移动的背景。</li>
+        <li>将一个短标签换成长名称，移动末端模块，检查折线和字距。保存 PPTX，再导出 PDF，按论文实际栏宽复查。</li>
       </ol>
-    </div>
+    </details>
+    <details class="guide-chapter" id="g-code">
+      <summary>用 Matplotlib 画三步流程</summary>
+      <p>图中有三个等宽模块、两根箭头。修改列表中的标签即可替换示例，修改间距时同时检查箭头两端。</p>
+      <a data-enlarge href="/img/pipeline/tutorial-mini.png" target="_blank" rel="noopener"><img loading="lazy" src="/img/pipeline/tutorial-mini.png" alt="原始数据经过模型得到输出的三步流程"></a>
+      <pre class="codeblock"><code>import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch
 
-    <div class="fig-card reveal">
-      <h3>配色守恒 · 反例清单</h3>
-      <p class="why">下面这些坑一旦出现，几乎等同于「我看不懂你在画什么」。投稿前自查一遍。</p>
-      <table class="spec">
-        <thead>
-          <tr><th>常见反例</th><th>为什么坏</th><th>改正</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>彩虹色 / 高饱和渐变</td><td>读者无法把颜色和角色绑定</td><td>固定 3–4 色，每个颜色只代表一种角色</td></tr>
-          <tr><td>3D 效果 / 阴影 / 玻璃感</td><td>印刷不友好，IEEE/ACM 直接拒</td><td>全平面，纯色块</td></tr>
-          <tr><td>图标题写在图内</td><td>图标题是 caption 的事</td><td>图内只留图例、关键标签</td></tr>
-          <tr><td>字号 &lt; 7 pt 或 &gt; 12 pt</td><td>缩到双栏宽度后不可读 / 喧宾夺主</td><td>图内字号 7–9 pt 与正文一致</td></tr>
-          <tr><td>箭头全用同一种</td><td>读者分不清数据流 / 参数更新 / 反馈环</td><td>实线 / 虚线 / 双向 = 不同语义</td></tr>
-          <tr><td>同一组用不同色</td><td>读者误以为左右两栏是不同模型</td><td>颜色守恒：角色 = 颜色</td></tr>
-        </tbody>
-      </table>
-    </div>
+plt.rcParams["pdf.fonttype"] = 42
+fig, ax = plt.subplots(figsize=(7.16, 1.6))
+ax.set_xlim(0, 10)
+ax.set_ylim(0, 3)
+ax.axis("off")
 
-    <div class="fig-card reveal">
-      <h3>十条绘图纪律（带出处）</h3>
-      <p class="why">把上面 14 张图的套路沉淀成可对表的清单。每条都标了出处，方便投稿前自查时回到原始来源核对。</p>
-      <ol class="tips">
-        <li><b>一图一主张。</b>一张图只讲一件事；两张图讲一件事不如合并，一张图讲两件事必须拆。Rougier 2014 Rule 2</li>
-        <li><b>箭头是动词。</b>实线 = 数据流，虚线 = 训练更新 / 反馈环，粗细 = 数据量级；全图共用一套语义，不要「什么箭头都在用」。Wong 2011「Arrows」</li>
-        <li><b>颜色守恒。</b>一个角色 = 一个颜色，跨模块、跨子图、跨前后图全程沿用；彩色留给主角，配角一律灰阶。Wong 2010「Color coding」</li>
-        <li><b>色盲安全。</b>北欧裔约 8% 男性有红绿色觉缺陷，三位男性审稿人至少一位色盲的概率约 22%；红绿同图必自查。Wong 2011「Color blindness」</li>
-        <li><b>彩虹色阶禁用。</b>jet / rainbow 亮度不均匀，引入的视觉误差可超过数据总变差的 7%；梯度数据换感知均匀色阶（viridis / batlow / ColorBrewer 顺序色）。Crameri, Shephard &amp; Heron 2020</li>
-        <li><b>重复即折叠。</b>N× 角标、省略号、黑盒包装都是合法减法；折叠前先展开一例给读者校验。</li>
-        <li><b>留白是信息。</b>非重点组件画黑盒；每轮迭代删一个元素，删掉后主张不受损就永久删，不承载信息的墨水都是成本。Tufte data-ink ratio；Wong「Negative space」</li>
-        <li><b>字号守底线。</b>先定最终物理尺寸（图内 7–9pt 与 caption 一致），成稿后不再缩放；Rougier 2014 Rule 5「Do Not Trust the Defaults」</li>
-        <li><b>对齐成模数。</b>间距、圆角、线宽取同一基数的倍数（4 / 8 / 16 px）；对齐是免费的秩序感，错位是昂贵的混乱。</li>
-        <li><b>矢量优先。</b>框图与曲线一律 PDF / SVG，位图只留给热力图与照片；matplotlib 记得 <code>pdf.fonttype=42</code>。</li>
-      </ol>
-    </div>
+def box(x, text, fc="#e9f3fa", ec="#0072B2"):
+    ax.add_patch(FancyBboxPatch((x, 1.1), 2.0, 0.9,
+        boxstyle="round,pad=0.08", fc=fc, ec=ec, lw=1.4))
+    ax.text(x + 1.0, 1.55, text, ha="center", va="center", fontsize=11)
 
-    <div class="fig-card reveal">
-      <h3>经验来源（全部可查证）</h3>
-      <p class="why">纪律要可信，得有出处。下面 4 份是顶会级、被引最广的可公开验证资料，付费墙后的「内训资料」永远不应该取代它们。</p>
-      <ol class="tips">
-        <li><b>Rougier, Droettboom &amp; Bourne (2014)</b> · <a href="https://doi.org/10.1371/journal.pcbi.1003833" target="_blank" rel="noopener">Ten Simple Rules for Better Figures</a> · PLOS Comput Biol 10(9): e1003833 · CC0 开放，可自由转载。十条规则的原始出处。</li>
-        <li><b>Wong B. et al. (2010–2015)</b> · <a href="https://communities.springernature.com/posts/data-visualization-a-view-of-every-points-of-view-column" target="_blank" rel="noopener">Points of View 专栏</a> · Nature Methods · 共 38 篇。本节引用了 Color coding (2010)、Arrows (2011)、Color blindness (2011)、Negative space (2011)、Pencil and paper (2012) 等篇目；专栏汇总页含全部 38 篇的链接。</li>
-        <li><b>Crameri F., Shephard G.E. &amp; Heron P.J. (2020)</b> · <a href="https://doi.org/10.1038/s41467-020-19160-7" target="_blank" rel="noopener">The misuse of colour in science communication</a> · Nature Communications 11: 5444 · CC BY 4.0。彩虹色阶的量化危害与免费科学色阶库（batlow 系列）。</li>
-        <li><b>Tufte E.R. (1983)</b> · <em>The Visual Display of Quantitative Information</em> · Graphics Press · 经典教科书。data-ink ratio、chartjunk 等概念从此处起源，Wong / Rougier 都直接引用过。</li>
-      </ol>
-      <p class="why" style="margin-top:8px;">经验方法都是公开的、可追溯的；缺一不可复制，缺三不可信任。</p>
-    </div>
-  </section>
+def arrow(x0, x1):
+    ax.annotate("", xy=(x1, 1.55), xytext=(x0, 1.55),
+        arrowprops=dict(arrowstyle="-&gt;", color="#8b949e", lw=1.4))
 
+for i, t in enumerate(["Raw Data", "Your Model", "Output"]):
+    box(0.5 + i * 3.2, t)
+    if i &lt; 2: arrow(2.6 + i * 3.2, 3.6 + i * 3.2)
+
+fig.savefig("pipeline.pdf", bbox_inches="tight")  # 矢量</code></pre>
+      <p><a href="/figures/#fig-method">查看流程与结构图模板</a>，或<a href="/downloads/figures-templates/matplotlib-examples.zip" download>下载 11 个可运行的模板</a>。</p>
+    </details>
+    <details class="guide-chapter" id="g-reading">
+      <summary>投稿前复查与延伸阅读</summary>
+      <ul>
+        <li>逐一核对箭头的起点、终点、方向和条件。检查分叉附近有没有连到另一条线的错觉。</li>
+        <li>对照正文检查方法名、变量下标、维度、冻结范围和反馈路径。画了例子就保持同一组编号。</li>
+        <li>按最终栏宽打印或预览，检查细线、空隙和公式。需要用颜色区分数据时，先在<a href="/palettes/">配色工作台</a>试读。</li>
+        <li>在另一台设备上打开导出的 PDF 或 SVG，检查字体替换、边缘裁切和符号丢失。</li>
+      </ul>
+      <p>以上建议来自本站读图练习。进一步可读 Rougier 等人的 <a href="https://doi.org/10.1371/journal.pcbi.1003833">Ten Simple Rules for Better Figures</a>、Nature Methods 的 <a href="https://communities.springernature.com/posts/data-visualization-a-view-of-every-points-of-view-column">Points of View</a> 专栏、Crameri 等人的 <a href="https://doi.org/10.1038/s41467-020-19160-7">The misuse of colour in science communication</a> 和 Edward Tufte 的 <em>The Visual Display of Quantitative Information</em>。</p>
+    </details>
+  </div>
   <footer>
-    <div>© 2026 Kevin · 真实论文插图，版权归各论文。</div>
-    <div><a href="/figures/">← 返回 /figures/ 模板页</a> &nbsp;·&nbsp; <a href="https://github.com/Xplore-LAB/Xplore-LAB.github.io">Source</a></div>
+    <span>论文插图版权归原权利人。页码以所链接的 PDF 为准，构图建议为本站解读。</span>
+    <a href="#examples">返回案例</a>
   </footer>
-</div>
-
-<script>
-  // reveal on scroll
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
-    }), { rootMargin: '0px 0px -10% 0px' });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-  } else {
-    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
-  }
-
-  // reading progress bar
-  const pb = document.getElementById('progress-bar');
-  if (pb) {
-    const update = () => {
-      const h = document.documentElement;
-      const pct = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
-      pb.style.width = Math.min(100, Math.max(0, pct)) + '%';
-    };
-    window.addEventListener('scroll', update, { passive: true });
-    update();
-  }
-</script>
+</main>
 </body>
 </html>

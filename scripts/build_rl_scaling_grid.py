@@ -29,15 +29,14 @@ PANELS = [
      [0.09, 0.18, 0.17, 0.29, 0.46, 0.65, 0.76, 0.71, 0.78, 0.85, 0.81, 0.80, 0.81, 0.78, 0.80]),
 ]
 
-# Run python draw.py with NumPy and matplotlib. Lato is optional.
-# Source: Xplore-LAB blog, scripts/build_rl_scaling_grid.py (2b3ab6d).
+# Run this file with NumPy and matplotlib to generate both arrangements.
 # Illustrative coordinates only. No calibration to actual steps or FLOPs.
-plt.rcParams.update({'font.family':['Lato','DejaVu Sans'], 'pdf.fonttype':42,
-                     'svg.fonttype':'path','text.color':'#182D42'})
+plt.rcParams.update({'font.family':'DejaVu Sans', 'pdf.fonttype':42,
+                     'svg.fonttype':'none','svg.hashsalt':'xplore','text.color':'#182D42'})
 blue, orange = '#115B9F', '#C55319'
 styles = [dict(color=blue, lw=2.1), dict(color=orange, lw=1.85, ls=(0,(3,1.6)))]
 output = Path.cwd()
-if "__file__" in globals() and Path(__file__).name == "build_rl_scaling_grid.py":
+if "__file__" in globals() and (Path(__file__).parent / "build_figure_templates.py").is_file():
     output = Path(__file__).resolve().parents[1] / "img" / "figures"
 output.mkdir(parents=True, exist_ok=True)
 
@@ -56,7 +55,7 @@ def draw(split):
         y=.526-.392*row
         w=.211
         fig.text(left,y+.309,chr(97+i),size=14,weight='bold',color='#587184')
-        fig.text(left+.018,y+.309,name,size=11.25,weight='bold')
+        fig.text(left+.018,y+.309,name,size=10.75,weight='bold')
         x=np.linspace(.03,.97,len(score))
         for k,vals in enumerate([score,steps]):
             if split:

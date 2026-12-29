@@ -1,19 +1,19 @@
 ---
 title: 科研配色
-description: 科研绘图图谱与配色色卡库 · 顶部工作台自由搭配图表类型与色卡 · 79 类图表按科研表达任务分类 · 代码模板与绘图规范
+description: 选图表、试配色、检查色觉差异，导出可编辑 SVG。包含 79 类示意图、论文数据和排版案例。
 ---
 <!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>科研绘图图谱 · 配色色卡库 | Xplore-LAB</title>
+<title>配色工作台 | Xplore-LAB</title>
 <meta name="description" content="科研绘图图谱与 SCI 配色色卡库：79 类图表按基础对比、分布统计、时序动态、机器学习、关系结构、空间优化、论文组合七大科研表达任务分类，每类附用途、Python 绘图方法与模板；选中一组配色即可实时试画，支持色盲模拟、配色体检、OKLCH 色阶、图片提色与多组对比。">
 <script>document.documentElement.classList.add('js');</script>
 <style>
 :root {
-  --accent: #0ea5e9; --ink: #24292f; --ink-soft: #57606a; --ink-faint: #8b949e;
-  --line: #e5e9ee; --wash: #f6f8fa; --ease: cubic-bezier(.22,1,.36,1);
+  --accent: #076b84; --ink: #23374a; --ink-soft: #425769; --ink-faint: #526777;
+  --line: #dce5ec; --wash: #f6f8fa; --ease: cubic-bezier(.22,1,.36,1);
   --serif: Georgia, "Times New Roman", "Songti SC", serif;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
   --mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
@@ -29,12 +29,24 @@ code { font-family: var(--mono); font-size: .88em; background: var(--wash); padd
 .page { width: 100%; max-width: 1980px; margin: 0 auto; padding: 0 28px 80px; }
 /* 宽屏铺开后正文仍保持舒适行宽，避免长行伤眼 */
 .page p.note, .page .callout { max-width: 1180px; }
-header.archive-head { padding: 64px 0 24px; }
-header.archive-head h1 { font-family: var(--serif); font-size: clamp(32px,6vw,42px); margin: 0 0 8px; }
-header.archive-head p { margin: 0; color: var(--ink-faint); font-size: 15px; }
 section { padding: 30px 0 4px; }
-h2.section-title { font-family: var(--serif); font-size: 22px; margin: 0 0 18px;
-  padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.palette-sections { max-width: 1480px; margin: 36px auto 0; }
+.palette-chapter { border-top: 1px solid var(--line); }
+.palette-chapter:last-child { border-bottom: 1px solid var(--line); }
+.palette-chapter[open] { padding-bottom: 28px; }
+.palette-chapter > summary { padding: 17px 0; font-size: 16px; cursor: pointer; }
+.palette-chapter > summary:hover { color: var(--accent); }
+.palette-chapter > summary h2 { display: inline; font: 650 1.1rem/1.45 var(--sans); }
+.palette-chapter > summary h2 span { margin-left: 25px; color: var(--ink-faint); font: 14px/1.5 var(--sans); }
+.palette-chapter :is(h3, p, li, td, th) { overflow-wrap: anywhere; }
+.palette-chapter:is(#usage,#friends,#standards) { font-size: 15px; }
+.palette-chapter#usage > * { max-width: 980px; }
+#overview { padding: 0; }
+.bk-template { display: inline-block; font-size: 13px; margin-top: 7px; }
+@media (max-width: 640px) {
+  .palette-chapter > summary h2 span { margin: 5px 0 0 19px; display: block; }
+}
+
 h3.sub-title { font-size: 16px; margin: 26px 0 10px; }
 p.note { font-size: 14px; color: var(--ink-soft); margin: 0 0 12px; }
 
@@ -60,7 +72,7 @@ p.note { font-size: 14px; color: var(--ink-soft); margin: 0 0 12px; }
 .btn:disabled { opacity: .45; cursor: not-allowed; }
 .btn:disabled:hover { color: var(--ink-soft); border-color: var(--line); }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-.btn.primary:hover { background: #0284c7; color: #fff; }
+.btn.primary:hover { background: #105570; color: #fff; }
 .btn.tiny { padding: 3px 10px; font-size: 11.5px; }
 .toolbar .count { font-size: 13px; color: var(--ink-faint); margin-left: auto; white-space: nowrap; }
 .lib-hint { font-size: 13px; color: var(--ink-faint); margin: 0 0 16px; }
@@ -239,32 +251,29 @@ pre.code code { background: none; padding: 0; font: inherit; }
 #bench { padding-top: 4px; }
 .bench { border: 1px solid var(--line); border-radius: 12px; overflow: clip;
   background: #fff; box-shadow: 0 10px 26px rgba(36,41,47,.05); }
-.bench-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
-  padding: 13px 17px; border-bottom: 1px solid var(--line); }
-.bench-head h2 { font: 650 17px/1.2 var(--sans); margin: 0; }
-.bench-links { margin-inline-start: auto; display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; }
-.bench-links a { color: var(--ink-soft); }
+.bench-links { display: flex; align-items: center; gap: 20px; font-size: 14px; margin-right: auto; }
+.bench-links a { color: #105570; }
 .bench-links a:hover { color: var(--accent); }
-.bench-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-  padding: 8px 13px; background: #f7f9fb; border-bottom: 1px solid var(--line); }
+.bench-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  padding: 9px 14px; background: #f7f9fb; border-bottom: 1px solid var(--line); }
 .bk-view-actions, .bk-output-actions, .bk-half-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.bench-bar .btn, .bench-side .btn { font-size: 11.5px; padding: 5px 9px; }
-.bk-output-actions { margin-inline-start: auto; }
+.bench-bar .btn, .bench-side .btn { font-size: 13px; padding: 5px 9px; }
+.bk-output-actions { gap: 10px; }
 .bk-mobile-jump, .bk-back-preview { display: none; }
 .bk-export { position: relative; }
 .bk-export summary, .bk-tool-details summary { cursor: pointer; }
 .bk-export-menu { position: absolute; z-index: 3; top: calc(100% + 5px); right: 0;
   display: grid; gap: 5px; width: max-content; padding: 6px; background: #fff;
   border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 20px rgba(36,41,47,.09); }
-.bench-body { display: grid; grid-template-columns: clamp(182px,15vw,258px) minmax(0,1fr) clamp(235px,19vw,320px);
+.bench-body { display: grid; grid-template-columns: clamp(208px,16vw,272px) minmax(0,1fr) clamp(250px,20vw,320px);
   align-items: start; background: #f7f9fb; }
 .bench-side { min-width: 0; padding: 12px 10px; }
 .bk-source-panel { align-self: stretch; border-right: 1px solid var(--line); }
 .bk-inspector { align-self: stretch; padding: 0; border-left: 1px solid var(--line); background: #fbfcfd; }
 .bk-side-h { display: flex; align-items: baseline; justify-content: space-between; gap: 6px;
   font-size: 12px; font-weight: 650; margin: 0 0 8px; }
-.bk-side-h span { font: 10.5px var(--mono); color: var(--ink-soft); font-weight: 400; }
-.bk-field { display: grid; gap: 4px; color: var(--ink-soft); font-size: 11.5px; min-width: 0; }
+.bk-side-h span { font: 12px var(--mono); color: var(--ink-soft); font-weight: 400; }
+.bk-field { display: grid; gap: 4px; color: var(--ink-soft); font-size: 13px; min-width: 0; }
 .bk-field input[type=search], .bk-field select, .bk-form-stack select, .bk-color-controls select, #bk-color-assign select {
   width: 100%; min-width: 0; font: inherit; padding: 5px 7px;
   color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 5px; }
@@ -282,45 +291,45 @@ pre.code code { background: none; padding: 0; font: inherit; }
 .bk-panel-content #bk-reference-colors { margin-bottom: 7px; }
 .bk-inspector .bk-scroll { max-height: clamp(220px, 40vh, 410px); }
 .bk-form-stack { display: grid; gap: 9px; }
-.bk-form-stack label { display: grid; gap: 4px; font-size: 11.5px; color: var(--ink-soft); }
+.bk-form-stack label { display: grid; gap: 4px; font-size: 13px; color: var(--ink-soft); }
 .bk-form-stack input[type=range] { width: 100%; accent-color: var(--accent); }
 .bk-form-stack .val { color: var(--ink-soft); }
-.bk-tool-details { margin-top: 10px; padding-top: 6px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--ink-soft); }
+.bk-tool-details { margin-top: 10px; padding-top: 6px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-soft); }
 .bk-tool-details > div { margin-top: 8px; }
-.bk-setting-note { margin: 0; color: var(--ink-soft); font-size: 11.5px; }
+.bk-setting-note { margin: 0; color: var(--ink-soft); font-size: 13px; }
 #bench [hidden] { display: none !important; }
 .bk-cats { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 8px; }
-.bk-cats .chip { font-size: 10px; padding: 2px 5px; }
-.bk-cats select { font: inherit; font-size: 11px; padding: 3px 6px; width: 100%;
+.bk-cats .chip { font-size: 12px; padding: 3px 6px; }
+.bk-cats select { font: inherit; font-size: 13px; padding: 3px 6px; width: 100%;
   border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink-soft); }
 .bk-scroll { max-height: 418px; overflow-y: auto; overflow-x: hidden;
   padding-right: 3px; scrollbar-width: thin; }
 .bk-scroll::-webkit-scrollbar { width: 6px; }
 .bk-scroll::-webkit-scrollbar-thumb { background: #d9e0e7; border-radius: 6px; }
 .bk-plot-item { display: flex; align-items: baseline; gap: 6px; width: 100%; text-align: left;
-  font: inherit; font-size: 11.5px; color: var(--ink-soft); cursor: pointer;
+  font: inherit; font-size: 13px; color: var(--ink-soft); cursor: pointer;
   border: 1px solid transparent; border-radius: 5px; background: transparent; padding: 3px 6px; }
 .bk-plot-item:hover { background: var(--wash); color: var(--accent); }
 .bk-plot-item.is-on { background: #eaf6fd; border-color: #b9e2f7; color: #0369a1; font-weight: 650; }
-.bk-plot-item i { margin-inline-start: auto; font: 10px var(--mono); color: var(--ink-soft); flex: none; font-style: normal; }
+.bk-plot-item i { margin-inline-start: auto; font: 11.5px var(--mono); color: var(--ink-soft); flex: none; font-style: normal; }
 .bk-chart-glyph { flex: 0 0 17px; text-align: center; font-size: 13px; color: #276184; }
 .bk-pal-item { display: block; width: 100%; text-align: left; font: inherit; cursor: pointer;
   border: 1px solid transparent; border-radius: 6px; background: transparent;
-  padding: 3px 6px; margin: 0 0 2px; }
+  padding: 7px 8px; margin: 0 0 4px; }
 .bk-pal-item:hover { background: var(--wash); }
 .bk-pal-item.is-on { background: #eaf6fd; border-color: #b9e2f7; }
-.bk-pal-name { display: block; font-size: 10.5px; line-height: 1.35; color: var(--ink-soft);
+.bk-pal-name { display: block; font-size: 13px; line-height: 1.5; color: var(--ink-soft);
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bk-pal-item.is-on .bk-pal-name { color: #0369a1; font-weight: 650; }
-.bk-pal-sub { display: block; font: 9px/1.3 var(--mono); color: var(--ink-faint);
+.bk-pal-sub { display: block; font: 11.5px/1.45 var(--sans); color: var(--ink-faint);
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.bk-pal-strip { display: flex; gap: 1px; margin: 2px 0 1px; }
-.bk-pal-strip i { height: 7px; border-radius: 1px; flex: 1 1 0; min-width: 3px; }
+.bk-pal-strip { display: flex; gap: 2px; margin: 4px 0 3px; }
+.bk-pal-strip i { height: 11px; border-radius: 1px; flex: 1 1 0; min-width: 3px; }
 .bk-pal-strip i.more { background: var(--line) !important; flex: 0 0 8px; }
 .bk-empty { font-size: 11px; color: var(--ink-faint); line-height: 1.6; padding: 12px 4px; }
 .bk-references { padding: 8px; }
 #bk-reference-toggle { width: 100%; }
-.bk-source-index { display: block; margin-top: 6px; font-size: 11.5px; }
+.bk-source-index { display: block; margin-top: 6px; font-size: 13px; }
 #bk-custom-file { width: 100%; min-width: 0; font-size: 11px; }
 .bk-form-stack input[type=text] { width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 5px; padding: 4px 6px; font: inherit; }
 .bk-reference-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
@@ -331,16 +340,20 @@ pre.code code { background: none; padding: 0; font: inherit; }
 .bk-reference figcaption { margin-top: 5px; font-size: 12px; }
 .bk-reference figcaption b { display: block; }
 @media (max-width: 900px) { .bk-references { padding: 5px; } }
-.bk-reference small { color: var(--ink-soft); font-size: 10.5px; }
+.bk-reference small { color: var(--ink-soft); font-size: 12px; }
 .bk-reference-actions { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; margin-top: 5px; font-size: 11px; }
 @media (max-width: 600px) {
   .bk-reference-grid { display: flex; overflow-x: auto; scroll-snap-type: x proximity; }
   .bk-reference { flex: 0 0 min(76%, 250px); scroll-snap-align: start; }
 }
 .bench-stage { min-width: 0; padding: 12px 14px 14px; }
-.bk-stage-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin: 0 0 9px; }
-.bk-stage-head b { font-size: 14px; }
-.bk-stage-head span { font-size: 11.5px; color: var(--ink-faint); }
+.bk-stage-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 11px; }
+.bk-stage-head > div { display: flex; align-items: baseline; gap: 2px 12px; flex-wrap: wrap; }
+#bk-enlarge { flex: none; color: #105570; font-weight: 600; border-color: #bdcdd7; padding: 5px 13px; min-height: 36px; }
+#bk-enlarge:disabled { display: none; }
+.bk-canvas svg, #pv-chart svg, .bk-reference-image { cursor: zoom-in; }
+.bk-stage-head b { font-size: 16px; }
+.bk-stage-head span { font-size: 13px; color: var(--ink-faint); }
 .bk-canvas { border: 1px solid var(--line); border-radius: 9px; background: #fff; overflow: hidden; }
 .bk-canvas > svg, .bk-fig > svg { display: block; width: 100% !important; height: auto !important; }
 .bk-canvas.multi { display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
@@ -349,7 +362,7 @@ pre.code code { background: none; padding: 0; font: inherit; }
 .bk-canvas:not(.multi) .bk-fig { border: 0; border-radius: 0; }
 .bk-fig.is-on { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(14,165,233,.14); }
 .bk-fig-h { display: flex; justify-content: space-between; gap: 6px; padding: 4px 8px;
-  border-bottom: 1px solid var(--line); font-size: 10.5px; color: var(--ink-soft); }
+  border-bottom: 1px solid var(--line); font-size: 12px; color: var(--ink-soft); }
 .bk-fig-h span:last-child { color: var(--ink-faint); overflow: hidden;
   text-overflow: ellipsis; white-space: nowrap; }
 /* 组合排版模式 */
@@ -378,9 +391,9 @@ pre.code code { background: none; padding: 0; font: inherit; }
 .bk-sw-hex { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
 .bk-meta { margin-top: 10px; border: 1px solid var(--line); border-radius: 8px;
   background: var(--wash); padding: 8px 11px; }
-.bk-meta dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 9px; margin: 0; font-size: 11px; }
+.bk-meta dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 9px; margin: 0; font-size: 13px; line-height: 1.65; }
 .bk-meta dt { color: var(--ink-faint); white-space: nowrap; }
-.bk-meta dd { margin: 0; color: var(--ink-soft); }
+.bk-meta dd { min-width: 0; overflow-wrap: anywhere; margin: 0; color: var(--ink-soft); }
 .bk-favs { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 9px; }
 .bk-fav { font: 10.5px var(--mono); border: 1px solid var(--line); border-radius: 99px;
   background: #fff; padding: 2px 8px; cursor: pointer; color: var(--ink-soft); }
@@ -388,16 +401,28 @@ pre.code code { background: none; padding: 0; font: inherit; }
 .bk-fav-del { border: 0; background: none; cursor: pointer; color: var(--ink-faint); padding: 0 0 0 3px; }
 .bk-fav-del:hover { color: #b45309; }
 .bk-fav-empty { font-size: 11px; color: var(--ink-faint); }
+.page > .figure-head { max-width: 1184px; margin-inline: auto; }
+#bench .bk-side-h, .bk-inspector-tabs button { font-size: 14px; }
+#bench :is(.bk-field input, select, .bk-plot-item, .btn) { min-height: 35px; }
+#bench .bk-field select, #bench .bk-field input, #bench .bk-cats select { border-color: #bdcdd7; }
+#bench .btn.tiny { font-size: 12.5px; }
+#bench :is(a,button,select,input,summary):focus-visible { outline: 2px solid #076b84; outline-offset: -2px; }
+#bench a { text-underline-offset: 3px; }
+.bk-meta a { text-decoration: underline; text-decoration-color: #aec3cf; }
+
+@media (min-width: 981px) {
+  .bench-stage { position: sticky; top: 74px; }
+}
 @media (max-width: 980px) {
   .bench-body { grid-template-columns: minmax(0, 1fr) minmax(218px, 30%); }
   .bench-stage { grid-column: 1; grid-row: 1; }
   .bk-inspector { grid-column: 2; grid-row: 1 / span 2; }
   .bk-source-panel { grid-column: 1; border: 0; border-top: 1px solid var(--line); }
   .bk-scroll { max-height: 190px; }
-  .bk-mobile-jump { display: flex; flex-wrap: wrap; gap: 8px; font-size: 11.5px; }
+  .bk-mobile-jump { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; }
   .bk-mobile-jump a, .bk-back-preview { color: #175779; }
-  .bk-back-preview { display: block; font-size: 11.5px; padding: 6px 10px; text-align: right; }
-  #bk-stage { scroll-margin-top: 72px; }
+  .bk-back-preview { display: block; font-size: 13px; padding: 6px 10px; text-align: right; }
+
 }
 @media (max-width: 640px) {
   .bench-body { grid-template-columns: minmax(0, 1fr); }
@@ -407,7 +432,7 @@ pre.code code { background: none; padding: 0; font: inherit; }
   .bk-inspector .bk-scroll { max-height: 240px; }
   .bk-canvas.multi { grid-template-columns: 1fr; }
   .bk-quick-charts { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
-  .bk-quick-charts > label { display: flex; flex: 1; min-width: 0; gap: 5px; font-size: 11.5px; white-space: nowrap; }
+  .bk-quick-charts > label { display: flex; flex: 1; min-width: 0; gap: 5px; font-size: 13px; white-space: nowrap; }
   #bk-plot { width: 100%; min-width: 0; }
   #bk-source-panel, #bk-inspector { scroll-margin-top: 72px; }
 }
@@ -470,11 +495,35 @@ pre.code code { background: none; padding: 0; font: inherit; }
   .strip-hint { display: none; }
   .acts { margin-left: 0; width: 100%; }
 }
+@media (max-width: 980px) {
+  .bench-links { gap: 14px; }
+  .bk-mobile-jump { align-items: center; gap: 17px; }
+  .bk-mobile-jump a, .bench-links a { display: inline-flex; align-items: center; min-height: 38px; }
+  .bk-output-actions { margin-left: auto; gap: 6px; }
+  .bk-back-preview { min-height: 40px; }
+  #bench :is(.bk-field input, select, .bk-plot-item, .btn, .bk-inspector-tabs button) { min-height: 40px; }
+  #bench .bk-field input, #bench .bk-field select { font-size: 16px; }
+}
+@media (max-width: 749px) {
+  .bench-links { flex: 1 0 100%; justify-content: flex-start; border-bottom: 1px solid var(--line); }
+  .bench-bar { padding: 3px 10px 10px; gap: 4px; }
+  .bk-mobile-jump { flex: 1 0 100%; gap: 24px; font-size: 14px; }
+  .bench-bar .btn { font-size: 12px; padding: 4px 6px; }
+  .bk-stage-head b { font-size: 15px; line-height: 1.45; }
+  .bk-stage-head span { font-size: 12.5px; }
+  #bk-enlarge { padding-inline: 9px; }
+}
+@media (max-width: 385px) {
+  .bench-bar .btn { font-size: 11.5px; padding-inline: 5px; }
+  .bk-view-actions, .bk-output-actions { gap: 4px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .js .reveal { opacity: 1; transform: none; transition: none; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
 </style>
+<link rel="stylesheet" href="/css/figure-library.css?v={{ site.github.build_revision | default: 'gallery-1' }}">
+<script defer src="/js/figure-zoom.js?v={{ site.github.build_revision | default: 'gallery-1' }}"></script>
 {% include nav-assets.html %}
 </head>
 <body>
@@ -482,21 +531,13 @@ pre.code code { background: none; padding: 0; font: inherit; }
 <div id="progress" aria-hidden="true"></div>
 <div class="page">
 
-  <header class="archive-head">
-    <h1>科研绘图图谱 · 配色色卡库</h1>
-    <p>顶部工作台自由搭配「图表 × 色卡」 · 79 类图表按科研表达任务分类 · 附 Python 模板与统一绘图规范</p>
-  </header>
-
+  {% include figure-header.html kind="palettes" heading="配色工作台" guide="#standards" guide_title="绘图规范" %}
   <section id="bench" aria-label="配色工作台">
     <div class="bench">
-      <div class="bench-head">
-        <h2>配色工作台</h2>
-
-        <div class="bench-links">
-          <a href="#gallery">图谱 79 类 ↓</a><a href="#library">色卡库 ↓</a><a href="/palettes/guide/">绘图标准</a>
-        </div>
-      </div>
       <div class="bench-bar">
+        <nav class="bench-links" aria-label="图表和色卡">
+          <a href="#gallery">79 类图表</a><a href="#library">色卡库</a><a href="/palettes/guide/">配色指南</a>
+        </nav>
         <nav class="bk-mobile-jump" aria-label="工作台快捷入口">
           <a href="#bk-source-panel">换图</a><a href="#bk-inspector" data-bk-jump="palette">配色</a><a href="#bk-inspector" data-bk-jump="series">系列</a><a href="#bk-inspector" data-bk-jump="layout">排版</a>
         </nav>
@@ -508,7 +549,7 @@ pre.code code { background: none; padding: 0; font: inherit; }
           <details class="bk-export"><summary class="btn">更多</summary>
             <div class="bk-export-menu">
         <button type="button" class="btn" id="bk-fav">☆ 收藏搭配</button>
-        <button type="button" class="btn" id="bk-copy">复制 Python</button>
+        <button type="button" class="btn" id="bk-copy">复制 Python 示例</button>
             </div>
           </details>
         <button type="button" class="btn primary" id="bk-svg">下载 SVG</button>
@@ -518,7 +559,7 @@ pre.code code { background: none; padding: 0; font: inherit; }
         <aside class="bench-side bk-source-panel" id="bk-source-panel" aria-label="换图">
           <h3 class="bk-side-h">换图 <a class="bk-back-preview" href="#bk-stage">回到预览 ↑</a></h3>
           <label class="bk-field"><span>论文数据与案例</span>
-            <select id="bk-reference-picker" aria-label="优秀案例">
+            <select id="bk-reference-picker" aria-label="论文数据与案例">
               <option value="">选择案例</option>
               <optgroup label="大模型与智能体">
                 <option value="Lost">Lost in the Middle · 长上下文</option>
@@ -566,13 +607,16 @@ pre.code code { background: none; padding: 0; font: inherit; }
           <div class="bk-scroll" id="bk-plot-list"></div>
         </aside>
         <div class="bench-stage" id="bk-stage">
-          <div class="bk-stage-head"><b id="bk-title"></b><span id="bk-sub"></span></div>
+          <div class="bk-stage-head">
+            <div aria-live="polite" aria-atomic="true"><b id="bk-title"></b><span id="bk-sub"></span></div>
+            <button type="button" class="btn" id="bk-enlarge" aria-haspopup="dialog" hidden>放大</button>
+          </div>
           <div class="bk-canvas" id="bk-canvas"></div>
           <template id="bk-reference-template">
-            <section class="bk-references" id="bk-references" aria-label="顶刊参考图">
+            <section class="bk-references" id="bk-references" aria-label="配色与构图参考">
               <div class="bk-reference-grid">
                 <figure class="bk-reference">
-                  <a class="bk-reference-image" href="/img/palettes/references/nature-tabpfn.webp" aria-label="放大 Nature 参考图">
+                  <a class="bk-reference-image" data-enlarge href="/img/palettes/references/nature-tabpfn.webp" aria-label="放大 Nature 参考图">
                     <img src="/img/palettes/references/nature-tabpfn.webp" alt="不同方法与测试函数的矩阵式比较">
                   </a>
                   <figcaption><b>Nature · 方法与函数对照</b></figcaption>
@@ -581,7 +625,7 @@ pre.code code { background: none; padding: 0; font: inherit; }
                     <button type="button" class="btn tiny" data-reference-journal="Nature">在这张图上试色</button></div>
                 </figure>
                 <figure class="bk-reference">
-                  <a class="bk-reference-image" href="/img/palettes/references/science-composition.webp" aria-label="放大 Science 结构重画">
+                  <a class="bk-reference-image" data-enlarge href="/img/palettes/references/science-composition.webp" aria-label="放大 Science 结构重画">
                     <img src="/img/palettes/references/science-composition.webp" alt="百分比堆叠柱、右侧图例和柱下分组条">
                   </a>
                   <figcaption><b>Science · 组成比例与分组</b></figcaption>
@@ -590,7 +634,7 @@ pre.code code { background: none; padding: 0; font: inherit; }
                     <button type="button" class="btn tiny" data-reference-journal="Science">在这张图上试色</button></div>
                 </figure>
                 <figure class="bk-reference">
-                  <a class="bk-reference-image" href="/img/palettes/references/cell-wnn.webp" aria-label="放大 Cell 参考图">
+                  <a class="bk-reference-image" data-enlarge href="/img/palettes/references/cell-wnn.webp" aria-label="放大 Cell 参考图">
                     <img src="/img/palettes/references/cell-wnn.webp" alt="三个嵌入散点面板并列，右侧共用一份分类图例">
                   </a>
                   <figcaption><b>Cell · 多面板嵌入对比</b></figcaption>
@@ -703,26 +747,17 @@ pre.code code { background: none; padding: 0; font: inherit; }
     </div>
   </section>
 
-  <section id="overview">
-    <div class="stats" id="stats"></div>
-    <p class="note">目前收录 39 篇文章、373 组配色、1878 个色值（其中 66 色经人工逐色核对）。色值来自公众号「观科研」<i>科研配色</i>系列文章的色卡原图，经人工核对与本地 OCR 提取后归档。
-      本页把图形按<b>承担的科研表达任务</b>分成 A–G 七类共 <b>79 种</b>（而非只按外观分），每种都标注用途、推荐绘图方法、规范提示与优先级；所有示意图均为<b>模拟数据</b>，用于检验一组配色画在真实图表里的上色效果。
-      <b>最上面的「配色工作台」是快捷入口</b>：左栏挑 79 类图表之一、右栏挑任意一组色卡，中间大画布立即试画，可切四图联看、随机搭配、收藏搭配、下载 SVG；它和下面的图谱、色卡库、右侧预览共用同一份状态，任意一处改动全页同步。
-      色卡按文章、色数、风格或来源<b>分类聚合</b>，默认收起；展开后点一组配色，右侧与上方图鉴会同步换色，可切换色盲模拟、派生 OKLCH 色阶、查看 CIEDE2000 配色体检，并最多并排对比 4 组。另内置经典科研色板，也可<b>上传图片自动提色</b>直接试画。点色块复制 HEX，卡片按钮导出 matplotlib / ggplot2 / CSS 代码。</p>
-    <div class="callout"><b>用色值请以 HEX 为准。</b>RGB 由 HEX 反算，原图标注与 HEX 不一致的已在对应组里标出；
-      含红绿搭配的组，投稿前把「色觉模拟」切到红色盲 / 绿色盲检查是否还能区分，并配合形状、纹理或线型区分。模拟色只作用于预览，复制与导出的始终是原文色值。</div>
-  </section>
-
-  <section id="gallery">
-    <h2 class="section-title">科研绘图图谱 <span style="font:12px var(--mono);color:var(--ink-faint);margin-left:8px">79 类 · A–G 七大表达任务</span></h2>
-    <p class="gal-hint">下面每张缩略图都用<b>当前选中的配色</b>绘制（默认使用 Paul Tol bright 色板）。点任意一张即可在右侧预览里放大试画、复制该图的 Python 模板；支持按类别与 P0/P1 优先级筛选，也可导出整份图谱 JSON 供脚本复用。</p>
+  <div class="palette-sections">
+  <details class="palette-chapter" id="gallery">
+    <summary><h2>按任务选图<span>79 类图表，点图带回工作台</span></h2></summary>
+    <p class="gal-hint">缩略图会跟随当前色卡换色。点图可预览和导出 SVG。Python 示例提供配色和基础画法，结构图等需要用推荐工具进一步绘制。</p>
     <div class="gal-tools" id="gal-tools"><span class="gal-n" id="gal-n"></span></div>
     <div id="gal-list"></div>
     <noscript><p class="empty">图谱总览由 JavaScript 渲染，请启用 JavaScript 查看 79 类图表。</p></noscript>
-  </section>
+  </details>
 
-  <section id="library">
-    <h2 class="section-title">色卡库</h2>
+  <details class="palette-chapter" id="library">
+    <summary><h2>查找与比较色卡<span>按来源筛选，复制 HEX 或导出 CSV</span></h2></summary>
     <div class="toolbar">
       <input type="search" id="q" placeholder="搜索文章、组名、风格、图表类型或 HEX（如 #F8CCEF）" aria-label="搜索配色">
       <select id="groupby" aria-label="分类方式">
@@ -761,7 +796,7 @@ pre.code code { background: none; padding: 0; font: inherit; }
       </div>
 
       <aside class="preview" id="preview" aria-label="图表预览">
-        <div class="pv-head"><h3>图表预览</h3><span class="pv-tip">79 类 · 跟着页面滚动</span></div>
+        <div class="pv-head"><h3>图表预览</h3><span class="pv-tip">点图查看细节</span></div>
 
         <p class="pv-empty" id="pv-empty">还没有选中配色。<br>展开左侧任意分类，点一组配色，这里会画出它在 79 类科研图表上的上色效果。</p>
 
@@ -804,9 +839,9 @@ pre.code code { background: none; padding: 0; font: inherit; }
         </div>
         <p class="pv-desc" id="pv-desc"></p>
         <div class="pv-chart" id="pv-chart"><p class="pv-empty" style="padding:24px 14px">选中左侧任意一组配色，这里会画出 79 类科研图表示意图。</p></div>
-        <p class="pv-gray-note" id="pv-fx-note">色觉模拟用 Machado 2009 矩阵，色阶可选线性或 OKLCH 感知均匀派生；两者只影响预览绘图，复制与导出的仍是原文色值。</p>
+        <p class="pv-gray-note" id="pv-fx-note">色觉模拟和派生色阶会影响图表预览及 SVG 导出。点色卡复制的是原始 HEX。</p>
         <div class="pv-meta" id="pv-meta"></div>
-        <p style="margin:9px 0 0"><button type="button" class="btn tiny" id="pv-copy-py">复制该图 Python 模板</button></p>
+        <p style="margin:9px 0 0"><button type="button" class="btn tiny" id="pv-copy-py">复制 Python 示例</button></p>
 
         <details class="pv-report" id="pv-report">
           <summary>配色体检 <span class="pv-score" id="pv-score">选中配色后生成</span></summary>
@@ -823,10 +858,10 @@ pre.code code { background: none; padding: 0; font: inherit; }
         </div>
       </aside>
     </div>
-  </section>
+  </details>
 
-  <section id="standards">
-    <h2 class="section-title">统一科研绘图规范</h2>
+  <details class="palette-chapter" id="standards">
+    <summary><h2>绘图规范与样式文件<span>版面尺寸、字体、线型与 Matplotlib 设置</span></h2></summary>
     <p class="note">不要让每个图形各自设置字体、尺寸和配色：先固定一套全局样式与色板，再让每类图形只关心自己的几何。下面是建议的工程默认值，投稿前需按目标期刊或会议调整。</p>
     <div class="std-grid">
       <div>
@@ -870,7 +905,7 @@ references: [official_documentation, published_paper_examples]
 limitations: [需要统一指标尺度, 多边形面积受轴排列顺序影响]</code></pre>
       </div>
     </div>
-    <p class="note">默认使用 Paul Tol bright。折线与分组柱优先选分类色板，连续量用顺序色阶，围绕零点或基准比较用发散色阶。</p>
+    <p class="note">默认使用 Paul Tol muted。折线与分组柱优先选分类色板，连续量用顺序色阶，围绕零点或基准比较用发散色阶。</p>
     <p class="note">工作台按期刊切换预览、SVG 和 Python 样式。Science 另有 121 mm 两栏尺寸，Cell 另有 114 mm 一栏半尺寸。工作台按单图／组合图选择常用宽度。</p>
     <table class="std-table">
       <thead><tr><th>期刊</th><th>官方成图字体与字号</th><th>官方线宽</th><th>工作台单图／组合图</th></tr></thead>
@@ -933,7 +968,7 @@ svg.fonttype: none</code></pre>
       <li><b><a href="https://python-graph-gallery.com/" target="_blank" rel="noopener">Python Graph Gallery</a></b> · 按图形类型查找实现案例。</li>
       <li><b><a href="https://research-figure-guide.nature.com/" target="_blank" rel="noopener">Nature Research Figure Guide</a></b> · 图形尺寸、颜色、可读性、图像完整性与导出规范。</li>
     </ul>
-    <h3 class="sub-title">6 · 第一阶段优先完善的 20 种</h3>
+    <h3 class="sub-title">6 · 常用图形速查</h3>
     <div class="pri-grid">
       <div class="pri-col"><b>P0 · 工业过程与基础对比（10）</b><ul>
         <li>多变量时序图 · 轨迹对齐图</li><li>操作事件时间轴 / DCS 阶梯设定值</li>
@@ -946,18 +981,24 @@ svg.fonttype: none</code></pre>
     </div>
     <div class="callout" style="margin-top:16px"><b>配套开源仓库。</b>本页图谱的 A–F 基础六类（67 种）已同步为独立仓库 <a href="https://github.com/Xplore-LAB/Scientific-Plot-Gallery" target="_blank" rel="noopener">Xplore-LAB/Scientific-Plot-Gallery</a>：含逐图目录（<code>metadata.yaml</code> / <code>plot.py</code> / <code>example.csv</code> / <code>preview.png</code>）、机器可读 <code>catalog.json</code> 与 schema、命令行查询工具、8 项自动化测试，以及供 Codex / Claude 调用的 <code>SKILL.md</code> 与 <code>AGENTS.md</code>。本页新增的 G 论文组合类（G01–G12）可直接在上方工作台试色并导出组合 figure。
       尚未建立的是真实顶刊论文案例库；本页与仓库的示意图均为模拟数据，不是论文真实案例。</div>
-  </section>
+  </details>
 
-  <section id="usage">
-    <h2 class="section-title">选用与说明</h2>
+  <details class="palette-chapter" id="usage">
+    <summary><h2>色卡来源与使用说明<span>数据核对、色觉模拟与配色检查</span></h2></summary>
+    <section id="overview">
+      <h3 class="sub-title">归档范围</h3>
+      <div class="stats" id="stats"></div>
+      <p class="note">上面的色卡统计只计「观科研」系列归档。工作台还提供经典科研色板和案例取色，组数会相应增加。图表中的演示数据仅说明画法，论文案例另附来源和数值精度说明。</p>
+      <p class="note">色值按 HEX 记录，RGB 由 HEX 换算。部分色卡由 OCR 识别，正式使用前请回查原文。开启色觉模拟时，下载的 SVG 会保留预览效果。需要原配色时请先关闭模拟。</p>
+    </section>
     <h3 class="sub-title">怎么挑一组</h3>
     <ul class="notes">
-      <li><b>先用顶部工作台搭配</b>：左栏按 A–F 六类挑图表、右栏按组名 / HEX / 期号搜色卡，中间大图实时试色；「四图联看」一次看同组色在 4 类图上的表现，「随机搭配」快速找灵感，「☆ 收藏搭配」把满意的「图表 + 色卡」组合存在浏览器本地，下次一键恢复。工作台的色觉 / 色阶 / 透明度与下方右侧预览完全联动。</li>
+      <li><b>先试图再选色。</b>在「换图」里按任务选择示意图，在「配色」中按名称或 HEX 找色卡。可四图联看，也可组合导出。</li>
       <li><b>2–3 组对照</b>：选 2–4 色的渐层或成对浅色组，主次靠明度拉开，最稳。</li>
       <li><b>8–10 类多分类</b>：用高饱和多色相组（箱线图、气泡图、UMAP、细胞比例堆叠图）。</li>
       <li><b>综述插图 / 机制示意</b>：用全低饱和的奶油色组，观感柔和，不抢正文。</li>
-      <li><b>按科研表达任务选图</b>：上方图谱把 79 类图形分成 A 基础对比 / B 分布统计 / C 时序动态 / D 机器学习 / E 关系结构 / F 空间优化 / G 论文组合，点缩略图即选中；右侧按类切换、用「下一个」依次轮看，看这组色画在该类图表里是否清晰。</li>
-      <li><b>逐图元数据与代码模板</b>：每个图都标了编号、英文名、主要用途、推荐绘图方法和投稿规范提示；「复制该图 Python 模板」会带上当前配色生成可运行骨架，「导出图谱 JSON」可拿走全部 79 条元数据。</li>
+      <li><b>按任务找图。</b>图谱分为基础对比、分布统计、时序动态、机器学习、关系结构、空间优化与论文组合七类。</li>
+      <li><b>保留可编辑源文件。</b>工作台可导出当前 SVG。Python 示例演示配色和基本画法，<a href="/figures/#fig-results">图例与模板</a>中另有图稿和源码相对应的完整示例。</li>
       <li><b>统一规范</b>：先用页面里的 <code>paper.mplstyle</code> 固定字号、线宽与导出格式，再注入色卡；单栏 89 mm、双栏 183 mm（Nature），默认 600 DPI，投稿前按期刊要求调整。</li>
       <li><b>色阶扩展</b>：色数少的组可派生浅色 / 明暗变体（×2 或 ×3）；线性模式是简单混合，OKLCH 模式在感知均匀空间里调亮度，中间段不发灰。图表默认用满组内全部颜色。</li>
       <li><b>色觉模拟</b>：切到红色盲 / 绿色盲 / 蓝黄色盲 / 灰度自查，避免红绿直接对比；还可拖透明度滑块模拟半透明填充叠放。</li>
@@ -983,15 +1024,16 @@ svg.fonttype: none</code></pre>
       <li>该系列共 69 篇；部分旧链接被微信验证页拦截，本页只收录已成功抓到配图的文章。补齐方式是跑一次流水线并填入浏览器验证后的 Cookie。</li>
       <li>本页由 <code>palette_pipeline.py blog</code> 自动生成，数据随流水线更新；最近生成时间见页脚。</li>
     </ul>
-  </section>
+  </details>
 
-  <section id="friends">
-    <h2 class="section-title">友情链接</h2>
+  <details class="palette-chapter" id="friends">
+    <summary><h2>绘图资源<span>外部工具与链接</span></h2></summary>
     <div class="link-grid">
       <a class="link-item" href="https://github.com/garrettj403/SciencePlots" target="_blank" rel="noopener"><span class="lk-name">SciencePlots</span><span class="lk-desc">科研绘图 Matplotlib 样式库 · 一行 <code>plt.style.use('science')</code> 获得 Nature / IEEE 等期刊风格与科学 colormap，也可作为本页配色的落地样式参考</span><span class="lk-arrow">↗</span></a>
     </div>
-  </section>
+  </details>
 
+  </div>
   <footer>
     <span>© 2026 Xplore-LAB · 数据生成于 <span id="generated"></span></span>
     <span><a href="/">Home</a> · <a href="/figures/">科研绘图</a> · <a href="https://github.com/Xplore-LAB">GitHub</a></span>
@@ -1185,7 +1227,7 @@ SOFTWARE.
     ['Crameri · batlow 9 点', ['#011959','#114360','#226061','#4D734D','#828231','#BE9035','#F19D6B','#FDB4B4','#FACCFA'], '顺序色阶', '连续色阶的九点等距采样'],
     ['Crameri · vik 9 点', ['#001261','#034481','#307DA6','#94BED2','#ECE5E0','#DCAC90','#C37243','#942F06','#590008'], '发散色阶', '连续色阶的九点采样，适合有中心值的变量']
   ];
-  var DEFAULT_PALETTE = 'cl-1';
+  var DEFAULT_PALETTE = 'cl-2';
   var CLASSIC_PRIORITY = [1, 0, 12, 2, 4, 11, 13, 14, 9, 5, 6, 10, 3, 7, 8];
   var CLASSIC_SOURCES = {
     'Okabe-Ito': 'https://jfly.uni-koeln.de/color/',
@@ -1406,7 +1448,7 @@ SOFTWARE.
   /* ── 科研绘图图谱 ────────────────────────────────────────────────
      两层结构：GEO 是可复用的几何族，PLOTS 是 79 条「科研表达任务」。
      同一几何可被多个编号复用——底层图形相同，承担的科研任务不同。
-     每条图的颜色一律循环用满组内全部色；数据均为模拟值。          */
+     按类别、标量或图内角色分配颜色。图谱数据均为模拟值。          */
   var CATS = [
     { i: 'A', n: 'A 基础对比' }, { i: 'B', n: 'B 分布统计' }, { i: 'C', n: 'C 时序动态' },
     { i: 'D', n: 'D 机器学习' }, { i: 'E', n: 'E 关系结构' }, { i: 'F', n: 'F 空间优化' },
@@ -1424,7 +1466,7 @@ SOFTWARE.
     return p;
   }
   function arrow(K, a, b, color) {
-    var ang = Math.atan2(b[1] - a[1], b[0] - a[0]), r = K.mini ? 2.6 : 4;
+    var ang = Math.atan2(b[1] - a[1], b[0] - a[0]), r = K.mini ? 3 : 6.5;
     return K.line(a[0], a[1], b[0], b[1], color, K.mini ? 1 : 1.4)
       + K.shape([ptsStr(b),
                  ptsStr([b[0] - r * Math.cos(ang - .45), b[1] - r * Math.sin(ang - .45)]),
@@ -1490,6 +1532,7 @@ SOFTWARE.
     var bw = Math.min(K.mini ? 7 : 14, (gw * .86 - (K.n - 1) * gap) / K.n);
     var v = K.vals(K.n * groups, 21), er = rng(211), g, k;
     for (g = 0; g < groups; g++) {
+      s += K.label(K.L + gw * (g + .5), K.h - 6, 'G' + (g + 1));
       var total = K.n * bw + (K.n - 1) * gap, x0 = K.L + gw * g + (gw - total) / 2;
       for (k = 0; k < K.n; k++) {
         var cx = x0 + k * (bw + gap) + bw / 2;
@@ -1509,12 +1552,13 @@ SOFTWARE.
     var s = K.frame(), groups = K.mini ? 3 : 5, gw = K.iw / groups;
     var bw = Math.min(K.mini ? 12 : 24, gw * .6), v = K.vals(K.n * groups, 22), g, k, tot, y;
     for (g = 0; g < groups; g++) {
+      s += K.label(K.L + gw * (g + .5), K.h - 6, 'G' + (g + 1));
       var arr = []; tot = 0;
       for (k = 0; k < K.n; k++) { arr.push(.3 + v[g * K.n + k]); tot += arr[k]; }
       y = K.T + K.ih;
       for (k = 0; k < K.n; k++) {
         var hh = K.ih * arr[k] / tot; y -= hh;
-        s += K.rect(K.L + gw * (g + .5) - bw / 2, y, bw, hh, K.C(k));
+        s += K.rect(K.L + gw * (g + .5) - bw / 2, y, bw, hh, K.C(k), {rx:0});
       }
     }
     return s;
@@ -1527,19 +1571,20 @@ SOFTWARE.
     return s;
   };
   GEO.waterfall = function (K) {
-    var s = K.frame(), n = Math.max(3, K.n), gw = K.iw / n;
-    var bw = Math.min(K.mini ? 9 : 18, gw * .62), v = K.vals(n, 24), cur = K.ih * .28, k;
-    for (k = 0; k < n; k++) {
-      var dv = K.ih * .52 * (v[k] - .5);
-      var to = Math.max(K.ih * .06, Math.min(K.ih * .9, cur + dv));
-      s += K.rect(K.L + gw * (k + .5) - bw / 2, K.Y(Math.max(cur, to) / K.ih), bw, Math.abs(to - cur), K.C(k % K.n));
-      s += K.line(K.L + gw * (k - .5), K.Y(cur / K.ih), K.L + gw * (k + .5) - bw / 2, K.Y(cur / K.ih), '#c9d1d9', 1);
-      cur = to;
+    // Each bar starts at the preceding total, including negative contributions.
+    var s = K.frame(), changes = [.38,.13,.18,-.12,.19,-.06,.11], value = 0, w = K.iw/8;
+    for (var i=0; i<=changes.length; i++) {
+      var final = i === changes.length, start = final ? 0 : value;
+      if (!final) value += changes[i];
+      var y = K.Y(Math.max(start,value)), x = K.L+(i+.5)*w;
+      s += K.rect(x-w*.3,y,w*.60,Math.abs(start-value)*K.ih,K.C(!i||final?0:changes[i]>0?1:2),{rx:0});
+      if (!final) s += K.line(x+w*.3,K.Y(value),x+w*.7,K.Y(value),'#6f7c89',1,'3 2');
+      s += K.label(x,K.h-6,final?'End':(!i?'Base':'F'+i));
     }
     return s;
   };
   GEO.radar = function (K) {
-    var s = K.bg(), cx = K.w / 2, cy = K.h / 2, r = Math.min(K.w, K.h) * (K.mini ? .34 : .33);
+    var s = K.bg(), cx = K.w / 2, cy = K.mini ? K.h / 2 : K.T + K.ih / 2, r = K.mini ? Math.min(K.w, K.h) * .34 : Math.min(K.iw, K.ih) * .43;
     var d = K.series(K.n, 6, 25), a, k, i;
     function pt(ang, rr) { return [cx + rr * Math.cos(ang), cy + rr * Math.sin(ang)]; }
     for (i = 1; i <= 3; i++) {
@@ -1547,11 +1592,17 @@ SOFTWARE.
       for (a = 0; a < 6; a++) ring.push(ptsStr(pt(-Math.PI / 2 + 2 * Math.PI * a / 6, r * i / 3)));
       s += K.shape(ring.join(' '), '#e9edf2', 1);
     }
+    for (a = 0; a < 6; a++) {
+      var angle = -Math.PI / 2 + Math.PI * a / 3;
+      var end = pt(angle, r), tick = pt(angle, r + 18);
+      s += K.line(cx, cy, end[0], end[1], '#d6dee5', 1);
+      s += K.label(tick[0], tick[1] + 4, 'F' + (a + 1));
+    }
     for (k = 0; k < K.n; k++) {
       var pp = [];
       for (a = 0; a < 6; a++) pp.push(ptsStr(pt(-Math.PI / 2 + 2 * Math.PI * a / 6,
         r * (.18 + .72 * d[k][a]))));
-      s += K.shape(pp.join(' '), K.C(k), K.mini ? 1.1 : 1.7, K.C(k), .12);
+      s += K.shape(pp.join(' '), K.C(k), K.mini ? 1.1 : 1.7, K.C(k), .045);
     }
     return s;
   };
@@ -1589,12 +1640,15 @@ SOFTWARE.
   GEO.box = function (K) {
     var s = K.frame(), gw = K.iw / K.n, bw = Math.min(gw * .55, K.mini ? 7 : 16), v = K.vals(K.n, 51), k;
     for (k = 0; k < K.n; k++) {
-      var cx = K.L + gw * (k + .5), h = K.ih * (.25 + .5 * v[k]), y = K.Y(v[k]);
+      var cx = K.L + gw * (k + .5), h = K.ih * (.13 + .18 * K.r()), y = K.Y(.26 + .48 * v[k]);
       s += K.rect(cx - bw / 2, y - h / 2, bw, h, K.lite(k), { stroke: K.C(k), 'stroke-width': 1.3 });
       s += K.line(cx - bw / 2, y, cx + bw / 2, y, K.dark(k), K.mini ? 1 : 2);
       s += K.line(cx, y - h / 2 - K.ih * .07, cx, y - h / 2, K.C(k), 1);
       s += K.line(cx, y + h / 2, cx, y + h / 2 + K.ih * .07, K.C(k), 1);
-      s += K.label(cx, K.h - 6, 'S' + (k + 1));
+      var spread = h / 2 + K.ih * .07;
+      s += K.line(cx - bw / 4, y - spread, cx + bw / 4, y - spread, K.C(k), 1);
+      s += K.line(cx - bw / 4, y + spread, cx + bw / 4, y + spread, K.C(k), 1);
+      s += K.label(cx, K.h - 6, 'M' + (k + 1));
     }
     return s;
   };
@@ -1602,37 +1656,72 @@ SOFTWARE.
     var s = K.frame(), gw = K.iw / K.n, v = K.vals(K.n, 52), k, j;
     for (k = 0; k < K.n; k++) {
       var cx = K.L + gw * (k + .5), w = Math.min(gw * .5, K.mini ? 8 : 18);
-      var top = K.Y(.15 + .7 * v[k]), bot = K.Y(.1), m = 8, d = '';
+      var top = K.Y(.48 + .5 * v[k]), bot = K.Y(.06 + .12 * K.r()), m = 20, d = '';
+      var peak = .24 + .34 * v[k];
+      function profile(z) {
+        return w * Math.sin(Math.PI * z) * (.3 + .62 * Math.exp(-Math.pow((z - peak) / .24, 2))
+          + .35 * Math.exp(-Math.pow((z - .76) / .13, 2)));
+      }
       for (j = 0; j <= m; j++) {
-        var t = j / m, y = top + (bot - top) * t, amp = w * (.35 + .65 * Math.sin(Math.PI * t));
+        var t = j / m, y = top + (bot - top) * t, amp = profile(t);
         d += (j ? ' L ' : 'M ') + (cx - amp).toFixed(1) + ' ' + y.toFixed(1);
       }
       for (j = m; j >= 0; j--) {
-        var t2 = j / m, y2 = top + (bot - top) * t2, amp2 = w * (.35 + .65 * Math.sin(Math.PI * t2));
+        var t2 = j / m, y2 = top + (bot - top) * t2, amp2 = profile(t2);
         d += ' L ' + (cx + amp2).toFixed(1) + ' ' + y2.toFixed(1);
       }
       s += K.path(d + ' Z', K.lite(k), K.C(k), 1.3, .9);
       s += K.line(cx, top, cx, bot, K.dark(k), 1);
+      s += K.dot(cx, top + (bot - top) * (.46 + .14 * v[k]), 2.4, '#ffffff');
+      s += K.label(cx, K.h - 6, 'M' + (k + 1));
     }
     return s;
   };
   GEO.heat = function (K) {
-    var s = '', nx = K.n, ny = K.mini ? 4 : 6;
-    var width = K.iw - (K.mini ? 0 : 52), cw = width / nx, ch = K.ih / ny;
+    var s = '', nx = K.n, ny = (K.v === 'cm' || K.v === 'attn') ? nx : (K.mini ? 4 : 6);
+    var pad = K.mini ? 0 : 52, width = K.iw - pad;
+    if (K.v === 'cm' || K.v === 'attn') {
+      var side = Math.min(width, K.ih);
+      K.L += (width - side)/2;
+      K.T += (K.ih - side)/2;
+      width = K.ih = side;
+    }
+    var cw = width / nx, ch = K.ih / ny;
     var colors = K.valueColors;
     function colorAt(value) {
       var u = Math.max(0, Math.min(1, value)) * (colors.length - 1);
       var i = Math.min(colors.length - 2, Math.floor(u));
       return fx(blend(colors[i], colors[i + 1], u - i));
     }
-    for (var y = 0; y < ny; y++) for (var x = 0; x < nx; x++) {
-      var val = .2 + .75 * K.r();
-      if (K.v === 'cm') val = x === y ? .96 : .08 + .32 * K.r();
-      if (K.v === 'attn') val = y <= x ? .28 + .68 * K.r() : .04;
-      if (K.v === 'spectro') val = .2 + .75 * Math.abs(Math.sin(x * .85 + y * .62));
-      s += K.rect(K.L + x * cw, K.T + y * ch, cw + .05, ch + .05, colorAt(val), {rx:0});
+    for (var y = 0; y < ny; y++) {
+      var row = [];
+      for (var x = 0; x < nx; x++) {
+        var val = .2 + .75 * K.r();
+        if (K.v === 'cm') val = x === y ? 1 : .009 + .065 * K.r();
+        if (K.v === 'attn') val = x <= y ? .04 + Math.pow(K.r(), 3) : 0;
+        if (K.v === 'spectro') val = .2 + .75 * Math.abs(Math.sin(x * .85 + y * .62));
+        row.push(val);
+      }
+      var norm = (K.v === 'cm' || K.v === 'attn') ? row.reduce(function (a,b) { return a+b; }, 0) : 1;
+      for (x = 0; x < nx; x++) {
+        var value = row[x]/norm, color = colorAt(value);
+        s += K.rect(K.L+x*cw,K.T+y*ch,cw+.05,ch+.05,color,{rx:0});
+        if (K.v === 'cm' && !K.mini && cw >= 22 && ch >= 20) {
+          var pct = Math.round(value*100);
+          s += referenceLabel(K.L+(x+.5)*cw,K.T+(y+.5)*ch+4,pct === 0 && value > 0 ? '<1' : pct,journal.text,'middle')
+            .replace('fill="#18202a"',lum(color) < .19 ? 'fill="#fff"' : 'fill="#111"');
+        }
+      }
     }
     if (!K.mini) {
+      var labels = {cm:['Predicted class', 'True class'], attn:['Key', 'Query'],
+        spectro:['Time', 'Frequency'], matrix:['Column', 'Row']}[K.v];
+      if (labels) {
+        for (var col = 0; col < nx; col++) s += K.label(K.L + (col + .5) * cw, K.h - 6, col + 1);
+        for (var idx = 0; idx < ny; idx++) s += referenceLabel(K.L - 7, K.T + (idx + .5) * ch + 4, idx + 1, journal.text, 'end');
+        s += referenceLabel(K.L + width / 2, K.h - 7, labels[0], journal.axis, 'middle');
+        s += referenceLabel(0, 0, labels[1], journal.axis, 'middle', 'translate(' + (K.L-40) + ' ' + K.Y(.5) + ') rotate(-90)');
+      }
       var right = K.L + width + 13;
       for (var i = 0; i < 48; i++) {
         s += K.rect(right, K.T + i * K.ih / 48, 11, K.ih / 48 + .1, colorAt(1 - i / 47), {rx:0});
@@ -1709,11 +1798,11 @@ SOFTWARE.
     return s;
   };
   GEO.dotplot = function (K) {
-    var s = K.frame(), gh = K.ih / K.n, v = K.vals(K.n, 102), k;
+    var s = K.frame(true), gh = K.ih / K.n, v = K.vals(K.n, 102).sort(function(a,b){return b-a;}), k;
     for (k = 0; k < K.n; k++) {
       var y = K.T + gh * (k + .5), x = K.X(.1 + .8 * v[k]);
       s += K.line(K.X(.06), y, K.X(.94), y, '#e9edf2', 1);
-      s += K.line(K.X(.06), y, x, y, K.lite(k), K.mini ? 1.5 : 2.5);
+      s += K.line(K.X(0), y, x, y, K.lite(k), K.mini ? 1.5 : 2.5);
       s += K.dot(x, y, K.mini ? 2.6 : 4, K.C(k));
     }
     return s;
@@ -1733,11 +1822,22 @@ SOFTWARE.
 
   /* B · 数据分布与统计分析 */
   GEO.hist = function (K) {
-    var s = K.frame(), nb = K.mini ? 7 : 11, bw = K.iw / nb, sw = bw / K.n, k, j;
-    for (k = 0; k < K.n; k++) for (j = 0; j < nb; j++) {
-      var t = j / (nb - 1), mu = (k + .5) / K.n;
-      var g = Math.exp(-Math.pow((t - mu) * K.n * .85, 2)), hh = K.ih * .78 * g * (.62 + .38 * K.r());
-      s += K.rect(K.L + j * bw + k * sw, K.T + K.ih - hh, Math.max(1, sw - 1), hh, K.C(k), { 'fill-opacity': .78 });
+    var s = K.frame(), count = K.mini ? 10 : 16, step = K.iw/count;
+    for (var k=0; k<3; k++) {
+      var bins = [], total = 0;
+      for (var i=0; i<count; i++) {
+        var t = (i+.5)/count, z = (t-.26-k*.23)/(.11+.034*k);
+        var h = Math.round(80*Math.exp(-z*z/2)*(.9+.2*K.r()));
+        bins.push(h);
+        total += h;
+      }
+      var p = [[K.X(0),K.Y(0)]];
+      bins.forEach(function (freq,j) {
+        var y = K.Y(freq/total);
+        p.push([K.L+j*step,y],[K.L+(j+1)*step,y]);
+      });
+      p.push([K.X(1),K.Y(0)]);
+      s += K.shape(p.map(ptsStr).join(' '),K.C(k),K.mini?1:1.8,K.C(k),.18);
     }
     return s;
   };
@@ -1771,18 +1871,66 @@ SOFTWARE.
     return s;
   };
   GEO.raincloud = function (K) {
-    var s = K.frame(), gh = K.ih / K.n, k, j;
-    for (k = 0; k < K.n; k++) {
-      var cy = K.T + gh * (k + .5), x0 = K.X(.06), x1 = K.X(.52), h = gh * .3;
-      var d = 'M ' + ptsStr([x0, cy]) + ' C ' + ptsStr([x0, cy - h * 1.6]) + ' ' + ptsStr([x1, cy - h * 1.6])
-        + ' ' + ptsStr([x1, cy]) + ' C ' + ptsStr([x1, cy + h * .5]) + ' ' + ptsStr([x0, cy + h * .5])
-        + ' ' + ptsStr([x0, cy]) + ' Z';
-      s += K.path(d, K.lite(k), K.C(k), 1.1, .9);
-      for (j = 0; j < 6; j++) s += K.dot(K.X(.56 + .38 * K.r()), cy + (K.r() - .5) * h * .8,
-        K.mini ? 1.2 : 1.8, K.C(k), .8);
-      s += K.rect(K.X(.56), cy - 1, K.iw * .2, 2, K.dark(k));
+    var s = K.frame(true), row = K.ih/K.n;
+    for (var k=0; k<K.n; k++) {
+      var y = K.T+(k+.5)*row, values = [], density = [], i;
+      var mean = .33 + .28*Math.sin(k*.86)*.6 + .21*(k%2);
+      for (i=0; i<24; i++) values.push(clamp(mean + .19*(K.r()+K.r()+K.r()-1.5)));
+      values.sort(function(a,b){ return a-b; });
+      for (i=0; i<=48; i++) {
+        var at = i/48;
+        density.push(values.reduce(function(sum,v){return sum+Math.exp(-.5*Math.pow((v-at)/.04,2));},0));
+      }
+      var max = Math.max.apply(null,density);
+      var outline = density.map(function(v,j){return [K.X(j/48),y-row*(.06+.34*v/max)];});
+      outline.push([K.X(1),y-row*.06],[K.X(0),y-row*.06]);
+      s += K.shape(outline.map(ptsStr).join(' '),K.dark(k),.8,K.C(k),.68);
+      s += K.line(K.X(values[0]),y+row*.08,K.X(values[23]),y+row*.08,K.dark(k),1);
+      s += K.rect(K.X(values[6]),y,K.iw*(values[17]-values[6]),row*.16,'white',{rx:0,stroke:K.dark(k)});
+      s += K.line(K.X(values[12]),y,K.X(values[12]),y+row*.16,K.dark(k),1.3);
+      values.forEach(function(v) {
+        s += tag('circle',{cx:K.X(v),cy:y+row*(.24+K.r()*.14),r:K.mini ? .65 : 1.6,fill:K.C(k),'fill-opacity':.82});
+      });
     }
     return s;
+  };
+  GEO.shapValues = function (K) {
+    var s = K.frame(true), row = K.ih / K.n, colors = K.valueColors;
+    function fill(v) {
+      var pos = v * (colors.length - 1), idx = Math.min(colors.length - 2, Math.floor(pos));
+      return fx(blend(colors[idx],colors[idx+1],pos-idx));
+    }
+    s += K.line(K.X(.5),K.T,K.X(.5),K.Y(0),'#677785',1.2,'3 2');
+    for (var i=0; i<K.n; i++) {
+      var y = K.T + row*(i+.5);
+      if (!K.mini) s += K.line(K.L,y,K.X(1),y,'#e2e8ed',1,'2 3');
+      for (var j=0; j<(K.mini ? 10 : 32); j++) {
+        var v = K.r(), d = (v-.5)*.76*(i%3 ? 1 : -1) + (K.r()-.5)*.15;
+        var x = K.X(.5+d*(1-.103*i));
+        var dy = row*(K.r()-.5)*(.72-Math.abs(d));
+        s += tag('circle',{cx:x,cy:y+dy,r:K.mini?1.5:2.85,fill:fill(v),'fill-opacity':.88});
+      }
+    }
+    if (!K.mini) {
+      for (i=0; i<48; i++) s += K.rect(K.X(.575+i*.006),9,K.iw*.006+.3,8,fill(i/47),{rx:0});
+      s += K.label(K.X(.205),17,'Feature value') + K.label(K.X(.575)-21,17,'Low') + K.label(K.X(.863)+22,17,'High');
+    }
+    return s;
+  };
+  GEO.shapSteps = function (K) {
+    var s = K.frame(), base = .3, value = base, row = K.ih/8;
+    var steps = [.21,.15,-.12,.1,.065,-.05,.03,-.015];
+    steps.forEach(function (change,i) {
+      var y = K.Y((i+.5)/8), half = row*.31, left = K.X(value);
+      value += change;
+      var right = K.X(value), tip = Math.sign(change)*Math.min(5,Math.abs(right-left)*.4);
+      s += K.shape([[left,y-half],[right-tip,y-half],[right,y],[right-tip,y+half],[left,y+half]]
+        .map(ptsStr).join(' '),'none',0,K.C(change>0?0:1));
+      s += K.line(right,y-half,right,y-row+half,'#778694',1,'2 2');
+    });
+    s += K.line(K.X(base),K.T,K.X(base),K.Y(0),'#778694',1,'4 3');
+    return s + K.label(K.X(base),K.T-9,'Base '+base.toFixed(2))
+      + K.label(K.X(value),K.T-9,'f(x) '+value.toFixed(2));
   };
   GEO.swarm = function (K) {
     var s = K.frame(), gh = K.ih / K.n, k, j;
@@ -1822,21 +1970,18 @@ SOFTWARE.
 
   /* C · 时间序列与动态过程分析 */
   GEO.ts = function (K) {
-    var s = K.frame(), n = K.mini ? Math.max(18, K.n) : Math.max(30, K.n), p = [], i, k;
+    var s = K.frame(), n = K.mini ? 18 : 55, p = [], i;
     for (i = 0; i <= n; i++) {
       var t = i / n;
       p.push([K.X(t), K.Y(clamp(.4 + .28 * Math.sin(t * 9) + .14 * Math.sin(t * 23) + .08 * (K.r() - .5)))]);
     }
-    for (k = 0; k < K.n; k++) {
-      var a = Math.floor(k * n / K.n), b = Math.floor((k + 1) * n / K.n);
-      s += K.poly(p.slice(a, Math.min(n + 1, b + 1)).map(ptsStr).join(' '), K.C(k), K.mini ? 1.5 : 2.2);
-    }
+    s += K.poly(p.map(ptsStr).join(' '), K.C(0), K.mini ? 1.5 : 2.2);
     return s;
   };
   GEO.smallMulti = function (K) {
-    var s = K.bg(), cols = 2, rows = Math.ceil(K.n / cols), cw = K.w / cols, ch = K.h / rows, k, i;
+    var s = K.bg(), cols = 2, rows = Math.ceil(K.n / cols), cw = (K.w - 12) / cols, ch = (K.h - K.T - 6) / rows, k, i;
     for (k = 0; k < K.n; k++) {
-      var ox = (k % cols) * cw, oy = Math.floor(k / cols) * ch, p = [];
+      var ox = 6 + (k % cols) * cw, oy = K.T + Math.floor(k / cols) * ch, p = [];
       s += K.rect(ox + 1, oy + 1, cw - 2, ch - 2, '#ffffff', { stroke: '#e9edf2', 'stroke-width': 1 });
       for (i = 0; i <= 12; i++) {
         var t = i / 12;
@@ -1867,10 +2012,10 @@ SOFTWARE.
     s += K.poly([ptsStr([K.X(0), K.Y(.15)]), ptsStr([K.X(.2), K.Y(.15)]),
       ptsStr([K.X(.2), K.Y(.85)]), ptsStr([K.X(1), K.Y(.85)])].join(' '), '#c9d1d9', 1.5);
     for (k = 0; k < K.n; k++) {
-      var damp = .05 + .09 * k / Math.max(1, K.n - 1), p = [];
-      for (i = 0; i <= 24; i++) {
-        var t = i / 24, u = Math.max(0, t - .2);
-        p.push([K.X(t), K.Y(clamp(.15 + .72 * u / .8 * (1 + damp * Math.sin(u * 18 + k) * Math.exp(-u * 3))))]);
+      var rate = 4 + 1.9 * k, p = [];
+      for (i = 0; i <= 60; i++) {
+        var t = i / 60, u = Math.max(0, t - .2);
+        p.push([K.X(t), K.Y(.15 + .7 * (1 - Math.exp(-rate * u)))]);
       }
       s += K.poly(p.map(ptsStr).join(' '), K.C(k), K.mini ? 1.2 : 1.8);
     }
@@ -1900,13 +2045,6 @@ SOFTWARE.
         s += K.rect(K.L + K.iw * a, y - gh * .28, K.iw * (b - a), gh * .56, K.C(k), { 'fill-opacity': .85 });
       }
     }
-    var d = '', prev = K.Y(.3);
-    for (j = 0; j <= 6; j++) {
-      var t = j / 6, v = K.Y(.3 + .4 * Math.floor(t * 3) / 3);
-      d += (j ? ' L ' : 'M ') + ptsStr([K.X(t), prev]) + ' L ' + ptsStr([K.X(t), v]);
-      prev = v;
-    }
-    s += K.path(d, 'none', K.C(0), K.mini ? 1.2 : 1.8);
     return s;
   };
   GEO.phase = function (K) {
@@ -1922,51 +2060,76 @@ SOFTWARE.
     return s;
   };
   GEO.spectrum = function (K) {
-    var s = K.frame(), nb = K.mini ? 12 : 22, bw = K.iw / nb, j, k;
+    var s = K.frame(), nb = K.mini ? 12 : 40, bw = K.iw / nb, j;
     for (j = 0; j < nb; j++) {
-      var t = j / (nb - 1); k = Math.floor(t * K.n) % K.n;
+      var t = (j+.5) / nb;
       var peak = Math.max(0, .85 - .85 * Math.abs(t - .22) * 4,
         .65 - .65 * Math.abs(t - .63) * 4, .2 * K.r());
       var hh = K.ih * .85 * peak;
-      s += K.rect(K.L + j * bw + bw * .2, K.T + K.ih - hh, Math.max(1, bw * .6), hh, K.C(k));
+      s += K.rect(K.L + j * bw + bw * .2, K.T + K.ih - hh, Math.max(1, bw * .6), hh, K.C(0));
     }
     return s;
   };
   GEO.acf = function (K) {
-    var s = K.frame(), n = Math.max(K.n, 8), gw = K.iw / n, j;
-    s += K.line(K.L, K.Y(.5), K.L + K.iw, K.Y(.5), '#c9d1d9', 1);
-    s += K.line(K.L, K.Y(.68), K.L + K.iw, K.Y(.68), '#e9edf2', 1);
-    s += K.line(K.L, K.Y(.32), K.L + K.iw, K.Y(.32), '#e9edf2', 1);
-    for (j = 0; j < n; j++) {
-      var v = j ? .5 + .42 * Math.exp(-j * .32) * Math.cos(j * .9) : .95, x = K.L + gw * (j + .5), y = K.Y(v);
-      s += K.line(x, K.Y(.5), x, y, K.C(j % K.n), K.mini ? 1.5 : 2.5);
-      s += K.dot(x, y, K.mini ? 1.5 : 2.5, K.C(j % K.n));
+    var s = K.frame(), n = 10, gw = K.iw / n;
+    // A damped oscillation with unit correlation at zero lag.
+    s += K.rect(K.L, K.Y(.60), K.iw, K.ih * .20, K.C(0), {'fill-opacity':.09});
+    s += K.line(K.L, K.Y(.5), K.L + K.iw, K.Y(.5), '#657482', 1);
+    for (var j = 0; j < n; j++) {
+      var rho = Math.exp(-j * .32) * Math.cos(j * .9);
+      var x = K.L + gw * (j + .5), y = K.Y((rho + 1) / 2);
+      s += K.line(x, K.Y(.5), x, y, K.C(0), K.mini ? 1.5 : 2.5);
+      s += K.dot(x, y, K.mini ? 1.5 : 2.5, K.C(0));
+      s += K.label(x, K.h - 6, String(j));
     }
     return s;
   };
   GEO.bode = function (K) {
-    var s = K.bg(), mid = K.h / 2, k, i;
-    s += K.line(K.L, mid, K.L + K.iw, mid, '#e9edf2', 1);
-    for (k = 0; k < K.n; k++) {
-      var p1 = [], p2 = [];
-      for (i = 0; i <= 20; i++) {
-        var t = i / 20;
-        p1.push([K.X(t), K.T + 8 + (mid - K.T - 16) * (1 - t * .72 - .03 * k)]);
-        p2.push([K.X(t), mid + 8 + (K.h - mid - 16) * (.12 + .72 * t + .015 * k)]);
+    // H(f) = 1 / (1 + j f/fc), fc from 10^-0.7 to 10^0.7 Hz.
+    var s = '', top = K.T, bottom = K.T + K.ih*.58, depth = K.ih*.42;
+    var gap = K.mini ? 0 : 14;
+    var fx = function (i) { return K.X(i) + gap*(1-i); };
+    [top,bottom].forEach(function (y,i) {
+      if (!K.mini) {
+        var values = i ? ['0','−45','−90'] : ['0','−25','−50'];
+        values.forEach(function (v,j) {
+          var yy = y+depth*j/2;
+          s += K.line(fx(0),yy,fx(1),yy,'#dce2e9',1) + K.label(fx(0)-19,yy+4,v);
+        });
+        s += K.line(fx(0),y,fx(0),y+depth,'#57606a',1.2);
+        s += '<text transform="translate(16 ' + (y+depth/2) + ') rotate(-90)" font-family="' + journalFont()
+          + '" font-size="' + journal.axis*2 + '" fill="#111" text-anchor="middle">' + (i ? 'Phase (°)' : 'Gain (dB)') + '</text>';
       }
-      s += K.poly(p1.map(ptsStr).join(' '), K.C(k), K.mini ? 1 : 1.5);
-      s += K.poly(p2.map(ptsStr).join(' '), K.C(k), K.mini ? 1 : 1.5);
+    });
+    ['0.01','0.1','1','10','100'].forEach(function (v,i) {
+      var x = fx(i/4);
+      if (!K.mini) s += K.line(x,top,x,top+depth,'#e2e7ed',.8) + K.line(x,bottom,x,bottom+depth,'#e2e7ed',.8);
+      s += K.label(x,K.h-6,v);
+    });
+    for (var k = 0; k < K.n; k++) {
+      var gain = [], phase = [], cutoff = -.7 + 1.4*k/(K.n-1);
+      for (var j = 0; j <= 60; j++) {
+        var t = j/60, ratio = Math.pow(10,4*t-2-cutoff);
+        var db = -10*Math.log10(1+ratio*ratio);
+        gain.push([fx(t), top - depth*db/50]);
+        phase.push([fx(t), bottom + depth*Math.atan(ratio)*2/Math.PI]);
+      }
+      s += K.poly(gain.map(ptsStr).join(' '), K.C(k), K.mini ? 1 : 1.65, demoLineDash(k));
+      s += K.poly(phase.map(ptsStr).join(' '), K.C(k), K.mini ? 1 : 1.65, demoLineDash(k));
     }
+    if (!K.mini) s += '<text x="' + fx(.5) + '" y="' + (K.h-7) + '" font-family="' + journalFont()
+      + '" font-size="' + journal.axis*2 + '" fill="#111" text-anchor="middle">Frequency (Hz)</text>';
     return s;
   };
   GEO.control = function (K) {
-    var s = K.frame(), n = Math.max(K.n, K.mini ? 10 : 20), j;
+    var s = K.frame(), n = K.mini ? 12 : 24, pts = [];
     [.2, .5, .8].forEach(function (v, i) {
-      s += K.line(K.L, K.Y(v), K.L + K.iw, K.Y(v), i === 1 ? '#c9d1d9' : '#e9edf2', i === 1 ? 1.4 : 1);
+      s += K.line(K.L, K.Y(v), K.L + K.iw, K.Y(v), i === 1 ? '#6b7784' : K.C(1), 1.2, i === 1 ? '' : '5 4');
+      if (!K.mini) s += referenceLabel(K.X(.99), K.Y(v) - 5, ['LCL','CL','UCL'][i], journal.text, 'end');
     });
-    for (j = 0; j < n; j++)
-      s += K.dot(K.L + K.iw * (j + .5) / n, K.Y(clamp(.5 + (K.r() - .5) * .5)),
-        K.mini ? 1.8 : 2.8, K.C(j % K.n));
+    for (var j = 0; j < n; j++) pts.push([K.X(.9 * j / (n - 1)), K.Y(.5 + (K.r() - .5) * .5)]);
+    s += K.poly(pts.map(ptsStr).join(' '), K.C(0), K.mini ? 1 : 1.7);
+    pts.forEach(function (point) { s += K.dot(point[0], point[1], K.mini ? 1.6 : 2.6, K.C(0)); });
     return s;
   };
 
@@ -2002,107 +2165,214 @@ SOFTWARE.
     return s;
   };
   GEO.cd = function (K) {
-    var s = K.frame(), gh = K.ih / K.n, k;
-    for (k = 0; k < K.n; k++) {
-      var x = K.X(.16 + .68 * ((k + .5) / K.n)), y = K.T + gh * (k + .5);
-      s += K.line(K.X(.16), y, x, y, K.lite(k), 1);
-      s += K.dot(x, y, K.mini ? 2 : 3.2, K.C(k));
-      s += K.label(x, y - 5, 'M' + (k + 1));
-    }
-    s += K.line(K.X(.16), K.T + gh * .5, K.X(.16), K.T + K.ih - gh * .5, '#c9d1d9', 1.2);
+    // Example average ranks for eight methods, with an illustrative critical difference.
+    var s = '', rank = [1.6,2.1,3.1,4.2,4.6,6,6.9,7.5], cd = 1.5, ink = '#34475a';
+    var x = function (r) { return K.X(.045 + (r-1)*.91/7); };
+    var ruler = K.Y(.78), cap = K.Y(.97);
+    s += K.line(x(1),ruler,x(8),ruler,ink,1.3);
+    s += K.line(x(1),cap,x(1+cd),cap,ink,1.7);
+    [1,1+cd].forEach(function (r) { s += K.line(x(r),cap-4,x(r),cap+4,ink,1.4); });
+    s += K.label(x(1+cd/2),cap-7,'CD = 1.5') + K.label(x(6.2),cap+2,'Mean rank');
+    rank.forEach(function (r,i) {
+      s += K.line(x(i+1),ruler-4,x(i+1),ruler+4,ink,1.2) + K.label(x(i+1),ruler-7,i+1);
+      var left = i < 4, y = K.Y(.58-(left ? i : 7-i)*.17);
+      var end = left ? x(1)-3 : x(8)+3;
+      s += K.poly([[x(r),ruler],[x(r),y],[end,y]].map(ptsStr).join(' '),K.C(i),1.55);
+      s += K.dot(x(r),ruler,K.mini ? 1.7 : 3.2,K.C(i));
+      s += K.label(end + (left ? -14 : 14),y+4,'M'+(i+1));
+    });
+    // Thick lines mark maximal groups whose rank range does not exceed the example CD.
+    var row = 0;
+    rank.forEach(function (r,i) {
+      var j = i;
+      while (j+1 < rank.length && rank[j+1]-r <= cd+1e-8) j++;
+      if (i === j || (i && rank[j]-rank[i-1] <= cd+1e-8)) return;
+      var y = K.Y(.716 - (row++%3)*.045);
+      s += K.rect(x(r)-2,y-1.5,x(rank[j])-x(r)+4,3,ink);
+    });
     return s;
   };
   GEO.pareto = function (K) {
-    var s = K.frame(), pf = [], k, j;
-    for (k = 0; k < K.n; k++) {
-      var cx = .18 + .64 * (k % 4) / 3, cy = .2 + .6 * (Math.floor(k / 4) % 2);
-      for (j = 0; j < (K.mini ? 4 : 8); j++)
-        s += K.dot(K.X(clamp(cx + (K.r() - .5) * .2)), K.Y(clamp(cy + (K.r() - .5) * .24)),
-          K.mini ? 2 : 3.2, K.C(k), .8);
+    var s = K.frame(), points = [];
+    for (var k = 0; k < K.n; k++) {
+      for (var j = 0; j < (K.mini ? 5 : 10); j++) {
+        var x = .06 + .88 * K.r(), y = .04 + .74 * Math.pow(1 - Math.sqrt(x), 2) + .5 * K.r();
+        points.push({x:x, y:y, group:k});
+      }
     }
-    for (k = 0; k <= 8; k++) { var t = k / 8; pf.push([K.X(.1 + .8 * t), K.Y(.88 - .68 * Math.sqrt(t))]); }
-    s += K.poly(pf.map(ptsStr).join(' '), K.dark(0), K.mini ? 1.4 : 2);
+    // Both objectives are minimized. Connect only observed, non-dominated samples.
+    var best = Infinity, front = [];
+    points.sort(function (a,b) { return a.x - b.x; }).forEach(function (p) {
+      p.keep = p.y < best;
+      if (p.keep) { best = p.y; front.push([K.X(p.x), K.Y(p.y)]); }
+    });
+    s += K.poly(front.map(ptsStr).join(' '), '#263b4a', K.mini ? 1.3 : 1.8);
+    points.forEach(function (p) {
+      s += K.dot(K.X(p.x), K.Y(p.y), K.mini ? 2 : (p.keep ? 4 : 3.2), K.C(p.group), p.keep ? 1 : .56);
+    });
     return s;
   };
 
   /* E · 关系、结构与方法框架 */
+  // Diagram coordinates use a top-left origin, independent of the numeric chart axes.
   GEO.network = function (K) {
-    var s = K.bg(), pts = [], k, j;
-    var tree = K.v !== 'undirected';
-    for (k = 0; k < K.n; k++) {
-      var x, y;
-      if (K.v === 'flow' || K.v === 'pid' || K.v === 'arch') {
-        x = .12 + .76 * (k % 3) / 2;
-        y = .18 + .64 * Math.floor(k / 3) / Math.max(1, Math.ceil(K.n / 3) - 1);
-      } else if (K.v === 'tree' || K.v === 'dag') {
-        var lvl = Math.floor(Math.log(k + 1) / Math.LN2);
-        x = .12 + .76 * lvl / 3;
-        y = .15 + .7 * ((k + 1 - Math.pow(2, lvl)) / Math.pow(2, lvl));
-      } else {
-        var a = 2 * Math.PI * k / K.n;
-        x = .5 + .36 * Math.cos(a); y = .5 + .36 * Math.sin(a);
-      }
-      pts.push([K.X(clamp(x)), K.Y(clamp(y))]);
+    var s = '', ink = '#445b70', small = K.mini;
+    var X = function (x) { return (K.w - K.iw) / 2 + x * K.iw; };
+    var Y = function (y) { return K.h / 2 + (y - .5) * K.ih; };
+    function link(a, b) {
+      return arrow(K, [X(a[0]), Y(a[1])], [X(b[0]), Y(b[1])], ink);
     }
-    for (k = 0; k < K.n; k++) for (j = tree ? k + 1 : 0; j < K.n; j++) {
-      var link = tree ? (j === k + 1 || j === Math.min(K.n - 1, 2 * k + 1) || j === Math.min(K.n - 1, 2 * k + 2))
-        : (j > k && (j - k) % 3 === 0);
-      if (!link) continue;
-      s += tree ? arrow(K, pts[k], pts[j], K.lite(k))
-        : K.line(pts[k][0], pts[k][1], pts[j][0], pts[j][1], K.lite(k), 1);
+    function segment(a, b) {
+      return K.line(X(a[0]), Y(a[1]), X(b[0]), Y(b[1]), ink, 1.35);
     }
-    for (k = 0; k < K.n; k++) {
-      var r = K.mini ? 3 : 5;
-      s += (K.v === 'flow' || K.v === 'pid' || K.v === 'arch')
-        ? K.rect(pts[k][0] - r * 1.6, pts[k][1] - r, r * 3.2, r * 2, K.lite(k),
-          { stroke: K.C(k), 'stroke-width': 1.2 })
-        : K.dot(pts[k][0], pts[k][1], r, K.C(k));
+    function box(x, y, w, h, label, i, rounded) {
+      return K.rect(X(x-w/2), Y(y-h/2), w*K.iw, h*K.ih, shade(K.C(i), .83),
+        { rx: rounded ? h*K.ih/2 : 2, stroke: K.dark(i), 'stroke-width':1.6 })
+        + K.label(X(x), Y(y) + 4, label);
     }
+    if (K.v === 'flow') {
+      s += box(.4,.08,.32,.14,'Start',0,true) + box(.4,.34,.32,.14,'Fit',1);
+      s += link([.4,.15],[.4,.27]) + link([.4,.41],[.4,.49]);
+      s += K.shape([[.4,.49],[.61,.64],[.4,.79],[.19,.64]].map(function (p) {
+        return ptsStr([X(p[0]),Y(p[1])]);
+      }).join(' '), K.dark(2), 1.6, shade(K.C(2),.83));
+      s += K.label(X(.4),Y(.64)+4,'Pass?') + link([.4,.79],[.4,.86]);
+      s += K.label(X(.30),Y(.845),'Yes') + box(.4,.93,.32,.14,'Save',3,true);
+      s += segment([.61,.64],[.88,.64]) + segment([.88,.64],[.88,.34]) + link([.88,.34],[.56,.34]);
+      return s + K.label(X(.755),Y(.64)-6,'No');
+    }
+    if (K.v === 'arch') {
+      s += box(.5,.105,.43,.17,'Client',0) + link([.5,.19],[.5,.32]);
+      s += box(.5,.41,.43,.18,'API',1) + segment([.5,.50],[.5,.63]);
+      s += segment([.14,.63],[.86,.63]);
+      ['Index','Model','Store'].forEach(function (name,i) {
+        var x = .14 + .36*i;
+        s += link([x,.63],[x,.78]) + box(x,.87,.29,.18,name,i+2);
+      });
+      return s;
+    }
+    if (K.v === 'pid') {
+      // Vessel, pump, heat exchanger and a return stream. Simplified process sketch.
+      var r = Math.min(K.iw*.088, K.ih*.105), yy = Y(.44);
+      s += box(.12,.44,.2,.5,'',0,true);
+      s += K.line(X(.026),Y(.47),X(.214),Y(.47),K.C(0),1.8);
+      s += link([-.065,.44],[.02,.44]) + K.label(X(.018),Y(.13),'Feed');
+      s += K.label(X(.12),Y(.69)+18,'V-1');
+      [.46,.765].forEach(function (x,i) {
+        var xx = X(x);
+        s += arrow(K, [i ? X(.46)+r : X(.22),yy], [xx-r,yy],ink);
+        s += tag('circle',{cx:xx,cy:yy,r:r,fill:shade(K.C(i+1),.84),stroke:K.dark(i+1),'stroke-width':1.55});
+        if (!i) {
+          s += K.shape([[xx-r*.45,yy-r*.61],[xx+r*.62,yy],[xx-r*.45,yy+r*.61]].map(ptsStr).join(' '),
+              K.dark(1),1,K.dark(1));
+        } else {
+          s += K.poly([[xx-r*.67,yy-r*.67],[xx+r*.47,yy-r*.40],
+            [xx-r*.47,yy+r*.40],[xx+r*.67,yy+r*.67]].map(ptsStr).join(' '),K.dark(2),1.6);
+        }
+        s += K.label(xx,yy+r+18,i ? 'E-1' : 'P-1');
+      });
+      s += arrow(K,[X(.765)+r,yy],[X(1.045),yy],ink) + K.label(X(.99), yy+18,'Out');
+      s += segment([.93,.44],[.93,.05]) + segment([.93,.05],[.12,.05]) + link([.12,.05],[.12,.19]);
+      return s + K.label(X(.54),Y(.05)-8,'Recycle');
+    }
+    // A tree has exactly one incoming edge per non-root node. A DAG permits merges.
+    var isTree = K.v === 'tree', directed = isTree || K.v === 'dag';
+    var nodes, edges, radius = small ? 3.4 : Math.min(15, .059*K.iw, .07*K.ih);
+    if (isTree) {
+      nodes = [[.5,.1],[.24,.48],[.76,.48],[.10,.86],[.38,.86],[.62,.86],[.9,.86]];
+      edges = [[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]];
+    } else if (directed) {
+      nodes = [[.035,.50],[.33,.19],[.33,.81],[.655,.19],[.655,.81],[.965,.50]];
+      edges = [[0,1],[0,2],[1,3],[2,4],[1,4],[3,5],[4,5]];
+    } else {
+      nodes = [[.08,.4],[.23,.13],[.39,.5],[.24,.88],[.61,.5],[.77,.13],[.92,.62],[.71,.89]];
+      edges = [[0,1],[0,2],[1,2],[0,3],[2,3],[2,4],[4,5],[4,6],[5,6],[6,7],[4,7]];
+    }
+    edges.forEach(function (edge) {
+      var u = nodes[edge[0]], v = nodes[edge[1]];
+      var angle = Math.atan2(Y(v[1])-Y(u[1]),X(v[0])-X(u[0]));
+      var dx = (radius+1)*Math.cos(angle), dy = (radius+1)*Math.sin(angle);
+      var a = [X(u[0])+dx,Y(u[1])+dy], b = [X(v[0])-dx,Y(v[1])-dy];
+      s += directed ? arrow(K,a,b,ink) : K.line(a[0],a[1],b[0],b[1],ink,1.45);
+    });
+    nodes.forEach(function (p,i) {
+      s += tag('circle',{cx:X(p[0]),cy:Y(p[1]),r:radius,fill:small ? K.C(i) : shade(K.C(i),.8),
+        stroke:K.dark(i),'stroke-width':1.65});
+      s += K.label(X(p[0]),Y(p[1])+4,String.fromCharCode(65+i));
+    });
     return s;
   };
   GEO.sankey = function (K) {
-    var s = K.bg(), k, j;
-    for (k = 0; k < K.n; k++) {
-      var y0 = K.T + K.ih * (k / K.n), y1 = K.T + K.ih * ((k + .7) / K.n);
-      for (j = 0; j < 2; j++) {
-        var x0 = K.X(.08 + j * .42), x1 = K.X(.08 + (j + 1) * .42);
-        var ty = K.T + K.ih * (((k * 2 + j) % K.n) / K.n);
-        var d = 'M ' + ptsStr([x0, y0]) + ' C ' + ptsStr([(x0 + x1) / 2, y0]) + ' '
-          + ptsStr([(x0 + x1) / 2, ty]) + ' ' + ptsStr([x1, ty])
-          + ' L ' + ptsStr([x1, ty + y1 - y0]) + ' C '
-          + ptsStr([(x0 + x1) / 2, ty + y1 - y0]) + ' ' + ptsStr([(x0 + x1) / 2, y1])
-          + ' ' + ptsStr([x0, y1]) + ' Z';
-        s += K.path(d, K.C(k), 'none', 0, .55);
-      }
-      s += K.rect(K.X(.05), y0, K.mini ? 3 : 5, y1 - y0, K.C(k));
+    // Counts out of each source and into each target follow the same ribbon widths.
+    var s = '', flow = [[29,9,4],[7,19,8],[0,6,18]], gap = K.ih*.09;
+    var units = (K.ih-2*gap)/100, bar = K.mini ? 3 : 7;
+    function totals(arr) { return arr.reduce(function(a,b){return a+b;},0); }
+    var outgoing = flow.map(totals), incoming = flow.map(function(_,j){
+      return totals(flow.map(function(row){return row[j];}));
+    });
+    var lx = K.X(.14), rx = K.X(.86), mid = (lx+rx)/2;
+    function blocks(values,x,start) {
+      var pos = K.T;
+      return values.map(function (val,i) {
+        var y = pos;
+        pos += val*units+gap;
+        s += K.rect(x,y,bar,val*units,K.C(i+(start?0:3)),{rx:0});
+        s += K.label(x+(start?-24:bar+24),y+val*units/2+4,String.fromCharCode(65+i+(start?0:3))+' '+val);
+        return y;
+      });
     }
+    var from = blocks(outgoing,lx-bar,true), to = blocks(incoming,rx,false);
+    flow.forEach(function(row,i) {
+      row.forEach(function(count,j) {
+        if (!count) return;
+        var a = from[i], b = to[j], h = units*count;
+        var d = 'M '+lx+' '+a+' C '+[mid,a,mid,b,rx,b].join(' ')
+          +' L '+rx+' '+(b+h)+' C '+[mid,b+h,mid,a+h,lx,a+h].join(' ')+' Z';
+        s += K.path(d,K.C(i),'none',0,.54);
+        from[i] += h;
+        to[j] += h;
+      });
+    });
     return s;
   };
   GEO.nn = function (K) {
-    var s = K.bg(), layers = Math.max(2, Math.min(4, K.n)), per = Math.max(2, Math.ceil(K.n / layers));
-    var nodes = [], l, j, k;
-    for (l = 0; l < layers; l++) {
-      var col = [];
-      for (j = 0; j < per; j++) col.push([K.X(.08 + .84 * l / (layers - 1)), K.Y(.2 + .6 * j / Math.max(1, per - 1))]);
-      nodes.push(col);
-    }
-    for (l = 0; l < layers - 1; l++) for (j = 0; j < per; j++) for (k = 0; k < per; k++)
-      s += K.line(nodes[l][j][0], nodes[l][j][1], nodes[l + 1][k][0], nodes[l + 1][k][1],
-        K.lite((l * per + j) % K.n), .7);
-    for (l = 0; l < layers; l++) for (j = 0; j < per; j++)
-      s += K.dot(nodes[l][j][0], nodes[l][j][1], K.mini ? 2.5 : 4, K.C((l * per + j) % K.n));
+    var s = '', nodes = [], names = ['Input','Dense 1','Dense 2','Output'];
+    [3,5,4,2].forEach(function(n,i) {
+      var x = K.X(.02+.32*i), layer = [];
+      for (var j=0; j<n; j++) {
+        var y = K.Y(.52 + ((n-1)/2-j)*.195);
+        layer.push([x,y]);
+        if (i) nodes[i-1].forEach(function(prev){
+          s += K.line(prev[0],prev[1],x,y,shade(K.C(i-1),.35),1);
+        });
+      }
+      s += K.label(x,K.h-6,names[i]);
+      nodes.push(layer);
+    });
+    nodes.forEach(function (layer,i) {
+      layer.forEach(function(p){s += K.dot(p[0],p[1],K.mini?3:8,K.C(i));});
+    });
     return s;
   };
   GEO.dendro = function (K) {
-    var s = K.bg(), gh = K.ih / K.n, k;
-    for (k = 0; k < K.n; k++) {
-      var y = K.T + gh * (k + .5), x = K.X(.12 + .55 * (k % 3) / 2);
-      s += K.line(K.X(.08), y, x, y, K.C(k), K.mini ? 1.2 : 2);
-      s += K.dot(x, y, K.mini ? 2 : 3, K.C(k));
-      s += K.line(x, y, x, K.T + gh * (Math.floor(k / 3) + .5), K.lite(k), 1);
+    var s = '', nodes = [];
+    for (var i=0; i<K.n; i++) {
+      var y = K.T+(i+.5)*K.ih/K.n;
+      nodes.push([K.X(0),y]);
+      s += K.label(K.X(0)-17,y+4,'M'+(i+1));
     }
-    s += K.line(K.X(.08), K.T + gh * .5, K.X(.08), K.T + K.ih - gh * .5, '#c9d1d9', 1.2);
-    return s;
+    [[0,1,.15],[2,3,.3],[4,5,.25],[6,7,.43],[8,9,.58],[10,11,.72],[12,13,.95]].forEach(function(join){
+      var left = nodes[join[0]], right = nodes[join[1]], x = K.X(join[2]);
+      [left,right].forEach(function(node,i) {
+        s += K.line(node[0],node[1],x,node[1],join[i]<8 ? K.C(join[i]) : '#526783',1.8);
+      });
+      s += K.line(x,left[1],x,right[1],'#526783',1.45);
+      nodes.push([x,(left[1]+right[1])/2]);
+    });
+    s += K.line(K.X(.65),K.T,K.X(.65),K.Y(0),'#8b573c',1.25,'4 3');
+    s += K.label(K.X(.65),K.T-5,'Cut = 0.65');
+    return s + K.line(K.L,K.Y(0),K.X(1),K.Y(0),'#526783',1) + K.ticks('x',[[0,'0'],[.5,'0.5'],[1,'1']])
+      + (K.mini ? '' : referenceLabel(K.X(.5),K.h-7,'Distance',journal.axis,'middle'));
   };
   GEO.chord = function (K) {
     var s = K.bg(), cx = K.w / 2, cy = K.h / 2, r = Math.min(K.w, K.h) * .38, k;
@@ -2119,26 +2389,27 @@ SOFTWARE.
     return s;
   };
   GEO.upset = function (K) {
-    var s = K.bg(), rows = 3, cols = Math.max(4, K.n), cw = K.iw / cols, ch = K.h * .42 / rows, k, j;
-    for (k = 0; k < cols; k++) for (j = 0; j < rows; j++) {
-      var on = (k + j) % 3 !== 0;
-      s += K.dot(K.L + cw * (k + .5), K.T + ch * (j + .5), K.mini ? 2 : 3,
-        on ? K.C(k % K.n) : '#e9edf2');
-      if (on && j < rows - 1) s += K.line(K.L + cw * (k + .5), K.T + ch * (j + .5),
-        K.L + cw * (k + .5), K.T + ch * (j + 1.5), K.lite(k % K.n), 1);
+    var s = '', width = K.iw/8, counts = [27,21,17,14,9,6,4,2];
+    var sets = [[0],[1],[2],[0,1],[0,2],[1,2],[0,1,2],[3]];
+    var y = function(j){return K.Y(.36-.108*j);};
+    for (var j=0; j<4; j++) {
+      var count = counts.reduce(function(sum,c,i){return sum+(sets[i].indexOf(j)>=0?c:0);},0);
+      s += K.label(K.L-20,y(j)+4,String.fromCharCode(65+j)+' '+count);
     }
-    for (k = 0; k < cols; k++) {
-      var hh = K.h * .3 * (.25 + .75 * K.r());
-      s += K.rect(K.L + cw * k + cw * .2, K.h * .82 - hh, cw * .6, hh, K.C(k % K.n));
-    }
+    sets.forEach(function(set,i) {
+      var x = K.X((i+.5)/8), size = K.ih*.49*counts[i]/counts[0];
+      s += K.rect(x-width*.29,K.Y(.46)-size,width*.58,size,K.C(i),{rx:0});
+      s += K.label(x,K.Y(.46)-size-6,counts[i]);
+      s += K.line(x,y(set[0]),x,y(set[set.length-1]),K.dark(i),1.8);
+      for (var j=0; j<4; j++) s += K.dot(x,y(j),K.mini ? 1.7 : 4,set.indexOf(j)>=0?K.dark(i):'#dce3e9');
+    });
     return s;
   };
   GEO.venn = function (K) {
-    var s = K.bg(), cx = K.w / 2, cy = K.h / 2, r = Math.min(K.w, K.h) * .24, k;
-    var offs = [[-.55, -.3], [.55, -.3], [0, .55]];
-    for (k = 0; k < 3; k++) s += K.dot(cx + offs[k][0] * r, cy + offs[k][1] * r, r, K.C(k % K.n), .5);
-    for (k = 3; k < K.n; k++)
-      s += K.dot(K.X(.06 + .88 * (k - 3) / Math.max(1, K.n - 4)), K.h - 8, K.mini ? 2 : 3, K.C(k));
+    var s = K.bg(), cx = K.w / 2, cy = K.T + K.ih / 2, r = Math.min(K.iw, K.ih) * .32;
+    [[-.55, -.35], [.55, -.35], [0, .55]].forEach(function (p,k) {
+      s += K.dot(cx + p[0] * r, cy + p[1] * r, r, K.C(k), .54);
+    });
     return s;
   };
 
@@ -2147,7 +2418,7 @@ SOFTWARE.
     var s = K.bg(), nx = K.mini ? 6 : 11, ny = K.mini ? 5 : 8, wire = K.v === 'wire', i, j;
     function proj(u, v) {
       var z = .35 + .45 * Math.sin(u * 4) * Math.cos(v * 3) + .12 * u;
-      return [K.X(.08 + .84 * (u + v * .28)), K.Y(.15 + .6 * (v * .5 + z * .5))];
+      return [K.X(.03 + .94 * (u + v * .28) / 1.28), K.Y(.15 + .6 * (v * .5 + z * .5))];
     }
     for (j = 0; j < ny; j++) for (i = 0; i < nx; i++) {
       var u = i / (nx - 1), v = j / (ny - 1);
@@ -2497,37 +2768,37 @@ SOFTWARE.
     ['C07','相平面图','Phase Portrait','C','系统状态演化','ax.plot()','phase','',2,'标注平衡点、演化方向与初始条件'],
     ['C08','频谱图','Spectrum Plot','C','周期性、振荡分析','scipy.signal','spectrum','',2,'注明窗函数、采样率与幅值单位'],
     ['C09','时频谱图','Spectrogram','C','非平稳信号分析','scipy.signal.ShortTimeFFT','heat','spectro',2,'注明窗长、重叠率与频率分辨率'],
-    ['C10','自相关图','ACF Plot','C','时间依赖性','statsmodels','acf','',2,'画出置信区间并注明最大滞后阶数'],
-    ['C11','Bode 图','Bode Plot','C','频域响应分析','python-control','bode','',2,'幅频与相频共用对数频率轴，标出穿越频率'],
+    ['C10','自相关图','ACF Plot','C','时间依赖性','statsmodels','acf','',2,'阴影表示 ±0.2 的示例范围。正式作图应根据样本估计置信区间，并注明最大滞后阶数。'],
+    ['C11','Bode 图','Bode Plot','C','频域响应分析','python-control','bode','',2,'八个一阶低通模型共用对数频率轴，截止频率从 0.20 Hz 到 5.01 Hz'],
     ['C12','控制图','Control Chart','C','过程异常监测','matplotlib','control','',2,'标出 UCL / LCL / CL 与所用判异准则'],
 
     ['D01','ROC 曲线','ROC Curve','D','分类能力评价','sklearn.metrics.RocCurveDisplay','roc','roc',2,'标注 AUC 与随机基线；多模型置同一坐标系'],
     ['D02','PR 曲线','Precision-Recall Curve','D','不平衡分类评价','PrecisionRecallDisplay','roc','pr',2,'随机基线为阳性率而非 0；注明 AP'],
-    ['D03','混淆矩阵','Confusion Matrix','D','分类错误分析','ConfusionMatrixDisplay','heat','cm',1,'归一化需注明按行 / 按列；格子内标数值'],
-    ['D04','PCA 投影图','PCA Projection','D','线性降维','sklearn.decomposition.PCA','scatter','pca',2,'坐标轴标注解释方差比；必要时画置信椭圆'],
-    ['D05','t-SNE 图','t-SNE Plot','D','高维特征分布','sklearn.manifold.TSNE','scatter','tsne',1,'注明 perplexity 与随机种子；坐标轴无物理意义'],
-    ['D06','UMAP 图','UMAP Plot','D','高维表征可视化','umap-learn','scatter','umap',2,'注明 n_neighbors / min_dist；勿过度解读簇间距（与 D05 合并计作 P1 的 t-SNE / UMAP 一项）'],
+    ['D03','混淆矩阵','Confusion Matrix','D','分类错误分析','ConfusionMatrixDisplay','heat','cm',1,'按真实类别逐行归一化。格内数字为百分比，取整后行和可能偏离 100%，色条为原比例'],
+    ['D04','PCA 投影图','PCA Projection','D','线性降维','sklearn.decomposition.PCA','scatter','pca',2,'共享模拟点云，仅展示配色。实际 PCA 图应标出解释方差比'],
+    ['D05','t-SNE 图','t-SNE Plot','D','高维特征分布','sklearn.manifold.TSNE','scatter','tsne',1,'共享模拟点云，仅展示配色。实际 t-SNE 图应注明 perplexity 与随机种子'],
+    ['D06','UMAP 图','UMAP Plot','D','高维表征可视化','umap-learn','scatter','umap',2,'共享模拟点云，仅展示配色。实际 UMAP 图应注明 n_neighbors 和 min_dist'],
     ['D07','训练收敛曲线','Learning Curve','D','训练稳定性与收敛性','ax.plot()','line','loss',2,'训练与验证同图需区分虚实线；标注早停点'],
     ['D08','消融实验图','Ablation Study','D','模型组件贡献比较','ax.bar()','hbar','ablation',1,'与完整模型作差；注明指标方向（越大/越小越好）'],
-    ['D09','SHAP 蜂群图','SHAP Beeswarm','D','特征贡献及其分布','shap.plots.beeswarm()','swarm','shap',1,'特征值高低应使用连续色阶，不要用分类色板'],
-    ['D10','SHAP 瀑布图','SHAP Waterfall','D','单样本决策解释','shap.plots.waterfall()','waterfall','shap',2,'标出基准值与最终输出；注明样本编号'],
-    ['D11','注意力热力图','Attention Map','D','注意力权重可视化','sns.heatmap()','heat','attn',2,'行列标签需可读；注明 head / layer 与掩码规则'],
+    ['D09','SHAP 蜂群图','SHAP Beeswarm','D','特征贡献及其分布','shap.plots.beeswarm()','shapValues','shap',1,'特征值高低应使用连续色阶，不要用分类色板'],
+    ['D10','SHAP 瀑布图','SHAP Waterfall','D','单样本决策解释','shap.plots.waterfall()','shapSteps','shap',2,'标出基准值与最终输出；注明样本编号'],
+    ['D11','注意力热力图','Attention Map','D','注意力权重可视化','sns.heatmap()','heat','attn',2,'单个注意力头的示意。上三角作因果遮挡，每行权重之和为 1'],
     ['D12','校准曲线','Calibration Curve','D','预测概率可靠性','CalibrationDisplay','roc','cal',2,'注明分箱数与 Brier score；画完美校准对角线'],
-    ['D13','临界差异图','Critical Difference Diagram','D','多算法统计比较','CD Diagram','cd','',2,'注明检验方法、显著性水平与平均秩'],
+    ['D13','临界差异图','Critical Difference Diagram','D','多算法统计比较','CD Diagram','cd','',2,'横线连接平均秩之差不超过 1.5 的组。这里用示例阈值，正式报告需注明检验方法和显著性水平'],
     ['D14','Pareto 前沿图','Pareto Frontier','D','多目标优化、性能权衡','ax.scatter()','pareto','',1,'坐标轴注明优化方向；标出非支配解'],
 
-    ['E01','网络关系图','Network Graph','E','知识图谱、变量关联','NetworkX / Graphviz','network','undirected',2,'节点大小与颜色需有图例；避免边交叉遮挡'],
+    ['E01','网络关系图','Network Graph','E','知识图谱、变量关联','NetworkX / Graphviz','network','undirected',2,'节点等大，以字母和颜色区分。连线表示无向关系'],
     ['E02','有向无环图','DAG','E','因果关系、依赖关系','Graphviz','network','dag',1,'箭头方向一致；层次布局避免交叉'],
     ['E03','树状结构图','Tree Diagram','E','本体结构、故障树','Graphviz','network','tree',2,'层级间距一致；叶节点标签对齐'],
-    ['E04','桑基图','Sankey Diagram','E','状态转移、物料能量流','Plotly','sankey','',1,'流宽与量成正比并注明单位；守恒关系需核对'],
+    ['E04','桑基图','Sankey Diagram','E','状态转移、物料能量流','Plotly','sankey','',1,'示例共 100 份，按带宽分配到 D、E、F，左右两列总量相等'],
     ['E05','算法流程图','Flowchart','E','方法执行流程','TikZ / Graphviz','network','flow',2,'判定节点用菱形；起点、终点与循环分支明确'],
     ['E06','神经网络结构图','Network Architecture','E','模型架构','TikZ / SVG','nn','',2,'标注张量维度；全连接可简化为层间连线'],
     ['E07','系统架构图','System Architecture','E','软件、智能体系统','Draw.io','network','arch',2,'模块边界与数据流方向需标注；配色区分层次'],
-    ['E08','层次聚类树','Dendrogram','E','样本分类及相似性','scipy.cluster.hierarchy','dendro','',2,'注明距离度量与连接方法；标出切割阈值'],
+    ['E08','层次聚类树','Dendrogram','E','样本分类及相似性','scipy.cluster.hierarchy','dendro','',2,'按示意距离聚类，虚线在 0.65 处将样本切成三组。正式报告需注明距离定义和连接方法'],
     ['E09','弦图','Chord Diagram','E','多实体之间的关联','HoloViews','chord','',2,'连线设透明度避免遮挡；注明流量方向'],
-    ['E10','UpSet 图','UpSet Plot','E','多集合交集关系','UpSetPlot','upset','',2,'按交集大小排序；集合规模用独立条形标注'],
+    ['E10','UpSet 图','UpSet Plot','E','多集合交集关系','UpSetPlot','upset','',2,'柱高给出各互斥组合的数量。左侧集合总数由对应各柱相加得到'],
     ['E11','维恩图','Venn Diagram','E','少量集合的交集','matplotlib-venn','venn','',2,'仅适用 ≤3 个集合；面积尽量与集合大小成比例'],
-    ['E12','工艺流程图','Process Flow Diagram','E','工业过程与装置机理','Draw.io / Visio / CAD','network','pid',2,'遵循 ISA 符号标准；标出设备位号与物流方向'],
+    ['E12','工艺流程图','Process Flow Diagram','E','工业过程与装置机理','Draw.io / Visio / CAD','network','pid',2,'简化流程示意。V-1 为容器，P-1 为泵，E-1 为换热器。沿箭头追踪出口与回流'],
 
     ['F01','三维散点图','3D Scatter Plot','F','三维特征分布','mplot3d.scatter()','scatter','3d',2,'注明视角与坐标轴；必要时补二维投影'],
     ['F02','三维曲面图','3D Surface','F','响应面、目标函数','ax.plot_surface()','surface','solid',2,'注明视角、色阶与 z 轴单位；避免遮挡关键区域'],
@@ -2565,17 +2836,23 @@ SOFTWARE.
   /* ── 论文级要素：按图的科研用途生成标准轴标签 ────────────────────
      同一几何族可能被多种任务复用，轴标签按编号覆盖，回退到用途关键词。 */
   var AXIS_BY_ID = {
-    A04: ['Epoch / Step', 'Loss'], C01: ['Time', 'Value'], C02: ['Time', 'Value'],
+    A02: ['Group', 'Score'], A03: ['Group', 'Share'], A07: ['Score', 'Method'],
+    B01: ['Value', 'Relative frequency'], B02: ['Method', 'Value'], B03: ['Method', 'Value'],
+    B08: ['Value', 'Group'], B10: ['Value', 'Cumulative probability'], C06: ['Normalized time', 'Event'],
+    C12: ['Normalized time', 'Value'], D14: ['Cost (min.)', 'Error (min.)'],
+    A08: ['Method','Score'], A09: ['Step','Score'], B05: ['Value','Relative density'], B07: ['Value','Group'],
+    A04: ['Normalized step', 'Value'], C01: ['Time', 'Value'], C02: ['Time', 'Value'],
     C03: ['Time', 'Normalized response'], C04: ['Time', 'Normalized response'], C05: ['Phase / Index', 'Trajectory'],
     C07: ['State x₁', 'State x₂'], C08: ['Frequency (Hz)', 'Amplitude'], C10: ['Lag', 'ACF'],
     C11: ['Frequency (Hz)', 'Magnitude (dB)'], D01: ['False Positive Rate', 'True Positive Rate'],
     D02: ['Recall', 'Precision'], D04: ['PC 1', 'PC 2'],
     D05: ['t-SNE 1', 't-SNE 2'], D06: ['UMAP 1', 'UMAP 2'],
     D07: ['Normalized epoch', 'Loss'], D08: ['Score', 'Variant'],
+    D09: ['SHAP value', 'Feature'], D10: ['Model output', 'Feature'],
     E06: ['Component 1', 'Component 2'], E07: ['Component 1', 'Component 2'],
     D12: ['Mean predicted probability', 'Observed positive fraction'], G07: ['Normalized step', 'Score'],
     B04: ['Feature x', 'Feature y'], B09: ['Theoretical Quantile', 'Sample Quantile'],
-    A06: ['Variable', 'Variable'], F01: ['x', 'y'], F02: ['x', 'y']
+    A06: ['Variable', 'Variable'], F01: ['x', 'y'], F02: ['x', 'y'], F04: ['x','y'], F05: ['x','y'], F06: ['x','y'], F07: ['x','y'], G06: ['Normalized time','Response']
   };
   function axisLabels(P) {
     if (AXIS_BY_ID[P.id]) return AXIS_BY_ID[P.id];
@@ -2589,17 +2866,17 @@ SOFTWARE.
     return ['Category', 'Value'];
   }
   /* 只有内部调用了 K.frame() 的几何才是笛卡尔数据图，可叠加刻度轴。
-     其余（饼/雷达/流程/网络/热力/树图）是示意型，只给图题 + 底部图例。
+     其余（饼/雷达/流程/网络/热力/树图）是示意型，使用内置标注或共享图例。
      名单由 GEO 函数体自动生成，新增几何时同步维护。 */
   var CARTESIAN = { line: 1, smooth: 1, area: 1, stack: 1, bar: 1, stackBar: 1,
     hbar: 1, waterfall: 1, box: 1, violin: 1, scatter: 1, bubble: 1, slope: 1,
     lollipop: 1, barOne: 1, dotplot: 1, errbar: 1, hist: 1, kde: 1, raincloud: 1,
     swarm: 1, qq: 1, ecdf: 1, ts: 1, band: 1, step: 1, traj: 1, events: 1,
-    phase: 1, spectrum: 1, acf: 1, control: 1, roc: 1, cd: 1, pareto: 1,
+    phase: 1, spectrum: 1, acf: 1, control: 1, roc: 1, shapValues: 1, shapSteps: 1, pareto: 1,
     contour: 1, quiver: 1, stream: 1, sensitivity: 1, markLine: 1 };
   /* 有内建类别标签的几何，X 轴不重复画 0..1 刻度值 */
   var CATX = { bar: 1, barOne: 1, stackBar: 1, lollipop: 1, errbar: 1, box: 1,
-    violin: 1, swarm: 1, hist: 1, dotplot: 1, events: 1, acf: 1 };
+    violin: 1, waterfall: 1, events: 1, acf: 1 };
   var YPCT = { stackBar: 1 };
 
   /* 图例无边框，按绘图区宽度换行。图题留在正文图注。 */
@@ -2609,8 +2886,8 @@ SOFTWARE.
     /* 图例：横排放在绘图区上方空白带（论文常见顶部图例），绝不压数据 */
     for (var k = 0; k < n; k++) {
       var xx = left + (k % perRow) * colW, ly = top + 16 * Math.floor(k / perRow);
-      if (P.g === 'roc' || P.g === 'markLine' || P.g === 'line') {
-        s += K.line(xx, ly - 4, xx + 13, ly - 4, K.C(k), 1.7, P.g === 'line' ? demoLineDash(k) : rocDash(k));
+      if (P.g === 'roc' || P.g === 'markLine' || P.g === 'line' || P.g === 'bode') {
+        s += K.line(xx, ly - 4, xx + 13, ly - 4, K.C(k), 1.7, (P.g === 'line' || P.g === 'bode') ? demoLineDash(k) : rocDash(k));
         if (P.g === 'markLine') s += seriesMark(K, xx + 6.5, ly - 4, k);
       }
       else if (P.g === 'scatter') s += plotMarker(K, xx + 6, ly - 4, 3, K.C(k));
@@ -2629,10 +2906,17 @@ SOFTWARE.
     var labsY = YPCT[P.g]
       ? [[0, '0%'], [.25, '25%'], [.5, '50%'], [.75, '75%'], [1, '100%']]
       : [[0, '0'], [.25, '0.25'], [.5, '0.50'], [.75, '0.75'], [1, '1.0']];
+    if (P.g === 'acf') labsY = [[0, '−1'], [.25, '−0.5'], [.5, '0'], [.75, '0.5'], [1, '1']];
+    if (P.g === 'events') labsX = [[0,'0'],[.25,'0.25'],[.5,'0.50'],[.75,'0.75'],[1,'1.0']];
     if (P.v === 'pca' || P.v === 'tsne' || P.v === 'umap') labsX = labsY = [];
-    if (P.g === 'hbar') {
+    if (P.g === 'shapValues') labsX = [[0,'−1'],[.25,'−0.5'],[.5,'0'],[.75,'0.5'],[1,'1']];
+    if (/^(hbar|events|dotplot|swarm|raincloud|shapValues|shapSteps)$/.test(P.g)) {
       labsY = [];
-      for (var i = 0; i < K.n; i++) labsY.push([1 - (i + .5) / K.n, 'M' + (i + 1)]);
+      var feature = P.v === 'shap';
+      for (var i = 0; i < K.n; i++) {
+        var pos = (i+.5) / K.n;
+        labsY.push([P.g === 'shapSteps' ? pos : 1-pos, (feature ? 'F' : 'M') + (i+1)]);
+      }
     }
     if (!layout.hideY) s += K.ticks('y', labsY);
     if (!layout.hideX) s += K.ticks('x', labsX);
@@ -2645,7 +2929,8 @@ SOFTWARE.
   }
 
   function countLegend(P) {
-    return /^(barOne|hbar|heat|sharedLegend|sharedBar|panelFig)$/.test(P.g) ? 0 : DEMO_SERIES_COUNT;
+    if (P.g === 'hist' || P.g === 'venn' || P.g === 'gtEst') return 3;
+    return /^(barOne|hbar|heat|sharedLegend|sharedBar|panelFig|acf|control|events|box|violin|swarm|shapValues|shapSteps|cd|dotplot|network|waterfall|ts|spectrum|sankey|nn|dendro|upset|raincloud)$/.test(P.g) ? 0 : DEMO_SERIES_COUNT;
   }
 
   function chartSvg(cols, id, w, h, mini, layout) {
@@ -2671,6 +2956,7 @@ SOFTWARE.
 
   /* ── 状态与通用 UI ─────────────────────────────────────────────── */
   var MAX_CMP = 4, DEMO_SERIES_COUNT = 8;
+  var figureTemplates = {{ site.data.figure_plots | jsonify }};
   var PAPER_DATA = {};
   try { PAPER_DATA = JSON.parse($('paper-case-data').textContent) || {}; } catch (error) {
     // The demo catalogue is still available when the published data cannot be loaded.
@@ -2958,7 +3244,7 @@ SOFTWARE.
     }).join('');
     var G = S.uid && M.byUid[S.uid];
     $('gal-n').textContent = '显示 ' + list.length + ' / ' + PLOTS.length + ' 类 · 用色 '
-      + (G ? G.name : 'Paul Tol bright（默认）');
+      + (G ? G.name : 'Paul Tol muted（默认）');
   }
   function renderMeta(P) {
     $('pv-meta').innerHTML = '<dl>'
@@ -3015,10 +3301,9 @@ SOFTWARE.
   }
   function pyTemplate(P, selectedCols) {
     var cols = selectedCols || fitSeriesColors(galleryCols(), DEMO_SERIES_COUNT);
-    var head = '# ' + P.id + ' · ' + P.cn + ' (' + P.en + ')\n'
+    var head = '# 配色与画法示例，使用模拟数据。页面原样图可下载 SVG。\n# ' + P.id + ' · ' + P.cn + ' (' + P.en + ')\n'
       + '# 用途：' + P.use + '\n# 推荐：' + P.m + '\n# 规范：' + P.tip + '\n'
       + 'import numpy as np\nimport matplotlib.pyplot as plt\nfrom cycler import cycler\n'
-      + 'plt.style.use("paper.mplstyle")   # 见本页「统一科研绘图规范」\n'
       + pythonJournalStyle()
       + 'colors = [' + cols.map(function (h) { return "'" + h + "'"; }).join(', ') + ']\n'
       + 'plt.rcParams["axes.prop_cycle"] = cycler(color=colors)\n'
@@ -3027,18 +3312,17 @@ SOFTWARE.
     var slug = P.en.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
     return head + pyBody(P) + '\n\n'
       + 'ax.set_xlabel("x"); ax.set_ylabel("y")\n'
-      + 'ax.legend(frameon=False)\n'
+      + 'if ax.get_legend_handles_labels()[0]:\n    ax.legend(frameon=False)\n'
       + 'fig.savefig("' + P.id + '_' + slug + '.pdf")\n'
       + 'plt.show()\n';
   }
-  /* 组合 figure 的 Python 模板：GridSpec 多面板 + 统一色循环 + 子图编号 */
+  /* 组合 figure 的 Python 示例：GridSpec 多面板 + 统一色循环 + 子图编号 */
   function comboPyTemplate(ids, cols) {
     var n = ids.length, cols2 = n <= 1 ? 1 : 2, rows = Math.ceil(n / cols2);
     var head = '# 论文组合图 Multi-panel Figure\n'
       + '# 子图：' + ids.map(function (id) { return id + ' ' + BY_ID[id].cn; }).join(' / ') + '\n'
       + '# 规范：子图编号 a、b… 统一左上；全图共享颜色循环、字号与线宽\n'
       + 'import numpy as np\nimport matplotlib.pyplot as plt\nfrom cycler import cycler\n'
-      + 'plt.style.use("paper.mplstyle")\n'
       + pythonJournalStyle()
       + 'colors = [' + cols.map(function (h) { return "'" + h + "'"; }).join(', ') + ']\n'
       + 'plt.rcParams["axes.prop_cycle"] = cycler(color=colors)\n'
@@ -3213,11 +3497,20 @@ SOFTWARE.
     Penguins: PENGUIN_SPECIES
   };
 
+  var DIAGRAM_ROLES = {
+    A09: ['起止值','增加','降低'], B01: ['M1','M2','M3'], C01: ['信号'], C08: ['幅值'],
+    E04: ['A','B','C','D','E','F'], E06: ['输入','隐层 1','隐层 2','输出'],
+    E11: ['M1','M2','M3'], D10: ['正贡献','负贡献'], E01: ['A','B','C','D','E','F','G','H'],
+    E02: ['A','B','C','D','E','F'], E03: ['A','B','C','D','E','F','G'],
+    E05: ['开始','拟合','判定','保存'], E07: ['客户端','接口','索引','模型','存储'],
+    E12: ['容器','泵','换热器']
+  };
   function benchRoles() {
     if (S.referencePlot) {
       var spec = REFERENCE_PLOTS[S.referencePlot], paper = PAPER_DATA[spec.dataset];
       return (paper && paper.roles) || CASE_COLOR_ROLES[S.referencePlot];
     }
+    if (!S.comboMode && !S.benchMulti && DIAGRAM_ROLES[S.type]) return DIAGRAM_ROLES[S.type];
     return Array.from({length: DEMO_SERIES_COUNT}, function (_, i) { return 'M' + (i + 1); });
   }
 
@@ -3239,9 +3532,13 @@ SOFTWARE.
     return selected.map(function (item) { return item.hex; });
   }
 
+  function roleKey() {
+    if (S.referencePlot) return S.referencePlot;
+    return !S.comboMode && !S.benchMulti && DIAGRAM_ROLES[S.type] ? S.type : 'demo';
+  }
   function benchCols() {
     var group = benchPalette(), colors = benchPaletteColors(), roles = benchRoles();
-    var key = S.referencePlot || 'demo', overrides = S.colorOverrides[key] || {};
+    var key = roleKey(), overrides = S.colorOverrides[key] || {};
     var ordered = group.scaleType === '顺序' || group.scaleType === '发散';
     var spare = colors.length > roles.length;
     if (S.colorMode === 'auto' && spare && !ordered && group.src.k !== 'reference') {
@@ -3251,20 +3548,20 @@ SOFTWARE.
       if (overrides[i]) return overrides[i];
       if (S.colorMode === 'single') return colors[0];
       if (S.colorMode === 'highlight') return i === Math.min(S.highlight, roles.length - 1) ? colors[0] : '#A0A5AD';
-      var index = ordered && spare ? Math.round(i * (colors.length - 1) / (roles.length - 1)) : i % colors.length;
+      var index = ordered && spare && roles.length > 1 ? Math.round(i * (colors.length - 1) / (roles.length - 1)) : i % colors.length;
       return colors[index];
     });
   }
 
   function valueColors(G, colors) {
-    return G && (G.scaleType === '顺序' || G.scaleType === '发散')
+    return G && G.cols.length > 1 && (G.scaleType === '顺序' || G.scaleType === '发散')
       ? G.cols : [shade(colors[0], .92), colors[0]];
   }
 
   function benchLayout(cols) { return { valueColors: valueColors(benchPalette(), cols), markerShape: S.markerShape }; }
 
   function renderBenchColorControls(cols) {
-    var scalar = !S.referencePlot && !S.comboMode && !S.benchMulti && BY_ID[S.type].g === 'heat';
+    var scalar = !S.referencePlot && !S.comboMode && !S.benchMulti && /^(heat|shapValues)$/.test(BY_ID[S.type].g);
     $('bk-colors').hidden = scalar;
     $('bk-series-empty').hidden = !scalar || !$('bk-marker-control').hidden;
     if (scalar) return;
@@ -3342,7 +3639,7 @@ SOFTWARE.
     $('bk-plot-list').innerHTML = list.map(function (P) {
       var cls = S.comboMode ? (S.combo.indexOf(P.id) >= 0 ? ' is-on is-picked' : '')
         : (!S.referencePlot && P.id === S.type ? ' is-on' : '');
-      return '<button type="button" class="bk-plot-item' + cls + '" data-btype="' + P.id
+      return '<button type="button" class="bk-plot-item' + cls + '" aria-pressed="' + Boolean(cls) + '" data-btype="' + P.id
         + '" title="' + esc(P.cn + ' · ' + P.use) + '">'
         + '<span class="bk-chart-glyph" aria-hidden="true">' + (glyph[P.g] || '◇') + '</span>'
         + '<span>' + esc(P.cn) + '</span><i>' + P.id + '</i></button>';
@@ -3358,10 +3655,12 @@ SOFTWARE.
     }).join('');
   }
   function renderBenchPals() {
-    var sig = [S.uid, $('bk-q').value, $('bk-pal-by').value, M.groups.length].join('|');
+    var sig = [$('bk-q').value, $('bk-pal-by').value, M.groups.length].join('|');
     if (sig === palSig) {                     // 高频拖动时只改高亮，不重建几百个节点
       Array.prototype.forEach.call($('bk-pal-list').querySelectorAll('.bk-pal-item'), function (el) {
-        el.classList.toggle('is-on', el.getAttribute('data-buid') === S.uid);
+        var active = el.getAttribute('data-buid') === S.uid;
+        el.classList.toggle('is-on', active);
+        el.setAttribute('aria-pressed', String(active));
       });
       return;
     }
@@ -3370,7 +3669,7 @@ SOFTWARE.
     $('bk-pal-n').textContent = list.length + ' 组';
     $('bk-pal-list').innerHTML = list.length ? list.map(function (G) {
       return '<button type="button" class="bk-pal-item' + (G.uid === S.uid ? ' is-on' : '')
-        + '" data-buid="' + esc(G.uid) + '" title="' + esc(G.name + ' · ' + G.a.title) + '">'
+        + '" aria-pressed="' + (G.uid === S.uid) + '" data-buid="' + esc(G.uid) + '" title="' + esc(G.name + ' · ' + G.a.title) + '">'
         + '<span class="bk-pal-name">' + esc(G.name) + '</span>' + benchBar(G.cols)
         + '<span class="bk-pal-sub">' + esc(G.a.no + ' · ' + G.src.n) + ' · '
         + G.cols.length + ' 色' + (G.scaleType ? ' · ' + G.scaleType : '') + '</span></button>';
@@ -3392,7 +3691,9 @@ SOFTWARE.
     $('bk-scale').value = $('pv-scale').value;
     $('bk-opacity').value = VIEW.opacity;
     $('bk-opacity-val').textContent = VIEW.opacity + '%';
-    $('bk-mode').textContent = S.benchMulti ? '单图放大' : '四图联看';
+    $('bk-mode').textContent = S.benchMulti ? '单图查看' : '四图联看';
+    $('bk-mode').setAttribute('aria-pressed', String(S.benchMulti));
+    $('bk-combo').setAttribute('aria-pressed', String(S.comboMode));
     $('bk-combo').classList.toggle('primary', S.comboMode);
     $('bk-combo').textContent = S.comboMode ? '✓ 退出组合' : '▦ 组合排版';
 
@@ -3400,7 +3701,7 @@ SOFTWARE.
     var activeCase = REFERENCE_PLOTS[S.referencePlot];
     var caseData = activeCase && PAPER_DATA[activeCase.dataset];
     $('bk-reference-toggle').textContent = S.showReferences ? '返回试色图'
-      : caseData && caseData.original ? '打开本例原图 ↗' : '看顶刊参考';
+      : caseData && caseData.original ? '打开本例原图 ↗' : '查看构图参考';
     $('bk-reference-colors').hidden = S.showReferences || !(REFERENCE_PALETTES[S.referencePlot] || (caseData && caseData.originalColors));
     $('bk-reference-picker').value = S.referencePlot === 'Custom' ? '' : S.referencePlot || '';
     $('bk-swatch').hidden = S.showReferences;
@@ -3410,9 +3711,11 @@ SOFTWARE.
     $('bk-meta').hidden = S.showReferences;
     $('bk-copy').disabled = S.showReferences || Boolean(S.referencePlot);
     $('bk-svg').disabled = S.showReferences;
+    $('bk-enlarge').disabled = S.showReferences;
+    $('bk-svg').textContent = S.benchMulti && !S.comboMode && !S.referencePlot ? '下载当前 SVG' : '下载 SVG';
     if (S.showReferences) {
-      $('bk-title').textContent = '优秀案例 · 原刊参考';
-      $('bk-sub').textContent = '点图放大，或在此处切换为可换色示例';
+      $('bk-title').textContent = '参考图与构图示例';
+      $('bk-sub').textContent = '点图放大，选择试色后可换色';
       canvas.className = 'bk-canvas';
       if (!$('bk-references')) canvas.replaceChildren($('bk-reference-template').content.cloneNode(true));
       renderBenchPlots(); renderBenchPals(); renderBenchFavs();
@@ -3434,21 +3737,21 @@ SOFTWARE.
     if (S.referencePlot) {
       var spec = REFERENCE_PLOTS[S.referencePlot];
       $('bk-title').textContent = spec.title;
-      $('bk-sub').textContent = paperCaseLabel(caseData) + ' · 选右侧色卡直接换色';
+      $('bk-sub').textContent = paperCaseLabel(caseData) + ' · 选色卡可换色';
       canvas.className = 'bk-canvas combo';
       canvas.innerHTML = referencePlotSvg(cols, S.referencePlot);
     } else if (S.comboMode) {
       var panelIds = S.combo.filter(function (id) { return BY_ID[id]; });
       $('bk-title').textContent = '论文组合排版 · ' + panelIds.length + ' 图';
-      $('bk-sub').textContent = (G ? G.name : 'Paul Tol bright 默认色板') + ' · ' + cols.length + ' 色 · 共享同一色卡';
+      $('bk-sub').textContent = (G ? G.name : 'Paul Tol muted 默认色板') + ' · ' + cols.length + ' 色 · 示例数据';
       $('bk-canvas').className = 'bk-canvas combo';
       $('bk-canvas').innerHTML = comboFigureSvg(cols, panelIds, layout)
-        + '<p class="bk-combo-tip">在左栏增减子图。下载的 SVG 与此处排版一致。</p>';
+        + '<p class="bk-combo-tip">在「换图」中增减子图，可将整组下载为 SVG。</p>';
     } else {
       $('bk-title').textContent = S.benchMulti ? '四图联看 · ' + CAT_NAME[P.c]
         : P.id + ' · ' + P.cn + ' / ' + P.en;
-      $('bk-sub').textContent = (G ? G.name : 'Paul Tol bright 默认色板') + ' · ' + cols.length + ' 色'
-        + (VIEW.cvd !== 'none' ? ' · 色觉模拟已开启' : '');
+      $('bk-sub').textContent = (G ? G.name : 'Paul Tol muted 默认色板') + ' · ' + cols.length + ' 色'
+        + ' · 示例数据' + (VIEW.cvd !== 'none' ? ' · 色觉模拟已开启' : '');
       $('bk-canvas').className = 'bk-canvas' + (S.benchMulti ? ' multi' : '');
       $('bk-canvas').innerHTML = ids.map(function (id) {
         var Q = BY_ID[id];
@@ -3459,7 +3762,7 @@ SOFTWARE.
       }).join('');
     }
     $('bk-swatch').innerHTML = '<div class="bk-sw-head"><b>'
-      + esc(G ? G.name : 'Paul Tol · bright 默认色板') + '</b><span>' + raw.length + ' 个候选色 · '
+      + esc(G ? G.name : 'Paul Tol · muted 默认色板') + '</b><span>' + raw.length + ' 个候选色 · '
       + esc(G ? G.src.n : '色盲友好')
       + (G && G.src.k === 'classic' && G.a.url ? ' · <a href="' + esc(G.a.url) + '">来源</a>' : '')
       + (G && G.scaleType ? ' · ' + G.scaleType : '') + ' · 点色块复制 HEX</span></div>'
@@ -3486,9 +3789,9 @@ SOFTWARE.
     } else if (S.comboMode) {
       var chosen = S.combo.map(function (id) { return BY_ID[id] ? BY_ID[id].id + ' ' + BY_ID[id].cn : ''; }).filter(Boolean);
       $('bk-meta').innerHTML = '<dl>'
-        + '<dt>组合</dt><dd>' + esc(chosen.join(' / ') || '在左栏点选图表') + '</dd>'
+        + '<dt>组合</dt><dd>' + esc(chosen.join(' / ') || '在「换图」中点选图表') + '</dd>'
         + '<dt>成图</dt><dd>' + $('bk-journal').value + ' · ' + (columns === 2 ? journal.comboMm : journal.singleMm) + ' mm · 共享色卡</dd>'
-        + '<dt>色卡</dt><dd>' + esc(G ? G.a.series + ' ' + G.a.no + ' · ' + G.a.title : '内置默认色板，右栏可换')
+        + '<dt>色卡</dt><dd>' + esc(G ? G.a.series + ' ' + G.a.no + ' · ' + G.a.title : '内置默认色板，可在「配色」中更换')
         + (G && G.style ? ' · ' + esc(G.style) : '') + '</dd>'
         + '<dt>用色</dt><dd>' + cols.length + ' 色 · 全子图共用 · 模拟数据示意</dd></dl>';
     } else {
@@ -3496,10 +3799,16 @@ SOFTWARE.
         + '<dt>图表</dt><dd>' + esc(P.cn + ' · ' + P.use) + '（' + esc(P.m) + '）</dd>'
         + '<dt>成图</dt><dd>' + $('bk-journal').value + ' · ' + journal.singleMm + ' mm</dd>'
         + '<dt>规范</dt><dd>' + esc(P.tip) + '</dd>'
-        + '<dt>色卡</dt><dd>' + esc(G ? G.a.series + ' ' + G.a.no + ' · ' + G.a.title : '内置默认色板，右栏可换')
+        + '<dt>色卡</dt><dd>' + esc(G ? G.a.series + ' ' + G.a.no + ' · ' + G.a.title : '内置默认色板，可在「配色」中更换')
         + (G && G.style ? ' · ' + esc(G.style) : '') + '</dd>'
         + '<dt>用色</dt><dd>' + (P.g === 'heat' ? '色条表示 0–1 的归一化标量' :
+          P.g === 'shapValues' ? '颜色表示特征值高低，位置表示有符号的贡献' :
           new Set(cols).size + ' 个分配色') + ' · 模拟数据示意</dd></dl>';
+      var match = Object.keys(figureTemplates).find(function (key) { return figureTemplates[key] === P.id; });
+      if (match) {
+        $('bk-meta').insertAdjacentHTML('beforeend', '<a class="bk-template" href="/figures/#' + match
+          + '">查看同类图的 Matplotlib 模板与源码 →</a>');
+      }
     }
     renderBenchPlots(); renderBenchPals(); renderBenchFavs();
   }
@@ -3852,7 +4161,7 @@ SOFTWARE.
   }
 
   function paperMetr(K, w, data) {
-    var left = 63, top = 34, height = 275, width = w - left - 26;
+    var left = 88, top = 34, height = 275, width = w - left - 26;
     var year = function (value) { return Date.parse(value) / 86400000 / 365.25; };
     var start = year('2019-01-01'), end = year('2026-07-01');
     var X = function (value) { return left + width * (value - start) / (end - start); };
@@ -3893,7 +4202,7 @@ SOFTWARE.
         + referenceLabel(x + 17, 18, ['Frontier model','Other model','Frontier trend'][i], journal.text);
     });
     return out + referenceLabel(w / 2, 352, 'Model release date', journal.axis, 'middle')
-      + referenceLabel(20, 172, '50% time horizon (hours, log scale)', journal.axis, 'middle', 'rotate(-90 20 172)');
+      + referenceLabel(20, 172, '50% time horizon (log scale)', journal.axis, 'middle', 'rotate(-90 20 172)');
   }
 
   function parseBenchCsv(text) {
@@ -4099,7 +4408,7 @@ SOFTWARE.
   }
 
   function paperCaseLabel(paper) {
-    return paper ? paper.precision || '真实论文数据' : '模拟数据重画';
+    return paper ? paper.precision || '论文数据' : '模拟数据示意';
   }
 
   var REFERENCE_PLOTS = {
@@ -4175,12 +4484,14 @@ SOFTWARE.
   $('gal-list').addEventListener('click', function (e) {
     var b = near(e.target, '.gal-cell');
     if (!b) return;
+    S.comboMode = false; S.benchMulti = false;
     setType(b.getAttribute('data-type'));
-    if ($('preview').scrollIntoView) $('preview').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('bench').scrollIntoView({block: 'start'});
+    $('bk-enlarge').focus({preventScroll:true});
   });
   $('pv-copy-py').addEventListener('click', function () {
     copyText(pyTemplate(BY_ID[S.type], benchCols()), function () {
-      showToast('已复制 ' + S.type + ' 的 Python 模板');
+      showToast('已复制 ' + S.type + ' 的 Python 示例');
     });
   });
   $('copy-style').addEventListener('click', function () {
@@ -4190,7 +4501,8 @@ SOFTWARE.
     var b = near(e.target, '[data-classic]');
     if (!b) return;
     selectUid(b.getAttribute('data-classic'));
-    if ($('preview').scrollIntoView) $('preview').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('bench').scrollIntoView({block: 'start'});
+    $('bk-enlarge').focus({preventScroll:true});
   });
   $('articles').addEventListener('click', function (e) {
     var t = e.target, sum = near(t, 'summary');
@@ -4316,10 +4628,11 @@ SOFTWARE.
   $('bk-combo').addEventListener('click', function () {
     S.showReferences = false;
     S.referencePlot = null;
+    S.benchMulti = false;
     S.comboMode = !S.comboMode;
     if (S.combo.indexOf(S.type) < 0 && S.combo.length < 4) S.combo.push(S.type);
     plotSig = ''; renderBench();
-    showToast(S.comboMode ? '组合模式：在左栏勾选 2–4 张图拼成论文 figure' : '已退出组合模式');
+    showToast(S.comboMode ? '从「换图」中选择 2–4 张图组合排版' : '已退出组合模式');
   });
   $('bk-cats').addEventListener('click', function (e) {
     var b = near(e.target, '[data-bcat]'); if (!b) return;
@@ -4341,16 +4654,17 @@ SOFTWARE.
   $('bk-mode').addEventListener('click', function () {
     S.showReferences = false;
     S.referencePlot = null;
+    S.comboMode = false;
     S.benchMulti = !S.benchMulti; renderBench();
   });
   $('bk-copy').addEventListener('click', function () {
     if (S.comboMode) {
       var ids = S.combo.filter(function (id) { return BY_ID[id]; });
       copyText(comboPyTemplate(ids, benchCols()), function () {
-        showToast('已复制 ' + ids.length + ' 图组合的 Python 模板');
+        showToast('已复制 ' + ids.length + ' 图组合的 Python 示例');
       });
     } else copyText(pyTemplate(BY_ID[S.type], benchCols()), function () {
-      showToast('已复制 ' + S.type + ' 的 Python 模板');
+      showToast('已复制 ' + S.type + ' 的 Python 示例');
     });
   });
   $('bk-svg').addEventListener('click', downloadSvg);
@@ -4509,13 +4823,13 @@ SOFTWARE.
   $('bk-highlight').addEventListener('change', function () { S.highlight = Number(this.value); renderBench(); });
   $('bk-color-reset').addEventListener('click', function () {
     S.colorMode = 'auto';
-    delete S.colorOverrides[S.referencePlot || 'demo'];
+    delete S.colorOverrides[roleKey()];
     renderBench();
   });
   $('bk-color-assign').addEventListener('change', function (event) {
     var field = event.target, slot = field.getAttribute('data-series-color');
     if (slot == null || !/^#[A-Fa-f0-9]{6}$/.test(field.value)) return;
-    var key = S.referencePlot || 'demo';
+    var key = roleKey();
     var overrides = S.colorOverrides[key] || (S.colorOverrides[key] = {});
     overrides[slot] = field.value.toUpperCase();
     renderBench();
@@ -4549,8 +4863,7 @@ SOFTWARE.
   /* ── 启动 ─────────────────────────────────────────────────────── */
   $('stats').innerHTML = [
     ['文章', ST.articles, '篇已归档'], ['配色组', ST.groups, '组可直接套用'],
-    ['色值', ST.colors, '个 HEX / RGB'], ['科研图表', PLOTS.length, '类 · A–F 六类任务'],
-    ['表达任务', CATS.length, '大类 · 20 种 P0/P1'], ['人工核对', ST.verified, '色逐色比对']
+    ['色值', ST.colors, '个 HEX / RGB'], ['人工核对', ST.verified, '色逐色比对']
   ].map(function (x) {
     return '<div class="stat reveal"><b>' + x[1] + '</b><span>' + esc(x[0]) + ' · ' + esc(x[2]) + '</span></div>';
   }).join('');
@@ -4574,14 +4887,35 @@ SOFTWARE.
     return '<option value="cl-' + i + '">' + esc(c[0]) + '</option>';
   }).join('');
   $('pv-classic').value = DEFAULT_PALETTE;
-  var linkedCase = new URLSearchParams(window.location.search).get('case');
-  if (Object.prototype.hasOwnProperty.call(LLM_DATA_KEYS, linkedCase) && PAPER_DATA[LLM_DATA_KEYS[linkedCase]]) {
+  // Accept stable gallery links and historical links to content inside a collapsed section.
+  function revealSection() {
+    var node = document.getElementById(location.hash.slice(1));
+    if (!node || !node.closest('.palette-chapter')) return;
+    for (var parent = node; parent; parent = parent.parentElement) {
+      if (parent.tagName === 'DETAILS') parent.open = true;
+    }
+    requestAnimationFrame(function () { node.scrollIntoView({block:'start'}); });
+  }
+  window.addEventListener('hashchange', revealSection);
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest('a[href^="#"]');
+    if (link && link.hash && link.hash === location.hash && !event.defaultPrevented) revealSection();
+  });
+  var params = new URLSearchParams(window.location.search);
+  var linkedCase = params.get('case'), linkedPlot = params.get('plot');
+  if (linkedCase !== 'Custom' && Object.prototype.hasOwnProperty.call(REFERENCE_PLOTS, linkedCase) &&
+      (!LLM_DATA_KEYS[linkedCase] || PAPER_DATA[LLM_DATA_KEYS[linkedCase]])) {
     var linkedSpec = REFERENCE_PLOTS[linkedCase];
     S.referencePlot = linkedCase;
-    S.type = linkedSpec.plot;
+    S.type = linkedSpec.plot || {Nature:'A04', Science:'A03', Cell:'D04'}[linkedCase];
     S.cat = BY_ID[S.type].c;
+  } else if (Object.prototype.hasOwnProperty.call(BY_ID, linkedPlot)) {
+    S.referencePlot = null;
+    S.type = linkedPlot;
+    S.cat = BY_ID[linkedPlot].c;
   }
   renderTypeUI(); render(); updateSelectionUI(); renderPreview(); renderGallery(); setupReveal(); onScroll();
+  revealSection();
 })();
 </script>
 </body>

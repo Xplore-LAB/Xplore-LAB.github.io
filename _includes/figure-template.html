@@ -1,0 +1,44 @@
+{% assign url = '/img/figures/' | append: include.slug %}
+{% assign plot = site.data.figure_plots[include.id] %}
+{% assign script = 'scripts/figure-templates/' | append: include.slug | append: '.py' %}
+{% if include.alternate %}{% assign script = 'scripts/build_rl_scaling_grid.py' %}{% endif %}
+<details id="{{ include.id }}" class="fig-card" data-name="{{ include.title }}" data-topic="{{ include.topic }}" data-tags="{{ include.tags }}">
+  <summary><h3>{{ include.title }}</h3></summary>
+  <div class="card-body">
+    <div class="sheet">
+      <a class="artwork" href="{{ url }}.svg" data-enlarge target="_blank" rel="noopener">
+        <img src="{{ url }}.svg" alt="{{ include.title }}，{{ include.topic }}" loading="lazy">
+      </a>
+      <p class="file-row">
+        <a href="{{ url }}.svg" download>下载 SVG</a>
+        <a href="{{ url }}.pdf" download>PDF</a>
+        <a href="{{ url }}.png" download>PNG</a>
+        <a href="/{{ script }}" download>Python 源码</a>
+        {% if plot %}<a href="/palettes/?plot={{ plot }}#bench">同类图试色</a>{% endif %}
+      </p>
+    </div>
+    {% if include.alternate %}
+    <div class="sheet">
+      <h4>分行对照</h4>
+      <a class="artwork" href="/img/figures/rl-scaling-split.svg" data-enlarge target="_blank" rel="noopener">
+        <img src="/img/figures/rl-scaling-split.svg" alt="八项任务的得分与步数分行展示" loading="lazy">
+      </a>
+      <p class="file-row">
+        <a href="/img/figures/rl-scaling-split.svg" download>下载分行版 SVG</a>
+        <a href="/img/figures/rl-scaling-split.pdf" download>PDF</a>
+        <a href="/img/figures/rl-scaling-split.png" download>PNG</a>
+      </p>
+    </div>
+    {% endif %}
+    <p class="footnote">{% if include.id == 'c-02' %}模型结构示意{% else %}示例数据{% endif %} · Matplotlib · SVG 文字可编辑</p>
+    <p class="why">{{ include.caption }}</p>
+    <details class="code">
+      <summary>查看并复制 Matplotlib 代码</summary>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button">复制</button>
+        {% capture source %}{% include_relative {{ script }} %}{% endcapture %}
+        <pre><code>{{ source | escape }}</code></pre>
+      </div>
+    </details>
+  </div>
+</details>

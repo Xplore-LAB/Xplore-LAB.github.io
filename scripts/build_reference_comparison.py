@@ -74,6 +74,8 @@ def body(row, offline=False):
   <a href="/img/figures/transformer-faithful/transformer-faithful.png" download>重绘 PNG</a>
   <a href="/downloads/figures-originals/transformer-faithful.zip" download>完整源文件包</a>"""
     tips = "\n".join(f"  <li>{reading(tip)}</li>" for tip in row["reading"])
+    venue = escape(row["heading"].split("（")[-1].rstrip("）"))
+    source = "" if offline else f'\n<p class="footnote">{venue} · Figure {num} · PDF 第 {page} 页</p>'
     size = f'width="{row["width"]}" height="{row["height"]}" loading="lazy"'
     return f"""<p class="why">{reading(row['introduction'])}</p>
 <div class="paper-compare" data-title="{title} · Figure {num}">
@@ -95,7 +97,7 @@ def body(row, offline=False):
   <a href="{png}" download>原图 PNG</a>
   <a href="{pdf}" download>裁剪 PDF</a>
   <a href="{escape(row['source_url'])}#page={page}" target="_blank" rel="noopener">论文第 {page} 页</a>{extra}
-</p>
+</p>{source}
 <p class="paper-difference">{reading(row['comparison_note'])}</p>
 <ol class="tips">
 {tips}
@@ -119,7 +121,7 @@ def render(rows):
         title, heading, topic = (escape(row[x]) for x in ("title", "heading", "topic"))
         index.append(f'<a class="case-card" href="#c-{key}"><span class="fnum">{case}</span>'
                      f'<span class="title">{title} {topic}</span></a>')
-        cards.append(f"""<details id="c-{key}" class="fig-card reveal" open>
+        cards.append(f"""<details id="c-{key}" class="fig-card" data-name="{title}" data-topic="{topic}" data-tags="{case} {heading}" open>
   <summary><h3><span class="fnum">{case}</span>{heading} · {topic}</h3><span class="chev" aria-hidden="true">›</span></summary>
   <div class="card-body">
 {indent(body(row), '    ')}

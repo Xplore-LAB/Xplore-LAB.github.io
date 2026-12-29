@@ -1,366 +1,376 @@
-/* figures-sidenav.js - quiet left TOC for the /figures/ page.
-   Loaded conditionally from _includes/nav-assets.html.
-   Self-contained: injects its own styles, markup, scroll spy and mobile drawer. */
-(function () {
+// One collection of ordinary HTML figures serves both the reader and the thumbnail index.
+// With JavaScript disabled the group links, original details and files remain available.
+(() => {
   'use strict';
+  const atlas = document.querySelector('.atlas[data-start]');
+  if (!atlas) return;
 
-  /* Guard: only run on the figures page, even if another page includes this file. */
-  var path = window.location.pathname.replace(/index\.html$/, '');
-  if (!/(^|\/)figures(\/|\.html)?$/.test(path)) return;
-  if (document.getElementById('fig-sidenav')) return;
+  const find = (s, parent = atlas) => parent.querySelector(s);
+  const list = (s, parent = atlas) => [...parent.querySelectorAll(s)];
+  const element = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  };
+  const button = (label, className, action) => {
+    const b = element('button', className, label);
+    b.type = 'button';
+    b.addEventListener('click', action);
+    return b;
+  };
+  const norm = s => s.toLowerCase().normalize('NFKC').replace(/[\s·_–—-]/g, '');
+  const groups = list('[data-collection]');
+  const cards = list('details.fig-card[data-name]');
+  if (!cards.length) return;
 
-  var SECTIONS = [
-    { id: 'gallery',                  label: '图例速览',            level: 1, group: '图例示例' },
-    { id: 'fig-method',               label: 'A · 方法与流程',       level: 2, group: '图例示例' },
-    { id: 'fig-original-comparison',  label: '顶会案例 · 原图对照',   level: 3, group: '图例示例' },
-    { id: 'fig-results',              label: 'B · 实验结果',         level: 2, group: '图例示例' },
-    { id: 'fig-analysis',             label: 'C · 消融与分析',       level: 2, group: '图例示例' },
-    { id: 'fig-advanced',             label: 'D · 机制展开版',       level: 1, group: '完整图组' },
-    { id: 'fig-paper-grade',          label: 'E · 完整方法图',       level: 1, group: '完整图组' },
-    { id: 'howto',                    label: '实图绘制方法论',       level: 1, group: '方法与资源' },
-    { id: 'methods',                  label: '常用方法',             level: 1, group: '方法与资源' },
-    { id: 'materials',                label: '素材与资源',           level: 1, group: '方法与资源' }
-  ];
-  var MOBILE_BREAKPOINT = 1320;
-  var STORE_KEY = 'fig-sidenav-collapsed';
+  const work = find('.atlas-items');
+  const pipeline = atlas.hasAttribute('data-pipeline');
+  const toolbar = element('div', 'atlas-toolbar');
+  const filters = element('nav', 'atlas-filters');
+  filters.setAttribute('aria-label', pipeline ? '按构图方式筛选' : '按用途筛选');
+  const search = element('label', 'atlas-search');
+  search.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 6 6"/></svg><input type="search" autocomplete="off">';
+  const input = find('input', search);
+  input.placeholder = atlas.dataset.hint;
+  input.setAttribute('aria-label', input.placeholder);
+  const mobileFilter = element('select', 'atlas-select');
+  mobileFilter.setAttribute('aria-label', filters.getAttribute('aria-label'));
+  toolbar.append(filters, mobileFilter, search);
+  const layout = element('div', 'atlas-layout');
+  const rail = element('aside', 'atlas-rail');
+  rail.setAttribute('aria-label', '图例导航');
+  const summary = element('div', 'rail-bar');
+  const listTitle = element('strong', '', '浏览图例');
+  const status = element('span', 'rail-count');
+  status.setAttribute('role', 'status');
+  status.setAttribute('aria-atomic', 'true');
+  const thumbnails = element('div', 'thumbnails');
+  const mobileNav = element('div', 'mobile-controls');
+  const readerHead = element('div', 'reader-header');
+  const title = element('h2', 'reader-title');
+  title.tabIndex = -1;
+  const subtitle = element('p', 'reader-topic');
+  const heading = element('div', 'reader-name');
+  heading.append(title, subtitle);
+  const pager = element('div', 'reader-pager');
+  const arrow = (step, name) => {
+    const b = button('', '', () => stepTo(step));
+    b.setAttribute('aria-label', name);
+    b.title = name;
+    b.innerHTML = '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="'
+      + (step < 0 ? 'm12 4-6 6 6 6' : 'm8 4 6 6-6 6') + '"/></svg>';
+    return b;
+  };
+  const prev = arrow(-1, '上一张');
+  const next = arrow(1, '下一张');
+  const position = element('span', 'reader-count');
+  pager.append(prev, position, next);
+  const views = [];
+  function viewSwitch(where) {
+    const v = button('', 'view-toggle', () => {
+      wall = !wall;
+      render();
+      saveView();
+      if (wall) revealTop();
+      else focusCard();
+    });
+    views.push(v);
+    where.append(v);
+  }
+  viewSwitch(mobileNav);
+  viewSwitch(summary);
+  summary.prepend(listTitle, status);
+  rail.append(summary, thumbnails);
+  const headRight = element('div', 'reader-actions');
+  headRight.append(mobileNav, pager);
+  readerHead.append(heading, headRight);
+  work.prepend(readerHead);
+  const blank = element('div', 'empty-results');
+  blank.append(element('h2', '', '没有匹配的图例'), element('p', '', '换个关键词，或清除当前筛选。'),
+    button('显示全部', 'reset-filters', () => { input.value = ''; chooseGroup(null); input.focus(); }));
+  blank.hidden = true;
+  atlas.prepend(toolbar);
+  atlas.append(layout, blank);
+  layout.append(work, rail);
 
-  var CSS = [
-    'html { scroll-behavior: smooth; }',
-    ':root { --fig-nav-w: 220px; --fig-nav-h: var(--site-nav-height, 68px); }',
-    '@media (min-width: 1320px) {',
-    '  body.has-fig-sidenav:not(.fig-nav-collapsed) div.page { max-width: 1360px; padding-left: 272px; }',
-    '}',
-    '.fig-sidenav {',
-    '  position: fixed; top: calc(var(--fig-nav-h) + 20px); left: 16px; z-index: 30;',
-    '  display: flex; flex-direction: column; width: var(--fig-nav-w);',
-    '  max-height: calc(100vh - var(--fig-nav-h) - 44px);',
-    '  max-height: calc(100dvh - var(--fig-nav-h) - 44px);',
-    '  overflow: hidden; background: transparent; border: 0; border-radius: 0;',
-    '  font: 13px/1.5 var(--sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);',
-    '  color: var(--ink, #24292f);',
-    '}',
-    '@media (min-width: 1360px) {',
-    '  .fig-sidenav { left: max(16px, calc((100vw - 1360px) / 2 + 16px)); }',
-    '}',
-    '.fig-sidenav__head {',
-    '  flex: none; display: flex; align-items: center; gap: 6px;',
-    '  height: 30px; padding: 0 12px;',
-    '}',
-    '.fig-sidenav__title { flex: 1; min-width: 0; font-size: 11px; font-weight: 400; color: #b0b6bd; }',
-    '.fig-sidenav__close, .fig-sidenav__collapse, .fig-nav-restore {',
-    '  display: none; width: 26px; height: 26px; padding: 0;',
-    '  border: 0; border-radius: 6px; background: transparent;',
-    '  color: #9aa1a9; font: 16px/1 var(--sans, sans-serif); cursor: pointer;',
-    '}',
-    '.fig-sidenav__collapse { opacity: 0; transition: opacity .15s ease, background .15s ease; }',
-    '.fig-sidenav:hover .fig-sidenav__collapse { opacity: .75; }',
-    '.fig-sidenav__collapse:hover, .fig-sidenav__close:hover, .fig-nav-restore:hover {',
-    '  background: #f2f3f5; color: #4b5563;',
-    '}',
-    '.fig-sidenav__body {',
-    '  overflow-y: auto; overscroll-behavior: contain; padding: 2px 4px 6px;',
-    '}',
-    '.fig-sidenav__body::-webkit-scrollbar { width: 4px; }',
-    '.fig-sidenav__body::-webkit-scrollbar-track { background: transparent; }',
-    '.fig-sidenav__body::-webkit-scrollbar-thumb { background: #e8eaed; border-radius: 2px; }',
-    '.fig-sidenav ul { list-style: none; margin: 0; padding: 0; }',
-    '.fig-sidenav__group {',
-    '  padding: 13px 12px 4px; font-size: 11px; font-weight: 400; color: #a9afb7;',
-    '}',
-    '.fig-sidenav__group:not(:first-child) { margin-top: 2px; padding-top: 15px; }',
-    '.fig-sidenav a {',
-    '  display: block; margin: 1px 4px; padding: 6px 10px; border-radius: 6px;',
-    '  color: #6f7781; text-decoration: none;',
-    '  transition: background .15s ease, color .15s ease;',
-    '}',
-    '.fig-sidenav a:hover { color: #2b3138; background: #f5f6f7; }',
-    '.fig-sidenav a:focus-visible { outline: 2px solid #c9d2da; outline-offset: 1px; }',
-    '.fig-sidenav__list a[data-level="2"] { padding-left: 22px; }',
-    '.fig-sidenav__list a[data-level="3"] {',
-    '  padding-left: 32px; font-size: 12.5px; color: #8d949d;',
-    '}',
-    '.fig-sidenav__list a.active, .fig-sidenav__list a.active:hover {',
-    '  color: #20262d; font-weight: 500; background: #eff1f3;',
-    '}',
-    '.fig-sidenav__cases { margin: 9px 4px 2px; padding-top: 7px; border-top: 1px solid #f0f1f3; }',
-    '.fig-sidenav__cases > summary {',
-    '  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 7px;',
-    '  padding: 6px 10px; border-radius: 6px;',
-    '  font-size: 12.5px; font-weight: 400; color: #8d949d;',
-    '}',
-    '.fig-sidenav__cases > summary:hover { background: #f5f6f7; color: #2b3138; }',
-    '.fig-sidenav__cases > summary::-webkit-details-marker { display: none; }',
-    '.fig-sidenav__cases > summary::before {',
-    '  content: ""; width: 0; height: 0;',
-    '  border-left: 4px solid #b6bcc4;',
-    '  border-top: 3.5px solid transparent; border-bottom: 3.5px solid transparent;',
-    '  transition: transform .15s ease;',
-    '}',
-    '.fig-sidenav__cases[open] > summary::before { transform: rotate(90deg); }',
-    '.fig-sidenav__count { margin-left: auto; font-size: 11px; color: #b0b6bd; }',
-    '.fig-sidenav__case-group { padding: 2px 0 5px; }',
-    '.fig-sidenav__case-group b {',
-    '  display: block; padding: 6px 10px 3px; font-size: 11px;',
-    '  font-weight: 400; color: #a9afb7;',
-    '}',
-    '.fig-sidenav__case-group a { margin: 0 4px; padding: 4px 8px 4px 18px; font-size: 12.5px; }',
-    '.fig-sidenav__case-group .fnum {',
-    '  display: inline-block; min-width: 27px; color: #a9afb7;',
-    '  font: 400 11px/1.4 var(--mono, Menlo, Consolas, monospace);',
-    '}',
-    '.fig-sidenav__top {',
-    '  flex: none; display: block; width: 100%; padding: 9px 14px;',
-    '  border: 0; background: transparent; color: #b0b6bd;',
-    '  font: 11px/1.4 var(--sans, sans-serif); text-align: left; cursor: pointer;',
-    '  transition: color .15s ease;',
-    '}',
-    '.fig-sidenav__top:hover { color: #6f7781; background: transparent; }',
-    '.fig-nav-toggle, .fig-nav-backdrop { display: none; }',
-    '@media (min-width: 1320px) {',
-    '  .fig-sidenav__collapse { display: inline-flex; align-items: center; justify-content: center; }',
-    '  body.fig-nav-collapsed .fig-sidenav { display: none; }',
-    '  .fig-nav-restore {',
-    '    position: fixed; left: 12px; top: calc(var(--fig-nav-h) + 14px); z-index: 30;',
-    '  }',
-    '  body.fig-nav-collapsed .fig-nav-restore { display: inline-flex; align-items: center; justify-content: center; }',
-    '}',
-    '@media (max-width: 1319px) {',
-    '  .fig-sidenav {',
-    '    top: 0; bottom: 0; left: 0; z-index: 1002;',
-    '    width: min(84vw, 300px); max-height: none;',
-    '    background: #fff; border-right: 1px solid #eceef0; border-radius: 0;',
-    '    transform: translateX(-105%); transition: transform .26s cubic-bezier(.22,1,.36,1);',
-    '  }',
-    '  .fig-sidenav__head { height: 56px; padding: 0 14px; }',
-    '  .fig-sidenav__title { font-size: 12px; }',
-    '  body.fig-nav-open .fig-sidenav { transform: none; }',
-    '  body.fig-nav-open { overflow: hidden; }',
-    '  .fig-sidenav__close { display: inline-flex; align-items: center; justify-content: center; }',
-    '  .fig-nav-toggle {',
-    '    position: fixed; left: 14px; bottom: 16px; z-index: 970;',
-    '    display: inline-flex; align-items: center; justify-content: center;',
-    '    width: 36px; height: 36px; padding: 0;',
-    '    border: 1px solid #eceef0; border-radius: 10px;',
-    '    background: rgba(255,255,255,.92); color: #8d949d;',
-    '    box-shadow: 0 2px 8px rgba(36,41,47,.06);',
-    '    font: 15px/1 var(--sans, sans-serif); cursor: pointer;',
-    '  }',
-    '  .fig-nav-toggle:hover { color: #4b5563; }',
-    '  body.fig-nav-open .fig-nav-toggle { opacity: 0; pointer-events: none; }',
-    '  .fig-nav-backdrop {',
-    '    position: fixed; inset: 0; z-index: 1001; display: block;',
-    '    background: rgba(28,34,40,.32);',
-    '    opacity: 0; pointer-events: none; transition: opacity .22s ease;',
-    '  }',
-    '  body.fig-nav-open .fig-nav-backdrop { opacity: 1; pointer-events: auto; }',
-    '}',
-    '@media (prefers-reduced-motion: reduce) {',
-    '  html { scroll-behavior: auto; }',
-    '  .fig-sidenav, .fig-nav-backdrop, .fig-sidenav a { transition: none; }',
-    '}',
-    '@media print {',
-    '  .fig-sidenav, .fig-nav-toggle, .fig-nav-backdrop, .fig-nav-restore { display: none !important; }',
-    '  body.has-fig-sidenav div.page { max-width: 1120px; padding-left: 32px; }',
-    '}'
-  ].join('\n');
+  const aliases = { 'c-p1':'RLHF 人类反馈 PPO', 'c-p2':'注意力 迁移学习 BERT NLP',
+    'c-p3':'多头注意力 attention', 'c-p5':'diffusion 去噪 扩散模型', 'c-p6':'ViT 视觉',
+    'c-p7':'GPT3 曲线', 'c-p8':'RLHF PPO', 'c-p9':'专家 MoE', 'c-p10':'CoT 思维链 推理' };
+  const links = new Map();
+  const lookup = new Map();
+  const groupOf = c => c.closest('[data-collection]');
+  const home = cards.find(c => c.id === atlas.dataset.start) || cards[0];
+  // Keep the opening example first in the pager without renumbering published links.
+  if (home !== cards[0]) cards.unshift(cards.splice(cards.indexOf(home), 1)[0]);
+  const byId = new Map(cards.map(c => [c.id, c]));
+  // Connect distinct treatments of the same method; each description states what changes.
+  const related = {
+    'c-p1': [['/pipeline/#pipeline-instructgpt', '三栏如何对齐'], ['#advanced-alignment-expanded', '奖励与策略怎样更新']],
+    'c-p2': [['#c-p3', '对照 Transformer 编码器']],
+    'c-p3': [['#advanced-transformer-expanded', '追踪 Q、K、V'], ['#c-02', '层堆叠的 Python 模板']],
+    'c-p4': [['/pipeline/#pipeline-clip', '双路构图分析'], ['#advanced-clip-expanded', '图文相似度矩阵']],
+    'c-p8': [['/pipeline/#pipeline-dpo', '如何画并列对照'], ['#advanced-alignment-expanded', '对比两种参数更新']],
+    'c-p9': [['#advanced-switch-expanded', '逐词元查看专家选择']],
+    'c-02': [['#c-p3', 'Transformer 原图与重绘'], ['#advanced-transformer-expanded', '编码器与解码器详图']],
+    'advanced-transformer-expanded': [['#c-02', '层堆叠的 Python 模板']],
+    'advanced-alignment-expanded': [['#c-p1', 'InstructGPT 原图']],
+    'advanced-industrial-agent': [['#paper-industrial-agent-full', '系统总览'], ['#paper-experience-validity-detail', '经验适用性判断']],
+    'paper-industrial-agent-full': [['#paper-experience-validity-detail', '查看经验门控细节'], ['#advanced-industrial-agent', '查看闭环中的反馈路径']],
+    'paper-experience-validity-detail': [['#paper-industrial-agent-full', '回到系统总览']],
+  };
+  const categoryButtons = new Map();
+  let current = home;
+  let category = null;
+  let visible = cards;
+  let wall = false;
+  let paperMode = 'redraw';
 
-  var style = document.createElement('style');
-  style.textContent = CSS;
-  document.head.appendChild(style);
+  for (const g of [null, ...groups]) {
+    const label = g ? g.dataset.collection : '全部';
+    const count = g ? list('details.fig-card[data-name]', g).length : cards.length;
+    const b = button(label, '', () => chooseGroup(g));
+    b.append(element('span', 'count', String(count)));
+    filters.append(b);
+    categoryButtons.set(g, b);
+    mobileFilter.add(new Option(label + ' ' + count, g ? g.id : ''));
+  }
+  mobileFilter.onchange = () => chooseGroup(groups.find(g => g.id === mobileFilter.value) || null);
 
-  var aside = document.createElement('aside');
-  aside.id = 'fig-sidenav';
-  aside.className = 'fig-sidenav';
-  aside.setAttribute('aria-label', '科研绘图页目录');
-  aside.innerHTML =
-    '<div class="fig-sidenav__head">' +
-    '<span class="fig-sidenav__title">目录</span>' +
-    '<button class="fig-sidenav__collapse" type="button" aria-label="收起目录" title="收起目录">&#171;</button>' +
-    '<button class="fig-sidenav__close" type="button" aria-label="关闭目录">&times;</button></div>' +
-    '<div class="fig-sidenav__body"><ul class="fig-sidenav__list"></ul>' +
-    '<details class="fig-sidenav__cases"><summary>案例索引<span class="fig-sidenav__count"></span></summary>' +
-    '<div class="fig-sidenav__case-groups"></div></details></div>' +
-    '<button class="fig-sidenav__top" type="button">回到顶部</button>';
-  document.body.appendChild(aside);
-  document.body.classList.add('has-fig-sidenav');
-
-  /* Chapter links, split into quiet group labels */
-  var list = aside.querySelector('.fig-sidenav__list');
-  var items = [];
-  var lastGroup = null;
-  SECTIONS.forEach(function (s) {
-    var el = document.getElementById(s.id);
-    if (!el) return;
-    if (s.group !== lastGroup) {
-      var gli = document.createElement('li');
-      gli.className = 'fig-sidenav__group';
-      gli.textContent = s.group;
-      list.appendChild(gli);
-      lastGroup = s.group;
+  function paperControls(c, pair) {
+    const controls = element('div', 'media-controls');
+    const modes = element('div', 'media-modes');
+    modes.setAttribute('role', 'group');
+    modes.setAttribute('aria-label', '查看原图或重绘');
+    for (const [key, name] of [['redraw','忠实重绘'],['original','论文原图'],['both','并排']]) {
+      const b = button(name, '', () => { paperMode = key; showMode(c); saveView(); });
+      b.dataset.mode = key;
+      modes.append(b);
     }
-    var li = document.createElement('li');
-    var a = document.createElement('a');
-    a.href = '#' + s.id;
-    a.textContent = s.label;
-    a.setAttribute('data-level', s.level);
-    li.appendChild(a);
-    list.appendChild(li);
-    items.push({ el: el, a: a });
-  });
-
-  /* Case index, generated from the existing .case-index wall */
-  var caseIndex = document.querySelector('.case-index');
-  var groupsBox = aside.querySelector('.fig-sidenav__case-groups');
-  var caseCount = 0;
-  if (caseIndex) {
-    var group = null;
-    Array.prototype.forEach.call(caseIndex.children, function (node) {
-      if (node.classList.contains('ci-label')) {
-        group = document.createElement('div');
-        group.className = 'fig-sidenav__case-group';
-        var b = document.createElement('b');
-        b.textContent = node.textContent.replace(/\s*\d+\s*张\s*$/, '').trim();
-        group.appendChild(b);
-        groupsBox.appendChild(group);
-      } else if (node.classList.contains('case-card') && group) {
-        var a = document.createElement('a');
-        a.href = node.getAttribute('href');
-        var num = node.querySelector('.fnum');
-        var title = node.querySelector('.title');
-        if (num) {
-          var span = document.createElement('span');
-          span.className = 'fnum';
-          span.textContent = num.textContent;
-          a.appendChild(span);
-        }
-        var text = document.createElement('span');
-        text.textContent = title ? title.textContent : node.textContent;
-        a.appendChild(text);
-        group.appendChild(a);
-        caseCount++;
+    controls.append(modes);
+    const overlay = find('.paper-provenance button', c);
+    if (overlay) controls.append(overlay);
+    pair.before(controls);
+  }
+  function showMode(c) {
+    c.dataset.mode = paperMode;
+    list('.media-modes button', c).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === paperMode)));
+  }
+  // Place group downloads after the active example in both reading and tab order.
+  for (const g of groups) {
+    const extras = find('.group-resources', g);
+    if (extras) g.append(extras);
+  }
+  for (const card of cards) {
+    const {name, topic, tags} = card.dataset;
+    const group = groupOf(card);
+    const pair = find('.paper-compare', card);
+    if (pair) {
+      paperControls(card, pair);
+      const notes = find('ol.tips', card);
+      if (notes) {
+        const recipe = element('details', 'recipe');
+        notes.replaceWith(recipe);
+        recipe.append(element('summary', '', '构图要点'), notes);
       }
-    });
-    aside.querySelector('.fig-sidenav__count').textContent = caseCount + ' 张';
-  }
-
-  /* Desktop collapse, like a chat sidebar. State survives reloads. */
-  var restore = document.createElement('button');
-  restore.className = 'fig-nav-restore';
-  restore.type = 'button';
-  restore.setAttribute('aria-label', '展开目录');
-  restore.title = '展开目录';
-  restore.innerHTML = '<span aria-hidden="true">&#9776;</span>';
-  document.body.appendChild(restore);
-
-  function readCollapsed() {
-    try { return window.localStorage.getItem(STORE_KEY) === '1'; } catch (e) { return false; }
-  }
-  function writeCollapsed(v) {
-    try { window.localStorage.setItem(STORE_KEY, v ? '1' : '0'); } catch (e) { /* ignore */ }
-  }
-  if (readCollapsed()) document.body.classList.add('fig-nav-collapsed');
-  aside.querySelector('.fig-sidenav__collapse').addEventListener('click', function () {
-    document.body.classList.add('fig-nav-collapsed');
-    writeCollapsed(true);
-  });
-  restore.addEventListener('click', function () {
-    document.body.classList.remove('fig-nav-collapsed');
-    writeCollapsed(false);
-  });
-
-  /* Mobile drawer controls */
-  var toggle = document.createElement('button');
-  toggle.className = 'fig-nav-toggle';
-  toggle.type = 'button';
-  toggle.setAttribute('aria-label', '打开本页目录');
-  toggle.setAttribute('aria-expanded', 'false');
-  toggle.innerHTML = '<span aria-hidden="true">&#9776;</span>';
-  var backdrop = document.createElement('div');
-  backdrop.className = 'fig-nav-backdrop';
-  document.body.appendChild(backdrop);
-  document.body.appendChild(toggle);
-
-  function setOpen(open) {
-    document.body.classList.toggle('fig-nav-open', open);
-    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-  }
-  toggle.addEventListener('click', function () {
-    setOpen(!document.body.classList.contains('fig-nav-open'));
-  });
-  backdrop.addEventListener('click', function () { setOpen(false); });
-  aside.querySelector('.fig-sidenav__close').addEventListener('click', function () { setOpen(false); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') setOpen(false);
-  });
-
-  /* Scroll spy */
-  var bodyBox = aside.querySelector('.fig-sidenav__body');
-  var activeLink = null;
-  function setActive(a) {
-    if (activeLink === a) return;
-    if (activeLink) activeLink.classList.remove('active');
-    activeLink = a;
-    if (!a) return;
-    a.classList.add('active');
-    var br = bodyBox.getBoundingClientRect();
-    var ar = a.getBoundingClientRect();
-    if (ar.top < br.top + 6) bodyBox.scrollTop -= (br.top + 6 - ar.top);
-    else if (ar.bottom > br.bottom - 6) bodyBox.scrollTop += (ar.bottom - (br.bottom - 6));
-  }
-
-  function currentItem() {
-    if (!items.length) return null;
-    var navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--site-nav-height')) || 68;
-    var line = navH + 48;
-    var ordered = items.slice().sort(function (x, y) {
-      return x.el.getBoundingClientRect().top - y.el.getBoundingClientRect().top;
-    });
-    var pick = ordered[0];
-    for (var i = 0; i < ordered.length; i++) {
-      if (ordered[i].el.getBoundingClientRect().top <= line) pick = ordered[i];
-      else break;
     }
-    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 6) {
-      pick = ordered[ordered.length - 1];
+    if (related[card.id]) {
+      const nav = element('nav', 'related-examples');
+      nav.setAttribute('aria-label', '相关图例');
+      for (const [href, label] of related[card.id]) {
+        const link = element('a', '', label + ' →');
+        link.href = href;
+        nav.append(link);
+      }
+      find('.card-body', card).append(nav);
     }
-    return pick;
-  }
-
-  var ticking = false;
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    window.requestAnimationFrame(function () {
-      ticking = false;
-      var it = currentItem();
-      if (it) setActive(it.a);
+    const preview = pair ? find('figure:last-child img', pair) : find('.artwork img', card);
+    const entry = element('a', 'thumb-entry');
+    entry.href = '#' + card.id;
+    const mini = element('span', 'thumb-image');
+    const im = element('img');
+    im.alt = '';
+    im.loading = 'lazy';
+    im.decoding = 'async';
+    im.src = preview.src;
+    const frame = preview.closest('.paper-frame');
+    if (frame) {
+      const crop = frame.cloneNode(false);
+      crop.style.setProperty('--ratio', frame.style.aspectRatio);
+      crop.append(im);
+      mini.append(crop);
+    } else mini.append(im);
+    const text = element('span', 'thumb-caption');
+    const detail = element('span', '', topic);
+    detail.prepend(element('small', 'thumb-group', group.dataset.collection + ' · '));
+    text.append(element('strong','',name), detail);
+    entry.append(mini, text);
+    entry.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+      event.preventDefault();
+      saveView();
+      const wasWall = wall;
+      wall = false;
+      openCard(card);
+      if (wasWall) focusCard();
     });
+    thumbnails.append(entry);
+    links.set(card, entry);
+    const types = [];
+    if (pair) types.push('忠实重绘 论文原图 叠加 对照');
+    if (pipeline) types.push('论文原图 Pipeline');
+    if (find('details.code', card)) types.push('Python Matplotlib 示例 模板 代码 源码');
+    if (find('a[download][href*=".svg"]', card)) types.push('可编辑 矢量 SVG');
+    if (find('a[download][href$=".csv"]', card)) types.push('模拟数据 CSV');
+    lookup.set(card, norm([card.id, name, topic, tags || '', group.dataset.collection, ...types,
+      aliases[card.id] || '', find('.why', card)?.textContent || ''].join(' ')));
   }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  document.addEventListener('toggle', onScroll, true);
-  window.addEventListener('hashchange', function () {
-    var id = window.location.hash.slice(1);
-    var hit = null;
-    for (var i = 0; i < items.length; i++) {
-      if (items[i].el.id === id) { hit = items[i]; break; }
-    }
-    if (hit) setActive(hit.a);
-    else window.setTimeout(onScroll, 80);
-  });
-  onScroll();
 
-  /* Links: pre-open collapsed cards, then close the drawer on small screens */
-  aside.addEventListener('click', function (e) {
-    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
-    if (!a) return;
-    var target = document.getElementById(a.getAttribute('href').slice(1));
-    if (target && target.tagName === 'DETAILS') target.open = true;
-    setActive(a);
-    if (window.innerWidth < MOBILE_BREAKPOINT) setOpen(false);
+  // A deep link always refers to a case, never to its position in the current filter.
+  function saveView() {
+    const view = { hash: location.hash, id: current.id, category: category?.id,
+      term: input.value, wall, paperMode, scroll: window.scrollY };
+    history.replaceState({...history.state, atlas: view}, '');
+  }
+  function hashFor(node, replace = false) {
+    const hash = node ? '#' + node.id : '#' + atlas.id;
+    if (location.hash !== hash) history[replace ? 'replaceState' : 'pushState']({}, '', hash);
+  }
+  function revealTop() {
+    const top = toolbar.getBoundingClientRect().top;
+    const nav = document.querySelector('.site-nav');
+    const offset = nav?.getBoundingClientRect().bottom || 0;
+    if (top < offset - 2 || top > innerHeight * .54) toolbar.scrollIntoView({block:'start', behavior:'instant'});
+  }
+  function focusCard() {
+    revealTop();
+    title.focus({preventScroll:true});
+  }
+  function openCard(card) {
+    if (!card) return;
+    current = card;
+    hashFor(card);
+    saveView();
+    render();
+    revealTop();
+  }
+  function stepTo(step) {
+    const i = visible.indexOf(current);
+    if (visible.length > 1) openCard(visible[(i + step + visible.length) % visible.length]);
+  }
+  function chooseGroup(g) {
+    category = g;
+    input.value = '';
+    current = g ? cards.find(c => groupOf(c) === g) : home;
+    hashFor(g);
+    saveView();
+    thumbnails.scrollTop = 0;
+    render();
+    revealTop();
+  }
+
+  function render() {
+    const terms = input.value.trim().split(/\s+/).map(norm).filter(Boolean);
+    visible = cards.filter(c => (!category || groupOf(c) === category) && terms.every(t => lookup.get(c).includes(t)));
+    if (visible.length && !visible.includes(current)) current = visible[0];
+    const i = visible.indexOf(current);
+    for (const [group, b] of categoryButtons) b.setAttribute('aria-pressed', String(group === category));
+    mobileFilter.value = category?.id || '';
+    const empty = visible.length === 0;
+    blank.hidden = !empty;
+    layout.hidden = empty;
+    work.hidden = wall;
+    atlas.classList.toggle('is-wall', wall);
+    atlas.classList.toggle('show-groups', !category && (wall || terms.length > 0));
+    for (const v of views) {
+      v.innerHTML = '<svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true">'
+        + (wall ? '<rect x="2" y="3" width="14" height="12" rx="1.5"/><path d="M12 3V15"/>'
+          : '<path d="M2 2h5v5H2zM11 2h5v5h-5zM2 11h5v5H2zM11 11h5v5h-5z"/>')
+        + '</svg>' + (wall ? '单图阅读' : '缩略图');
+    }
+    status.textContent = visible.length + ' 张';
+    listTitle.textContent = terms.length ? '搜索结果' : (category?.dataset.collection || '全部图例');
+    position.textContent = (i+1) + ' / ' + visible.length;
+    prev.disabled = next.disabled = visible.length < 2;
+    const activeGroup = groupOf(current);
+    for (const group of groups) group.hidden = group !== activeGroup;
+    for (const card of cards) {
+      const chosen = current === card;
+      const entry = links.get(card);
+      entry.hidden = !visible.includes(card);
+      if (chosen) entry.setAttribute('aria-current', 'true');
+      else entry.removeAttribute('aria-current');
+      card.hidden = !chosen;
+      card.open = chosen;
+    }
+    if (empty) return;
+    title.textContent = current.dataset.name;
+    subtitle.textContent = current.dataset.topic;
+    if (find('.paper-compare', current)) showMode(current);
+    const a = links.get(current);
+    if (!wall && thumbnails.clientHeight) {
+      const delta = a.getBoundingClientRect().top - thumbnails.getBoundingClientRect().top;
+      if (delta < 0 || delta + a.offsetHeight > thumbnails.clientHeight) {
+        thumbnails.scrollTop += delta - (thumbnails.clientHeight - a.offsetHeight) / 2;
+      }
+    }
+  }
+  function syncHash(first = false) {
+    const key = location.hash.slice(1);
+    const target = document.getElementById(key);
+    const group = groups.find(g => g === target || (target && g.contains(target)));
+    if (key && target && !group && target !== atlas) {
+      if (first) render();
+      for (let p = target; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true;
+      requestAnimationFrame(() => target.scrollIntoView({block:'start'}));
+      return;
+    }
+    const view = history.state?.atlas;
+    if (view && view.hash === location.hash && byId.has(view.id)) {
+      current = byId.get(view.id);
+      category = groups.find(g => g.id === view.category) || null;
+      input.value = view.term;
+      wall = view.wall;
+      paperMode = view.paperMode;
+      render();
+      if (wall) requestAnimationFrame(() => window.scrollTo(0, view.scroll));
+      else if (key) requestAnimationFrame(() => revealTop());
+      return;
+    }
+    const item = byId.get(key);
+    input.value = '';
+    category = group && !item ? group : null;
+    current = item || (group ? cards.find(c => groupOf(c) === group) : home);
+    wall = false;
+    render();
+    if (key) requestAnimationFrame(() => toolbar.scrollIntoView({block:'start'}));
+  }
+  input.addEventListener('input', () => {
+    render();
+    if (visible.length) { hashFor(current, true); saveView(); }
   });
-  aside.querySelector('.fig-sidenav__top').addEventListener('click', function () {
-    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    setOpen(false);
+  atlas.addEventListener('keydown', e => {
+    if (wall || !visible.length || e.altKey || e.ctrlKey || e.metaKey ||
+        e.target.closest('input,select,textarea,pre,[contenteditable]')) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      const wasList = thumbnails.contains(e.target);
+      stepTo(e.key === 'ArrowRight' ? 1 : -1);
+      if (wasList) links.get(current).focus({preventScroll:true});
+      else if (!pager.contains(e.target)) title.focus({preventScroll:true});
+    }
   });
+  window.addEventListener('hashchange', () => syncHash());
+  // A second click on an already-active anchor does not fire hashchange.
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a[href]');
+    if (!link || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (link.pathname === location.pathname && link.origin === location.origin && link.hash &&
+        link.hash === location.hash && document.getElementById(link.hash.slice(1))) {
+      e.preventDefault();
+      syncHash();
+    }
+  });
+  atlas.classList.add('is-ready');
+  syncHash(true);
 })();
