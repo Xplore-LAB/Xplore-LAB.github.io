@@ -1,0 +1,52 @@
+source: "https://www.epe.ed.tum.de/en/apt/forschung/themen/processrlc-kuenstliche-intelligenz-in-der-industriellen-prozessregelung/#c77784"
+papers:
+  - year: 2021
+    authors: Blum et al.
+    journal: Chemie Ingenieur Technik
+    title: Investigation of a Model-Based Deep Reinforcement Learning Controller Applied to an Air Separation Unit in a Production Environment
+    doi: 10.1002/cite.202100094
+    record: 1634021
+    en: How did the controller reach the plant?
+    zh: 控制器怎样从历史回放走到现场？
+    text_en: Blum’s team trained a model on three months of plant data. After a day of passive testing, they ran the controller on the pressure column for 20 days. Section 3 explains how they checked the model before handing it control.
+    text_zh: Blum 团队用三个月的装置数据训练模型。经过一天旁路测试，控制器接管压力塔的一个回路，现场试验持续了 20 天。第 3 节介绍了投运前如何检验模型。
+  - year: 2023
+    authors: Krespach et al.
+    journal: Computers & Chemical Engineering
+    title: Nonlinear hybrid control model for accurate steady-state predictions
+    doi: 10.1016/j.compchemeng.2023.108368
+    record: 1718295
+    en: Where will the process settle?
+    zh: 负荷变化后，装置最终会稳定在哪里？
+    text_en: A good short-term forecast can still miss the final operating point. The authors combined a physical model and a neural network in parallel and tested the approach on both a single loop and a multivariable system.
+    text_zh: 短时变化预测准确，最终的稳态工作点仍可能有偏差。作者将物理模型与神经网络并联，先在单输入单输出系统上研究稳态预测，再扩展到多变量系统。
+  - year: 2025
+    authors: Krespach et al.
+    journal: Computers & Chemical Engineering
+    title: Improving extrapolation capabilities of a data-driven prediction model for control of an air separation unit
+    doi: 10.1016/j.compchemeng.2024.108953
+    record: 1764483
+    en: What if the plant has never run at this load?
+    zh: 历史数据没有覆盖的工况，能用仿真补上吗？
+    text_en: The team compared three models to see how data from a digital twin affected predictions outside the training range. The paper appeared online in 2024 and in volume 194 in 2025.
+    text_zh: 作者比较了三种预测模型，考察用数字孪生补充现场数据后，模型在训练范围以外的预测表现。论文于 2024 年在线发表，收录于 2025 年第 194 卷。
+  - year: 2026
+    authors: Krespach et al.
+    journal: ACS Omega
+    title: Data-Driven Nonlinear Model Predictive Control for Air Separation Units
+    doi: 10.1021/acsomega.6c06082
+    record: 1859968
+    fulltext: https://pmc.ncbi.nlm.nih.gov/articles/PMC13520527/
+    en: When does the operator take over?
+    zh: 哪些环节仍由操作员接手？
+    text_en: The first case uses a digital twin. In the second, a single model controls two operating modes at a working plant. Figure 9 shows the interruption during a switch, when operators start and stop equipment. Table 5 compares purity over two different operating periods.
+    text_zh: 第一例使用数字孪生。第二例来自在产装置，同一模型能控制气、液两种运行模式。图 9 记录了切换时控制回路暂时退出的过程，此时设备启停由操作员完成。表 5 的纯度数据取自两个不同的运行时段。
+meetings:
+  - { year: 2025, record: 1836332, venue: AIChE, en: Multi-model predictive control with argon production, zh: 含氩生产的多模型预测控制 }
+  - { year: 2024, record: 1762340, venue: AIChE, en: Using a digital twin to improve extrapolation, zh: 借助数字孪生改善预测模型的外推能力 }
+  - { year: 2023, record: 1728079, en: Combining data-driven prediction with a digital twin, zh: 数据驱动预测与数字孪生的结合 }
+  - { year: 2023, record: 1745365, en: Deep reinforcement learning in plant operation, zh: 深度强化学习在实际装置上的应用 }
+  - { year: 2022, record: 1657361, venue: ProcessNet, en: Data-driven plant modeling for predictive control, zh: 面向预测控制的纯数据驱动装置建模 }
+  - { year: 2022, record: 1688180, other: 1692201, venue: D&A, en: Hybrid modeling for air separation control, zh: 空分控制的混合建模方法 }
+  - { year: 2022, record: 1692577, en: Hybrid models for distillation column control, zh: 精馏塔控制的混合模型 }
+  - { year: 2020, record: 1579242, venue: ProcessNet, en: A self-learning controller in production, zh: 生产装置中的自学习控制器 }

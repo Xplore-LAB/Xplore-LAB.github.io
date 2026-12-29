@@ -1,0 +1,131 @@
+---
+title: ProcessRLC · Linde and TU Munich
+permalink: /processrlc/
+lang: en
+editorial: true
+---
+{% assign project = site.data.processrlc %}
+<!doctype html>
+<html class="editorial-root" lang="en" data-bilingual>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-zh="林德空分控制专题 · ProcessRLC | Xplore-LAB">Air separation control · ProcessRLC | Xplore-LAB</title>
+<meta name="description" data-language-attribute="content" data-zh="林德与慕尼黑工业大学空分控制论文导读，涵盖现场试验、混合建模、数字孪生与多工况控制。" content="A reading guide to research by Linde and TU Munich on air separation control, from plant trials to digital twins and nonlinear MPC.">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+{% include nav-assets.html %}
+<style>
+.reading-page { --reading-width: 880px; padding-top: clamp(24px, 5vw, 56px); }
+main, main * { box-sizing: border-box; }
+main :is(h1,h2,h3,p,ul) { margin: 0; }
+main a { color: var(--accent-deep); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+main a:hover { color: var(--ink); text-decoration-thickness: 2px; }
+.byline, .citation, .year, .sources, .meeting-list, .back { font-size: .91rem; color: var(--ink-faint); }
+.byline, .sources, .back { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; }
+.byline { justify-content: space-between; font-weight: 600; }
+h1 { font: 700 clamp(2rem, 5vw, 2.85rem)/1.25 var(--serif); padding: 20px 0 12px; text-wrap: balance; }
+header p { max-width: 67ch; color: var(--ink-soft); }
+.sources { margin-top: 14px; }
+.authors { display: flex; gap: 0 16px; flex-wrap: wrap; }
+.sources a, .meeting-list a, .back a { display: inline-flex; align-items: center; min-height: 44px; }
+.sources .primary { padding: 0 16px; border-radius: var(--radius-control); background: var(--accent-deep); color: white; text-decoration: none; font-weight: 600; }
+.sources .primary:hover { background: var(--ink); }
+.jump { margin-block: 28px 40px; background: var(--wash); padding: 16px 20px; font-size: 1rem; }
+.jump p + p { margin-top: 6px; }
+.jump strong { display: inline-block; min-width: 10em; margin-right: 8px; }
+.jump a { white-space: nowrap; }
+h2 { font: 700 clamp(1.4rem, 3vw, 1.65rem)/1.35 var(--serif); padding-bottom: 12px; }
+h2 span + span { color: var(--ink-faint); font: 500 .93rem var(--sans); margin-left: 10px; }
+article, .meeting-list li { display: grid; grid-template-columns: 80px 1fr; gap: 16px; border-top: 1px solid var(--line); }
+article { padding: 24px 0; }
+article:target { border-top: 2px solid var(--accent); padding-top: 23px; }
+.year { font-variant-numeric: tabular-nums; }
+article .year { font: 700 1.45rem/1.3 var(--serif); color: var(--accent-deep); }
+h3 { font: 650 1.18rem/1.45 var(--sans); }
+article p { margin: 8px 0 12px; max-width: 68ch; color: var(--ink-soft); }
+.citation { margin-bottom: 2px; }
+.citation a { display: inline-block; padding-top: 8px; margin-right: 16px; }
+.paper { font: italic 1.05rem/1.45 Georgia, serif; }
+#meetings { margin-top: 24px; }
+#meetings p { color: var(--ink-soft); font-size: .95rem; margin-bottom: 16px; }
+.meeting-list { list-style: none; padding: 0; }
+.meeting-list li { align-items: baseline; padding: 4px 0; }
+.meeting-list a { margin-right: 10px; }
+.meeting-list .year { font-weight: 600; }
+.back { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 16px; justify-content: space-between; }
+@media (max-width: 600px) {
+  .reading-page { font-size: 1rem; }
+  article, .meeting-list li { grid-template-columns: 1fr; gap: 4px; }
+  article .year { font: 600 .95rem var(--sans); }
+  .meeting-list li { padding-top: 12px; }
+  .jump { padding: 14px 16px; }
+  .jump strong { display: block; }
+  .sources { gap: 4px 16px; }
+}
+</style>
+</head>
+<body class="editorial">
+{% include nav.html %}
+<main class="reading-page">
+  <header>
+    <div class="byline">
+      <a href="{{ '/#friends' | relative_url }}" data-zh="← 友情链接">← Related Resources</a>
+      <span>ProcessRLC &nbsp; / &nbsp; 2020–2026</span>
+    </div>
+    <h1 data-zh="林德与慕尼黑工业大学的空分控制研究">Air separation control at Linde and TU Munich</h1>
+    <p data-zh="空分装置改变负荷时，控制器能从过去的运行记录中学到多少？这组论文从一个回路的现场试验讲起，逐步讨论稳态误差、未见工况和运行模式切换。">Can past operating data help a controller manage a change in plant load? Four papers trace the work from a single control loop to predictions at unfamiliar loads and transitions between operating modes.</p>
+    <div class="sources">
+      <a class="primary" href="{{ project.source }}" data-zh="项目官方论文合集 ↗">Project publications ↗</a>
+      <div class="authors">
+        <a href="https://orcid.org/0000-0003-1576-9253">Valentin Krespach</a>
+        <a href="https://www.epe.ed.tum.de/en/apt/staff/nicolas-blum-msc/">Nicolas Blum</a>
+      </div>
+    </div>
+  </header>
+  <div class="jump">
+    <p><strong data-zh="看现场自动化">Plant automation</strong>
+      <a href="#paper-2026" data-zh="2026 模式切换">2026 mode changes</a> → <a href="#paper-2021" data-zh="2021 现场投运">2021 plant trial</a></p>
+    <p><strong data-zh="看数据够不够用">Data coverage</strong>
+      <a href="#paper-2025" data-zh="2025 数字孪生">2025 digital twin</a> → <a href="#paper-2023" data-zh="2023 混合建模">2023 hybrid model</a></p>
+  </div>
+  <section id="papers">
+    <h2><span data-zh="期刊论文">Journal articles</span><span>{{ project.papers | size }}</span></h2>
+    {% for paper in project.papers %}
+    <article id="paper-{{ paper.year }}">
+      <div class="year">{{ paper.year }}</div>
+      <div>
+        <h3 data-zh="{{ paper.zh | escape }}">{{ paper.en | escape }}</h3>
+        <p data-zh="{{ paper.text_zh | escape }}">{{ paper.text_en | escape }}</p>
+        <div class="citation">{{ paper.authors }} · {{ paper.journal | escape }}</div>
+        <a class="paper" lang="en" href="https://doi.org/{{ paper.doi }}">{{ paper.title | escape }}</a>
+        <div class="citation">
+          <a href="https://mediatum.ub.tum.de/{{ paper.record }}" data-zh="学校题录 ↗">TUM record ↗</a>
+          {% if paper.fulltext %}<a href="{{ paper.fulltext }}" data-zh="免费阅读全文 ↗">Read the full text ↗</a>{% endif %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+  <section id="meetings">
+    <h2><span data-zh="会议报告">Conference contributions</span><span>{{ project.meetings | size }}</span></h2>
+    <p data-zh="点击主题查看学校题录。2022 年 D&amp;A 的两条同题记录合并列出，两个入口均保留。">Each topic links to its university record. Both entries for the same 2022 D&amp;A title appear together.</p>
+    <ul class="meeting-list">
+      {% for talk in project.meetings %}
+      <li>
+        <span class="year">{{ talk.year }}</span>
+        <div>
+          <a href="https://mediatum.ub.tum.de/{{ talk.record }}" data-zh="{{ talk.zh | escape }}">{{ talk.en | escape }}</a>
+          {{ talk.venue | escape }}
+          {% if talk.other %}<a href="https://mediatum.ub.tum.de/{{ talk.other }}" data-zh="另一条题录">Second record</a>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  <footer class="back">
+    <a href="{{ project.source }}" data-zh="来源 · ProcessRLC 项目页 ↗">Source · ProcessRLC ↗</a>
+    <a href="#papers" data-zh="返回期刊论文 ↑">Back to journal articles ↑</a>
+  </footer>
+</main>
+</body>
+</html>

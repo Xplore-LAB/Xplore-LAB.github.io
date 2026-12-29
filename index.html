@@ -287,6 +287,15 @@ footer a:hover { color: var(--accent); }
   transition: opacity .2s ease, transform .25s var(--ease-natural), color .2s ease;
 }
 .link-item:hover .lk-arrow { opacity: 1; transform: translateX(2px); color: var(--accent); }
+#friends .topic {
+  display: flex; align-items: baseline; gap: 0 24px; flex-wrap: wrap;
+  margin-bottom: 8px; padding: 0 8px 8px; border-bottom: 1px solid var(--line);
+}
+#friends .topic a { display: inline-block; padding: 10px 0; color: #31566f; text-underline-offset: 4px; }
+#friends .topic a:hover { color: var(--ink); }
+#friends .topic h3 { margin: 0; font-size: 17px; }
+#friends .topic p { flex: 1 1 280px; margin: 0; font-size: 15px; color: var(--ink-soft); }
+#friends .topic > a { font-size: 14px; }
 /* 仓库卡片图标：与 logo-row 里的图片同尺寸 */
 .project .repo-ico {
   width: 40px; height: 40px; flex: none;
@@ -540,7 +549,12 @@ footer a:hover { color: var(--accent); }
   </section>
 
   <section id="friends">
-    <h2 class="section-title"><span data-zh="友情链接">Related Resources</span><span class="count">2</span></h2>
+    <h2 class="section-title"><span data-zh="友情链接">Related Resources</span><span class="count">3</span></h2>
+    <div class="topic">
+      <h3><a href="{{ '/processrlc/' | relative_url }}" data-zh="林德空分控制专题">Linde air separation research</a></h3>
+      <p data-zh="林德与慕尼黑工业大学的 ProcessRLC 项目，从现场控制试验到数字孪生。">Linde and TU Munich’s ProcessRLC project, from plant trials to digital twins.</p>
+      <a href="{{ site.data.processrlc.source }}" target="_blank" rel="noopener"><span data-zh="官方论文合集">Project publications</span> <span aria-hidden="true">↗</span></a>
+    </div>
     <div class="link-grid">
       <a class="link-item reveal" href="https://keepkeen.github.io/series/reinforcement-learning-paper-reading/" target="_blank" rel="noopener"><span class="lk-name">Liuliming</span><span class="lk-desc" data-zh="强化学习论文精读 · 51 篇 RL 论文中文解读（2016–2026）">In-depth Chinese walkthroughs of 51 reinforcement learning papers (2016–2026)</span><span class="lk-arrow">↗</span></a>
       <a class="link-item reveal" href="https://github.com/garrettj403/SciencePlots" target="_blank" rel="noopener"><span class="lk-name">SciencePlots</span><span class="lk-desc" data-zh="科研绘图 Matplotlib 样式库 · 一行 style.use(&#x27;science&#x27;) 获得 Nature / IEEE 等期刊风格与科学 colormap">Matplotlib styles and scientific color maps, including Nature and IEEE styles</span><span class="lk-arrow">↗</span></a>
