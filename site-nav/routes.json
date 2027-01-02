@@ -1,5 +1,5 @@
 {
-    "generated_at": "2026-12-31T07:59:44.357354+00:00",
+    "generated_at": "2027-01-02T07:49:16.347255+00:00",
     "items": [
         {
             "desc": "大模型论文追踪·公司研究动态·论文速览",
@@ -249,23 +249,13 @@
             "group": "外部链接"
         },
         {
-            "desc": "面向实验室算力共享的 Windows 本地账号注册工具。课题组共用 GPU 工作站时，成员通过 SSH 自助注册，用个人账号访问服务器上的共享算力。管理员无需逐个创建用户。 Self-service Windows account registration over SSH for research labs and shared GPU workstations. Automate local user provisioning with Windows OpenSSH.",
+            "desc": "面向实验室算力共享的 Linux 和 Windows 本地账号注册工具。课题组共用 GPU 工作站时，成员通过 SSH 自助注册，用个人账号访问共享算力。 Self-service SSH account registration for shared GPU workstations and research labs. Local user provisioning on Ubuntu 24.04 LTS and Windows x64 with OpenSSH.",
             "badge": "Go",
             "stars": 0,
             "featured": false,
             "path": "https://github.com/Xplore-LAB/LabGate",
             "emoji": "🐹",
             "title": "LabGate",
-            "group": "开源项目"
-        },
-        {
-            "desc": "树莓派无屏设备 Portal 兼容性实验：临时 MAC、独立管理链路与手动网页认证；实验性方案，待实机验证",
-            "badge": "Python",
-            "stars": 0,
-            "featured": false,
-            "path": "https://github.com/Xplore-LAB/portal-mac-experiment",
-            "emoji": "🐍",
-            "title": "portal-mac-experiment",
             "group": "开源项目"
         },
         {
@@ -276,6 +266,16 @@
             "path": "https://github.com/Xplore-LAB/home-lab434",
             "emoji": "🐍",
             "title": "home-lab434",
+            "group": "开源项目"
+        },
+        {
+            "desc": "树莓派无屏设备 Portal 兼容性实验：临时 MAC、独立管理链路与手动网页认证；实验性方案，待实机验证",
+            "badge": "Python",
+            "stars": 0,
+            "featured": false,
+            "path": "https://github.com/Xplore-LAB/portal-mac-experiment",
+            "emoji": "🐍",
+            "title": "portal-mac-experiment",
             "group": "开源项目"
         },
         {
